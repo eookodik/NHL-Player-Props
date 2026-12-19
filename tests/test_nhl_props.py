@@ -73,9 +73,6 @@ class FakeApi:
             return []
         return {}
 
-    def stats(self, *args, **kwargs):
-        return {"data": []}
-
 
 class PipelineTest(unittest.TestCase):
     def setUp(self):
@@ -159,6 +156,15 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(set(requested[1]["markets"].split(",")), props.ALLOWED_MARKETS)
         self.assertTrue(requested[2]["fresh"])
 
+    def test_event_list_uses_only_supported_parameters(self):
+        api = FakeApi()
+        pipeline = props.NHLPropsPipeline(TEST_OUTPUT, api, "test-key")
+        pipeline._event_list(date(2026, 3, 7))
+        path, params, options = api.odds_requests[0]
+        self.assertEqual(path, "sports/icehockey_nhl/events")
+        self.assertEqual(params, {"apiKey": "test-key", "dateFormat": "iso"})
+        self.assertTrue(options["fresh"])
+
     def test_raw_cushion_tier_boundaries(self):
         self.assertTrue(props._cushion_passes("player_shots_on_goal", 0.75))
         self.assertFalse(props._cushion_passes("player_shots_on_goal", 0.749))
@@ -205,9 +211,6 @@ class PipelineTest(unittest.TestCase):
         rows = pipeline._make_rows(
             date(2026, 3, 7), game, event,
             {"TOR": home_roster, "MTL": {}}, {}, {},
-            props._powerplay_toi_index({
-                "data": [{"playerId": 101, "powerPlayTimeOnIcePerGame": "02:00"}]
-            }),
         )
         self.assertEqual(len(rows), 3)
         by_market = {(row["market"], row["point"]): row for row in rows}
@@ -219,7 +222,7 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(by_market[("player_shots_on_goal_alternate", 2.5)]["average_toi_minutes"], 16.0)
         self.assertEqual(
             by_market[("player_shots_on_goal_alternate", 2.5)]["pp_toi_per_game_minutes"],
-            2.0,
+            "",
         )
         self.assertEqual(by_market[("player_shots_on_goal_alternate", 2.5)]["market_probability"], "")
         self.assertIn(
@@ -241,15 +244,82 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(props._defense_multiplier(None, 5), 1.0)
         self.assertEqual(props.HOME_AWAY_MULTIPLIER, {"home": 1.03, "away": 0.97})
 
-    def test_pp_toi_requires_explicit_official_per_game_field(self):
-        indexed = props._powerplay_toi_index({
-            "data": [
-                {"playerId": 11, "powerPlayTimeOnIcePerGame": "02:22"},
-                {"playerId": 12, "ppTimePerGame": "04:00"},
-            ]
+    def test_standings_defense_rates_use_all_valid_teams(self):
+        standings = {"standings": [
+            {"teamAbbrev": {"default": "TOR"}, "goalAgainst": 30, "gamesPlayed": 10},
+            {"teamAbbrev": {"default": "MTL"}, "goalAgainst": 40, "gamesPlayed": 10},
+            {"teamAbbrev": {"default": "BOS"}, "goalAgainst": 20, "gamesPlayed": 10},
+            {"teamAbbrev": {"default": "BUF"}, "goalAgainst": 5, "gamesPlayed": 0},
+            {"teamAbbrev": {"default": "OTT"}, "goalAgainst": None, "gamesPlayed": 10},
+        ]}
+
+        class StandingsApi(FakeApi):
+            def nhl(self, path, **kwargs):
+                self.nhl_calls.append(path)
+                return standings
+
+        api = StandingsApi()
+        pipeline = props.NHLPropsPipeline(TEST_OUTPUT, api, "test-key")
+        context = pipeline._get_team_context({"TOR", "MTL", "BUF"})
+        self.assertEqual(api.nhl_calls, ["standings/now"])
+        self.assertEqual(context["TOR"]["goalsAgainstPerGame"], 3.0)
+        self.assertEqual(context["MTL"]["goalsAgainstPerGame"], 4.0)
+        self.assertEqual(context["MTL"]["league_goalsAgainstPerGame"], 3.0)
+        self.assertNotIn("BUF", context)
+        self.assertIn("BUF", pipeline.warnings[0])
+        self.assertNotIn("shotsAgainstPerGame", context["MTL"])
+        self.assertEqual(props._defense_multiplier(0, 3), 0.85)
+
+    def test_points_and_assists_qualify_without_pp1_and_obey_rate_and_toi_floors(self):
+        event = {
+            **odds_event(),
+            "bookmakers": [{"key": "fanduel", "markets": [
+                {"key": market, "outcomes": [
+                    {"name": "Over", "description": "Alex Forward", "point": 0.5, "price": -120},
+                ]}
+                for market in ("player_points", "player_points_alternate", "player_assists")
+            ]}],
+        }
+        pipeline = props.NHLPropsPipeline(TEST_OUTPUT, FakeApi(), "test-key")
+
+        def make_rows(position, toi, goals_count=5, assists_count=6, context=None):
+            player = {"id": 101, "firstName": {"default": "Alex"},
+                      "lastName": {"default": "Forward"}, "positionCode": position}
+            logs = [{
+                "gameDate": (date(2026, 3, 6) - props.timedelta(days=i)).isoformat(),
+                "goals": int(i < goals_count), "assists": 2 * int(i < assists_count),
+                "toi": toi,
+            } for i in range(20)]
+            return {row["market"]: row for row in pipeline._make_rows(
+                date(2026, 3, 7), nhl_game(), event,
+                {"TOR": pipeline._roster_index([player]), "MTL": {}},
+                {101: logs}, context or {},
+            )}
+
+        for position, toi in (("C", "15:30"), ("D", "19:30")):
+            with self.subTest(position=position):
+                rows = make_rows(position, toi)
+                for row in rows.values():
+                    self.assertNotEqual(row["recommendation"], "gated")
+                    self.assertEqual(row["gate_reason"], "")
+                    self.assertEqual(row["pp1_status"], "current PP1 assignment unavailable")
+        for position, toi in (("C", "15:29"), ("D", "19:29")):
+            with self.subTest(position=position, toi=toi):
+                self.assertTrue(all("season TOI" in row["gate_reason"]
+                                    for row in make_rows(position, toi).values()))
+        low_points = make_rows("C", "15:30", goals_count=4)
+        self.assertIn("season average below 0.85", low_points["player_points"]["gate_reason"])
+        self.assertIn("season average below 0.85", low_points["player_points_alternate"]["gate_reason"])
+        low_assists = make_rows("C", "15:30", assists_count=5)
+        self.assertIn("season average below 0.6", low_assists["player_assists"]["gate_reason"])
+        neutral = make_rows("C", "15:30")
+        adjusted = make_rows("C", "15:30", context={
+            "MTL": {"goalsAgainstPerGame": 4.0, "league_goalsAgainstPerGame": 3.0},
         })
-        self.assertEqual(indexed["11"], {"minutes": 2.37, "raw": "02:22"})
-        self.assertNotIn("12", indexed)
+        self.assertGreater(adjusted["player_points"]["model_projection"],
+                           neutral["player_points"]["model_projection"])
+        self.assertGreater(adjusted["player_assists"]["model_projection"],
+                           neutral["player_assists"]["model_projection"])
 
     def test_started_game_is_locked_from_event_odds(self):
         game = nhl_game(state="LIVE")
