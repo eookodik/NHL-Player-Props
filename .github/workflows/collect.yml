@@ -4,7 +4,8 @@ on:
   workflow_dispatch:
   schedule:
     # One UTC hour matches each Eastern time across standard and daylight time.
-    - cron: '0 15,16,21,22 * * *'
+    - cron: '0 15,21 * * *'
+    - cron: '0 16,22 * * *'
 
 permissions:
   contents: write
@@ -21,9 +22,13 @@ jobs:
         id: time
         env:
           EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
           TZ: America/New_York
         run: |
-          if [ "$EVENT_NAME" = "workflow_dispatch" ] || [ "$(date +%H)" = "11" ] || [ "$(date +%H)" = "17" ]; then
+          offset=$(date +%z)
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] ||
+             { [ "$offset" = "-0400" ] && [ "$SCHEDULE" = "0 15,21 * * *" ]; } ||
+             { [ "$offset" = "-0500" ] && [ "$SCHEDULE" = "0 16,22 * * *" ]; }; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2

@@ -1,0 +1,1394 @@
+#!/usr/bin/env python3
+"""Build a cautious NHL player-prop research report from official NHL and Odds API data.
+
+The NHL API does not expose a dependable injury report or current power-play units.
+This pipeline therefore never infers either: it reports availability as unverified,
+uses recent game participation only as a recency safeguard, and omits PP1-dependent
+markets altogether.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import math
+import os
+import re
+import sys
+import unicodedata
+from collections import defaultdict
+from dataclasses import dataclass
+from datetime import date, datetime, time, timedelta, timezone
+from pathlib import Path
+from typing import Any, Iterable, Mapping, Optional
+from urllib.parse import urlparse
+
+import requests
+import pytz
+
+
+NHL_WEB_API = "https://api-web.nhle.com/v1"
+NHL_STATS_API = "https://api.nhle.com/stats/rest/en"
+ODDS_API = "https://api.the-odds-api.com/v4"
+EASTERN = pytz.timezone("America/New_York")
+LOG_FIELDS = [
+    "date", "game_id", "event_id", "player_id", "player", "team", "opponent",
+    "puck_drop", "puck_drop_et", "market", "point", "side", "sportsbook",
+    "american_odds", "decimal_odds",
+    "odds_retrieved_at", "odds_source",
+    "model_projection", "season_average", "recent_average", "average_toi_minutes",
+    "pp_toi_per_game_minutes", "pp_toi_raw",
+    "cushion", "model_probability", "market_probability", "edge", "recommendation",
+    "gate_reason", "availability_status", "pp1_status", "sample_games", "actual", "grade",
+    "graded_at", "updated_at",
+]
+
+# The supported markets do not require a claim about a player's power-play unit.
+MARKETS = {
+    "player_shots_on_goal": "shots",
+    "player_points": "points",
+    "player_assists": "assists",
+}
+ALTERNATE_MARKETS = {
+    f"{market}_alternate": stat for market, stat in MARKETS.items()
+    if market in ("player_shots_on_goal", "player_points")
+}
+ALLOWED_MARKETS = {
+    "player_shots_on_goal", "player_points", "player_assists",
+    "player_shots_on_goal_alternate", "player_points_alternate",
+}
+CUSHION_MINIMUMS = {
+    "shots_strong": 0.75,
+    "shots_top": 1.15,
+    "points_strong": 0.35,
+    "points_top": 0.50,
+}
+MIN_PROJECTIONS = {
+    "player_shots_on_goal": 2.5,
+    "player_points": 0.35,
+    "player_points_alternate": 0.35,
+    "player_assists": 0.50,
+}
+MIN_SEASON_AVERAGES = {
+    "player_points": 0.85,
+    "player_points_alternate": 0.85,
+    "player_assists": 0.60,
+}
+MIN_SEASON_TOI = {"F": 15.5, "D": 19.5}
+MIN_OVER_PRICE = {"main": -135, "alternate": -185}
+HOME_AWAY_MULTIPLIER = {"home": 1.03, "away": 0.97}
+TEAM_ALIASES = {
+    "utah hockey club": "utah mammoth",
+    "arizona coyotes": "utah mammoth",
+    "vegas golden knights": "vegas golden knights",
+    "montréal canadiens": "montreal canadiens",
+    "st louis blues": "st louis blues",
+    "new jersey devils": "new jersey devils",
+    "los angeles kings": "los angeles kings",
+    "san jose sharks": "san jose sharks",
+    "tampa bay lightning": "tampa bay lightning",
+    "columbus blue jackets": "columbus blue jackets",
+    "new york islanders": "new york islanders",
+    "new york rangers": "new york rangers",
+    "carolina hurricanes": "carolina hurricanes",
+    "florida panthers": "florida panthers",
+    "washington capitals": "washington capitals",
+    "pittsburgh penguins": "pittsburgh penguins",
+    "philadelphia flyers": "philadelphia flyers",
+    "toronto maple leafs": "toronto maple leafs",
+    "boston bruins": "boston bruins",
+    "buffalo sabres": "buffalo sabres",
+    "detroit red wings": "detroit red wings",
+    "ottawa senators": "ottawa senators",
+    "montreal canadiens": "montreal canadiens",
+    "chicago blackhawks": "chicago blackhawks",
+    "nashville predators": "nashville predators",
+    "winnipeg jets": "winnipeg jets",
+    "minnesota wild": "minnesota wild",
+    "dallas stars": "dallas stars",
+    "colorado avalanche": "colorado avalanche",
+    "edmonton oilers": "edmonton oilers",
+    "calgary flames": "calgary flames",
+    "vancouver canucks": "vancouver canucks",
+    "seattle kraken": "seattle kraken",
+    "anaheim ducks": "anaheim ducks",
+}
+
+
+class PipelineError(RuntimeError):
+    """A safe-to-report upstream or data-format failure."""
+
+
+def _nested_default(value: Any) -> str:
+    if isinstance(value, Mapping):
+        return str(value.get("default") or next(iter(value.values()), ""))
+    return str(value or "")
+
+
+def _clean_team(value: Any) -> str:
+    ascii_name = unicodedata.normalize("NFKD", str(value)).encode("ascii", "ignore").decode("ascii")
+    normalized = re.sub(r"[^a-z0-9 ]", "", ascii_name.lower())
+    normalized = " ".join(normalized.split())
+    return TEAM_ALIASES.get(normalized, normalized)
+
+
+def _parse_utc(value: Any) -> Optional[datetime]:
+    if not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        return parsed.astimezone(timezone.utc)
+    except (TypeError, ValueError):
+        return None
+
+
+def _eastern_display(value: Any) -> str:
+    parsed = _parse_utc(value)
+    if not parsed:
+        return ""
+    return parsed.astimezone(EASTERN).strftime("%Y-%m-%d %H:%M %Z")
+
+
+def _as_int(value: Any) -> Optional[int]:
+    try:
+        if value is None or value == "":
+            return None
+        return int(value)
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
+def _american_to_decimal(price: Any) -> Optional[float]:
+    try:
+        odds = float(price)
+    except (TypeError, ValueError):
+        return None
+    if odds == 0:
+        return None
+    return 1.0 + (odds / 100.0 if odds > 0 else 100.0 / abs(odds))
+
+
+def _implied_probability(price: Any) -> Optional[float]:
+    decimal = _american_to_decimal(price)
+    return 1.0 / decimal if decimal else None
+
+
+def _season_for_date(game_date: date) -> int:
+    start_year = game_date.year if game_date.month >= 7 else game_date.year - 1
+    return int(f"{start_year}{start_year + 1}")
+
+
+def _game_type(game_id: Any) -> int:
+    digits = re.sub(r"\D", "", str(game_id))
+    if len(digits) >= 6 and digits[4:6].isdigit():
+        return int(digits[4:6])
+    return 2
+
+
+def _extract_games(payload: Mapping[str, Any]) -> list[dict[str, Any]]:
+    games: list[dict[str, Any]] = []
+    direct_games = payload.get("games")
+    if isinstance(direct_games, list):
+        games.extend(game for game in direct_games if isinstance(game, dict))
+    for day in payload.get("gameWeek", []) or []:
+        if isinstance(day, dict):
+            games.extend(
+                game for game in (day.get("games") or [])
+                if isinstance(game, dict)
+            )
+    seen: set[str] = set()
+    result = []
+    for game in games:
+        game_id = str(game.get("id") or game.get("gameId") or "")
+        if game_id and game_id not in seen:
+            seen.add(game_id)
+            result.append(game)
+    return result
+
+
+def _official_et_date(game: Mapping[str, Any]) -> Optional[date]:
+    start = _parse_utc(game.get("startTimeUTC") or game.get("startTimeUtc"))
+    if start:
+        return start.astimezone(EASTERN).date()
+    try:
+        return date.fromisoformat(str(game.get("gameDate") or "")[:10])
+    except ValueError:
+        return None
+
+
+def _team_info(team: Any) -> tuple[str, str, str]:
+    if not isinstance(team, Mapping):
+        return "", "", ""
+    name = " ".join(
+        part for part in (_nested_default(team.get("placeName")),
+                          _nested_default(team.get("commonName"))) if part
+    )
+    return str(team.get("id") or ""), str(team.get("abbrev") or ""), name
+
+
+def _is_unstarted(game: Mapping[str, Any], now: Optional[datetime] = None) -> bool:
+    # FUT alone is insufficient: stale cached schedules can retain FUT after
+    # puck drop. Missing/invalid times are locked rather than guessed.
+    if str(game.get("gameState") or game.get("game_state") or "").upper() != "FUT":
+        return False
+    start = _parse_utc(game.get("startTimeUTC") or game.get("startTimeUtc"))
+    current = now or datetime.now(timezone.utc)
+    if current.tzinfo is None:
+        current = current.replace(tzinfo=timezone.utc)
+    return bool(start and start > current.astimezone(timezone.utc))
+
+
+def _player_name(player: Mapping[str, Any]) -> str:
+    first = _nested_default(player.get("firstName") or player.get("first_name"))
+    last = _nested_default(player.get("lastName") or player.get("last_name"))
+    return " ".join(part for part in (first, last) if part).strip()
+
+
+def _stat_value(log: Mapping[str, Any], stat: str) -> Optional[float]:
+    if stat == "points":
+        goals = _as_int(log.get("goals"))
+        assists = _as_int(log.get("assists"))
+        points = _as_int(log.get("points"))
+        if points is not None:
+            return float(points)
+        if goals is not None and assists is not None:
+            return float(goals + assists)
+        return None
+    keys = {"shots": ("shots", "shotsOnGoal"), "goals": ("goals",),
+            "assists": ("assists",)}
+    for key in keys.get(stat, ()):
+        value = log.get(key)
+        try:
+            return float(value) if value is not None else None
+        except (TypeError, ValueError):
+            continue
+    return None
+
+
+def _toi_minutes(log: Mapping[str, Any]) -> Optional[float]:
+    value = (
+        log.get("toi") or log.get("timeOnIce") or log.get("timeOnIcePerGame")
+        or log.get("powerPlayTimeOnIcePerGame")
+    )
+    if isinstance(value, (int, float)):
+        # Game logs generally expose MM:SS. Numeric values are accepted only as
+        # seconds, which is the common NHL API representation for raw duration.
+        return float(value) / 60.0 if value > 60 else float(value)
+    if isinstance(value, str) and ":" in value:
+        try:
+            minutes, seconds = value.split(":", 1)
+            return int(minutes) + int(seconds) / 60.0
+        except (ValueError, TypeError):
+            return None
+    return None
+
+
+def _position_group(position: Any) -> Optional[str]:
+    value = str(position or "").upper()
+    if value in {"F", "C", "L", "R", "LW", "RW"}:
+        return "F"
+    if value == "D":
+        return "D"
+    return None
+
+
+def _empirical_probability(values: Iterable[float], point: float, side: str) -> tuple[float, int]:
+    observed = list(values)
+    if not observed:
+        return 0.5, 0
+    wins = sum(v > point if side == "Over" else v < point for v in observed)
+    # Laplace smoothing limits small-sample certainty. Ties are not wins either way.
+    return (wins + 1.0) / (len(observed) + 2.0), len(observed)
+
+
+def _parse_odds_outcomes(
+    event: Mapping[str, Any],
+    valid_markets: Optional[set[str]] = None,
+) -> dict[tuple[str, str, float], dict[str, list[dict[str, Any]]]]:
+    """Collect player markets by (player, market, line), retaining book prices."""
+    grouped: dict[tuple[str, str, float], dict[str, list[dict[str, Any]]]] = defaultdict(
+        lambda: {"Over": [], "Under": []}
+    )
+    for bookmaker in event.get("bookmakers") or []:
+        if not isinstance(bookmaker, Mapping):
+            continue
+        bookmaker_name = str(bookmaker.get("title") or bookmaker.get("key") or "unknown")
+        for market_obj in bookmaker.get("markets") or []:
+            if not isinstance(market_obj, Mapping):
+                continue
+            market_key = str(market_obj.get("key") or "")
+            if market_key not in ALLOWED_MARKETS:
+                continue
+            if valid_markets is not None and market_key not in valid_markets:
+                continue
+            market = market_key
+            for outcome in market_obj.get("outcomes") or []:
+                if not isinstance(outcome, Mapping):
+                    continue
+                side = str(outcome.get("name") or "").title()
+                name = str(outcome.get("description") or "").strip()
+                if bookmaker_name.lower() != "fanduel" and str(bookmaker.get("key") or "").lower() != "fanduel":
+                    continue
+                try:
+                    point = float(outcome.get("point"))
+                except (TypeError, ValueError):
+                    continue
+                price = outcome.get("price")
+                if side not in ("Over", "Under") or not name or not _american_to_decimal(price):
+                    continue
+                grouped[(name, market, point)][side].append({
+                    "book": bookmaker_name,
+                    "price": int(price) if str(price).lstrip("-").isdigit() else price,
+                    "decimal": _american_to_decimal(price),
+                })
+    return grouped
+
+
+def _event_matches_game(
+    event: Mapping[str, Any],
+    game: Mapping[str, Any],
+    target_date: Optional[date] = None,
+) -> bool:
+    _, home_abbrev, home_name = _team_info(game.get("homeTeam"))
+    _, away_abbrev, away_name = _team_info(game.get("awayTeam"))
+    event_home = _clean_team(event.get("home_team") or "")
+    event_away = _clean_team(event.get("away_team") or "")
+    if not event_home or not event_away:
+        return False
+    def matches(event_name: str, abbrev: str, full_name: str) -> bool:
+        return event_name in {_clean_team(abbrev), _clean_team(full_name)}
+    if not matches(event_home, home_abbrev, home_name):
+        return False
+    if not matches(event_away, away_abbrev, away_name):
+        return False
+    event_start = _parse_utc(event.get("commence_time"))
+    game_start = _parse_utc(game.get("startTimeUTC") or game.get("startTimeUtc"))
+    if event_start and game_start and abs((event_start - game_start).total_seconds()) > 6 * 3600:
+        return False
+    event_et_day = event_start.astimezone(EASTERN).date() if event_start else None
+    expected_day = target_date or _official_et_date(game)
+    if expected_day and event_et_day != expected_day:
+        return False
+    if event_start and game_start:
+        # Official start-time proximity and exact home/away pairing are more
+        # reliable than converting all venue dates through one timezone: west
+        # coast games often cross UTC and Eastern calendar-day boundaries.
+        return True
+    if not event_start:
+        return False
+    return bool(event_et_day == expected_day)
+
+
+def _grade(actual: Optional[float], point: Any, side: str) -> str:
+    if actual is None:
+        return ""
+    try:
+        line = float(point)
+    except (TypeError, ValueError):
+        return ""
+    if actual == line:
+        return "push"
+    won = actual > line if side == "Over" else actual < line
+    return "win" if won else "loss"
+
+
+def _cushion_passes(market: str, cushion: float) -> bool:
+    if market.removesuffix("_alternate") == "player_shots_on_goal":
+        return cushion >= CUSHION_MINIMUMS["shots_strong"]
+    return cushion >= CUSHION_MINIMUMS["points_strong"]
+
+
+def _cushion_label(market: str, cushion: float) -> str:
+    if market.removesuffix("_alternate") == "player_shots_on_goal":
+        top, strong = CUSHION_MINIMUMS["shots_top"], CUSHION_MINIMUMS["shots_strong"]
+    else:
+        top, strong = CUSHION_MINIMUMS["points_top"], CUSHION_MINIMUMS["points_strong"]
+    if cushion >= top:
+        return "TOP PRIORITY"
+    if cushion >= strong:
+        return "STRONG LEAN"
+    return ""
+
+
+def _over_price_allowed(market: str, price: Any) -> bool:
+    try:
+        odds = float(price)
+    except (TypeError, ValueError):
+        return False
+    floor = MIN_OVER_PRICE["alternate" if market.endswith("_alternate") else "main"]
+    return odds >= floor
+
+
+def _defense_multiplier(opponent_value: Optional[float], league_value: Optional[float]) -> float:
+    if not opponent_value or not league_value or opponent_value <= 0 or league_value <= 0:
+        return 1.0
+    return max(0.85, min(1.15, opponent_value / league_value))
+
+
+def _team_defense_context(rows: Any, requested_ids: set[str]) -> dict[str, dict[str, float]]:
+    data = rows.get("data", []) if isinstance(rows, Mapping) else []
+    usable = [row for row in data if isinstance(row, Mapping)]
+    averages = {}
+    for field in ("shotsAgainstPerGame", "goalsAgainstPerGame"):
+        vals = []
+        for row in usable:
+            try:
+                val = float(row[field])
+                if math.isfinite(val) and val > 0:
+                    vals.append(val)
+            except (KeyError, TypeError, ValueError):
+                pass
+        if vals:
+            averages[field] = sum(vals) / len(vals)
+    result = {}
+    for row in usable:
+        team_id = str(row.get("teamId") or "")
+        if team_id not in requested_ids:
+            continue
+        result[team_id] = {}
+        for field in ("shotsAgainstPerGame", "goalsAgainstPerGame"):
+            try:
+                result[team_id][field] = float(row[field])
+            except (KeyError, TypeError, ValueError):
+                continue
+        for field, avg in averages.items():
+            result[team_id][f"league_{field}"] = avg
+    return result
+
+
+def _powerplay_toi_index(payload: Any) -> dict[str, dict[str, Any]]:
+    """Use only the explicitly named per-game PP TOI field; never infer PP1."""
+    data = payload.get("data", []) if isinstance(payload, Mapping) else []
+    result = {}
+    for row in data if isinstance(data, list) else []:
+        if not isinstance(row, Mapping):
+            continue
+        player_id = _as_int(row.get("playerId"))
+        raw = row.get("powerPlayTimeOnIcePerGame")
+        if player_id is None or raw is None:
+            continue
+        minutes = _toi_minutes({"powerPlayTimeOnIcePerGame": raw})
+        if minutes is not None:
+            result[str(player_id)] = {
+                "minutes": round(minutes, 2),
+                "raw": str(raw),
+            }
+    return result
+
+
+class JsonCache:
+    def __init__(self, directory: Path):
+        self.directory = directory
+        self.directory.mkdir(parents=True, exist_ok=True)
+
+    def key_path(self, url: str, params: Mapping[str, Any]) -> Path:
+        safe_params = {key: value for key, value in params.items() if key.lower() not in ("key", "apikey", "api_key")}
+        key = json.dumps([url, safe_params], sort_keys=True, default=str)
+        return self.directory / f"{hashlib.sha256(key.encode()).hexdigest()}.json"
+
+    def get(self, url: str, params: Mapping[str, Any], max_age: int) -> Optional[Any]:
+        path = self.key_path(url, params)
+        try:
+            cached = json.loads(path.read_text(encoding="utf-8"))
+            fetched = float(cached["fetched_at"])
+            if datetime.now(timezone.utc).timestamp() - fetched <= max_age:
+                return cached["payload"]
+        except (OSError, ValueError, KeyError, TypeError):
+            return None
+        return None
+
+    def put(self, url: str, params: Mapping[str, Any], payload: Any) -> None:
+        path = self.key_path(url, params)
+        temporary = path.with_suffix(".writing")
+        try:
+            temporary.write_text(json.dumps({
+                "fetched_at": datetime.now(timezone.utc).timestamp(),
+                "payload": payload,
+            }), encoding="utf-8")
+            temporary.replace(path)
+        except (OSError, TypeError, ValueError):
+            try:
+                temporary.unlink(missing_ok=True)
+            except OSError:
+                pass
+
+
+class ApiClient:
+    def __init__(self, cache: JsonCache, timeout: float = 15.0):
+        self.cache = cache
+        self.timeout = timeout
+        self.session = requests.Session()
+        self.session.headers.update({"User-Agent": "nhl-player-props-research/1.0"})
+        self.usage_metrics: dict[str, Optional[str]] = {
+            "x-requests-remaining": None,
+            "x-requests-used": None,
+            "x-requests-last": None,
+        }
+
+    def get_json(
+        self,
+        url: str,
+        params: Optional[Mapping[str, Any]] = None,
+        *,
+        cache_seconds: int = 900,
+        fresh: bool = False,
+    ) -> Any:
+        params = dict(params or {})
+        if not fresh:
+            result = self.cache.get(url, params, cache_seconds)
+            if result is not None:
+                return result
+        try:
+            response = self.session.get(url, params=params, timeout=self.timeout)
+        except requests.RequestException as exc:
+            raise PipelineError(f"Network error requesting {urlparse(url).path}: {exc.__class__.__name__}") from None
+        if url.startswith(ODDS_API):
+            self.usage_metrics = {
+                name: response.headers.get(name)
+                for name in (
+                    "x-requests-remaining",
+                    "x-requests-used",
+                    "x-requests-last",
+                )
+            }
+        if response.status_code < 200 or response.status_code >= 300:
+            raise PipelineError(f"HTTP {response.status_code} requesting {urlparse(url).path}")
+        try:
+            payload = response.json()
+        except (ValueError, json.JSONDecodeError):
+            raise PipelineError(f"Invalid JSON from {urlparse(url).path}") from None
+        self.cache.put(url, params, payload)
+        return payload
+
+    def nhl(self, path: str, *, cache_seconds: int = 900) -> Any:
+        return self.get_json(f"{NHL_WEB_API}/{path.lstrip('/')}", cache_seconds=cache_seconds)
+
+    def odds(
+        self,
+        path: str,
+        params: Mapping[str, Any],
+        *,
+        cache_seconds: int = 180,
+        fresh: bool = False,
+    ) -> Any:
+        return self.get_json(
+            f"{ODDS_API}/{path.lstrip('/')}",
+            params,
+            cache_seconds=cache_seconds,
+            fresh=fresh,
+        )
+
+    def stats(self, path: str, params: Mapping[str, Any], *, cache_seconds: int = 21600) -> Any:
+        return self.get_json(f"{NHL_STATS_API}/{path.lstrip('/')}", params, cache_seconds=cache_seconds)
+
+
+@dataclass
+class RunResult:
+    game_count: int
+    locked_games: int
+    matched_events: int
+    recommendations: list[dict[str, Any]]
+    tickets: list[list[dict[str, Any]]]
+    warnings: list[str]
+    odds_api_metrics: dict[str, Optional[str]]
+    lines_added: int
+    graded: int
+
+
+class NHLPropsPipeline:
+    def __init__(
+        self,
+        root: Path,
+        api: ApiClient,
+        odds_api_key: Optional[str],
+        *,
+        minimum_sample: int = 8,
+    ):
+        self.root = root
+        self.api = api
+        self.odds_api_key = odds_api_key
+        self.minimum_sample = minimum_sample
+        self.warnings: list[str] = []
+        self.log_path = root / "data" / "daily_props_log.csv"
+
+    def _warn(self, context: str, error: Exception) -> None:
+        message = f"{context}: {error}"
+        if message not in self.warnings:
+            self.warnings.append(message)
+
+    def get_schedule(self, target: date) -> list[dict[str, Any]]:
+        payload = self.api.nhl(f"schedule/{target.isoformat()}")
+        games = _extract_games(payload if isinstance(payload, Mapping) else {})
+        return [
+            game for game in games
+            if _official_et_date(game) == target
+        ]
+
+    def next_slate_date(
+        self,
+        reference: date,
+        horizon_days: int = 400,
+    ) -> tuple[date, list[dict[str, Any]]]:
+        """Find the nearest scheduled Eastern-date slate, searching weekly up to 400 days."""
+        offset = 0
+        while offset <= horizon_days:
+            candidate = reference + timedelta(days=offset)
+            try:
+                payload = self.api.nhl(f"schedule/{candidate.isoformat()}")
+            except PipelineError as exc:
+                raise PipelineError(
+                    f"Official NHL schedule unavailable during next-slate search: {exc}"
+                ) from None
+            games = _extract_games(payload if isinstance(payload, Mapping) else {})
+            upcoming_by_date: dict[date, list[dict[str, Any]]] = defaultdict(list)
+            for game in games:
+                game_date = _official_et_date(game)
+                if game_date and reference <= game_date <= reference + timedelta(days=horizon_days):
+                    upcoming_by_date[game_date].append(game)
+            if upcoming_by_date:
+                selected = min(upcoming_by_date)
+                return selected, upcoming_by_date[selected]
+            offset += 6
+        raise PipelineError(
+            f"No official NHL games found within the {horizon_days}-day next-slate search."
+        )
+
+    def _get_roster(self, team_abbrev: str) -> list[dict[str, Any]]:
+        payload = self.api.nhl(f"roster/{team_abbrev}/current", cache_seconds=21600)
+        players: list[dict[str, Any]] = []
+        if isinstance(payload, list):
+            players = [p for p in payload if isinstance(p, dict)]
+        elif isinstance(payload, Mapping):
+            for position in ("forwards", "defensemen", "goalies"):
+                players.extend(p for p in payload.get(position, []) or [] if isinstance(p, dict))
+            if not players:
+                players.extend(p for p in payload.get("roster", []) or [] if isinstance(p, dict))
+        return players
+
+    def _get_player_logs(self, player_id: int, target: date, game_type: int) -> list[dict[str, Any]]:
+        season = _season_for_date(target)
+        payload = self.api.nhl(
+            f"player/{player_id}/game-log/{season}/{game_type}",
+            cache_seconds=3600,
+        )
+        logs = payload.get("gameLog", []) if isinstance(payload, Mapping) else []
+        if not isinstance(logs, list):
+            return []
+        eligible = []
+        for row in logs:
+            if not isinstance(row, dict):
+                continue
+            log_date = str(row.get("gameDate") or "")[:10]
+            if log_date and log_date < target.isoformat():
+                eligible.append(row)
+        eligible.sort(key=lambda row: str(row.get("gameDate") or ""), reverse=True)
+        return eligible[:82]
+
+    def _event_list(self, target: date) -> list[dict[str, Any]]:
+        if not self.odds_api_key:
+            return []
+        # A wide UTC window handles local dates that cross UTC midnight. The
+        # official schedule fixture is used below to reject other dates/matches.
+        local_start = EASTERN.localize(datetime.combine(target, time.min))
+        local_end = EASTERN.localize(datetime.combine(target + timedelta(days=1), time.min))
+        params = {
+            "apiKey": self.odds_api_key,
+            "dateFormat": "iso",
+            "commenceTimeFrom": (local_start.astimezone(timezone.utc) - timedelta(hours=12)).isoformat(),
+            "commenceTimeTo": (local_end.astimezone(timezone.utc) + timedelta(hours=12)).isoformat(),
+        }
+        payload = self.api.odds(
+            "sports/icehockey_nhl/events", params, cache_seconds=180, fresh=True,
+        )
+        return [event for event in payload if isinstance(event, dict)] if isinstance(payload, list) else []
+
+    def _event_odds(self, event_id: str) -> dict[str, Any]:
+        assert self.odds_api_key
+        params = {
+            "apiKey": self.odds_api_key,
+            "regions": "us",
+            "bookmakers": "fanduel",
+            "markets": ",".join(sorted(ALLOWED_MARKETS)),
+            "oddsFormat": "american",
+            "dateFormat": "iso",
+        }
+        payload = self.api.odds(
+            f"sports/icehockey_nhl/events/{event_id}/odds",
+            params,
+            cache_seconds=180,
+            fresh=True,
+        )
+        if not isinstance(payload, Mapping):
+            raise PipelineError(f"Unexpected odds response for event {event_id}")
+        return dict(payload)
+
+    def _get_team_context(self, target: date, team_ids: set[str]) -> dict[str, dict[str, float]]:
+        try:
+            payload = self.api.stats(
+                "team/summary",
+                {"cayenneExp": f"seasonId={_season_for_date(target)} and gameTypeId=2"},
+            )
+        except PipelineError as exc:
+            self._warn("NHL team defensive rates unavailable; neutral factor used", exc)
+            return {}
+        result = _team_defense_context(payload, team_ids)
+        if not result:
+            self._warn(
+                "NHL team defensive-rate fields unavailable; neutral factor used",
+                PipelineError("no usable stats rows"),
+            )
+        return result
+
+    def _get_powerplay_toi(self, target: date) -> dict[str, dict[str, Any]]:
+        try:
+            payload = self.api.stats(
+                "skater/powerplay",
+                {
+                    "cayenneExp": f"seasonId={_season_for_date(target)} and gameTypeId=2",
+                    "limit": 1000,
+                },
+            )
+        except PipelineError as exc:
+            self._warn("NHL skater power-play TOI unavailable; no PP1 inference made", exc)
+            return {}
+        result = _powerplay_toi_index(payload)
+        if not result:
+            self._warn(
+                "Recognized powerPlayTimeOnIcePerGame field unavailable; PP TOI left blank",
+                PipelineError("no verified per-game values"),
+            )
+        return result
+
+    @staticmethod
+    def _roster_index(roster: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+        return {
+            _clean_team(_player_name(player)): player
+            for player in roster
+            if _player_name(player) and _as_int(player.get("id") or player.get("playerId")) is not None
+        }
+
+    def _make_rows(
+        self,
+        target: date,
+        game: Mapping[str, Any],
+        event: Mapping[str, Any],
+        roster_by_team: Mapping[str, dict[str, dict[str, Any]]],
+        logs_by_player: dict[int, list[dict[str, Any]]],
+        team_context: Mapping[str, Mapping[str, float]],
+        pp_toi: Mapping[str, Mapping[str, Any]],
+    ) -> list[dict[str, Any]]:
+        game_id = str(game.get("id") or game.get("gameId") or "")
+        home_id, home_abbrev, _ = _team_info(game.get("homeTeam"))
+        away_id, away_abbrev, _ = _team_info(game.get("awayTeam"))
+        home_players = roster_by_team.get(home_abbrev, {})
+        away_players = roster_by_team.get(away_abbrev, {})
+        grouped = _parse_odds_outcomes(event)
+        rows = []
+        for (outcome_name, market, point), sides in grouped.items():
+            canonical_market = market.removesuffix("_alternate")
+            player = home_players.get(_clean_team(outcome_name)) or away_players.get(_clean_team(outcome_name))
+            if player is None:
+                # Do not fuzzy-match names: ambiguous identity could attach a
+                # market to the wrong skater.
+                continue
+            player_id = _as_int(player.get("id") or player.get("playerId"))
+            if player_id is None:
+                continue
+            team_abbrev = home_abbrev if player in home_players.values() else away_abbrev
+            opponent = away_abbrev if team_abbrev == home_abbrev else home_abbrev
+            logs = logs_by_player.get(player_id)
+            if logs is None:
+                try:
+                    logs = self._get_player_logs(player_id, target, _game_type(game_id))
+                except PipelineError as exc:
+                    self._warn(f"Player log unavailable for {player_id}", exc)
+                    logs = []
+                logs_by_player[player_id] = logs
+            recent_dates = [str(log.get("gameDate") or "")[:10] for log in logs]
+            valid_recent = [
+                log for log in logs
+                if _stat_value(log, MARKETS[canonical_market]) is not None
+                and log.get("gameDate")
+                and 0 <= (target - date.fromisoformat(str(log["gameDate"])[:10])).days <= 365
+            ]
+            if not recent_dates or not recent_dates[0]:
+                continue
+            try:
+                last_played = date.fromisoformat(recent_dates[0])
+            except ValueError:
+                continue
+            if (target - last_played).days > 14:
+                # Keep the quote in the archive, but it cannot be selected.
+                stale_participation = True
+            else:
+                stale_participation = False
+            values = [_stat_value(log, MARKETS[canonical_market]) for log in valid_recent]
+            values = [value for value in values if value is not None]
+            if len(values) < self.minimum_sample:
+                continue
+            recent_values = values[:7]
+            season_average = sum(values) / len(values)
+            recent_average = sum(recent_values) / len(recent_values)
+            projection = 0.60 * season_average + 0.40 * recent_average
+            toi_values = [_toi_minutes(log) for log in valid_recent]
+            toi_values = [value for value in toi_values if value is not None]
+            season_average_toi = sum(toi_values) / len(toi_values) if toi_values else None
+            recent_toi_values = [_toi_minutes(log) for log in valid_recent[:7]]
+            recent_toi_values = [value for value in recent_toi_values if value is not None]
+            average_toi = (
+                sum(recent_toi_values) / len(recent_toi_values)
+                if recent_toi_values else None
+            )
+            position = _position_group(player.get("positionCode"))
+            minimum_toi = MIN_SEASON_TOI.get(position or "")
+            toi_low = (
+                minimum_toi is None
+                or season_average_toi is None
+                or season_average_toi < minimum_toi
+            )
+            # Point/assist props lean heavily on power-play deployment, but the
+            # published data does not label PP1 membership. Fail closed for those
+            # props instead of promoting a proxy as confirmed PP1.
+            pp_role_unknown = canonical_market in ("player_points", "player_assists")
+            opponent_id = away_id if team_abbrev == home_abbrev else home_id
+            defense_field = (
+                "shotsAgainstPerGame"
+                if canonical_market == "player_shots_on_goal"
+                else "goalsAgainstPerGame"
+            )
+            opponent_stats = team_context.get(opponent_id, {})
+            defense_factor = _defense_multiplier(
+                opponent_stats.get(defense_field),
+                opponent_stats.get(f"league_{defense_field}"),
+            )
+            home_away = "home" if team_abbrev == home_abbrev else "away"
+            adjusted_projection = projection * defense_factor * HOME_AWAY_MULTIPLIER[home_away]
+            for side in ("Over",):
+                prices = sides[side]
+                other_prices = sides["Under"]
+                if not prices:
+                    continue
+                allowed_prices = [
+                    price for price in prices
+                    if _over_price_allowed(market, price["price"])
+                ]
+                if not allowed_prices:
+                    continue
+                market_prob: Optional[float] = None
+                if other_prices:
+                    median_implied = sorted(_implied_probability(p["price"]) for p in prices)
+                    other_implied = sorted(_implied_probability(p["price"]) for p in other_prices)
+                    median_side = median_implied[len(median_implied) // 2]
+                    median_other = other_implied[len(other_implied) // 2]
+                    if median_side is not None and median_other is not None:
+                        market_prob = median_side / (median_side + median_other)
+                model_prob, sample = _empirical_probability(values, point, side)
+                best = max(allowed_prices, key=lambda p: p["decimal"])
+                cushion = adjusted_projection - point
+                edge = cushion / point if point > 0 else 0.0
+                canonical_market = market.removesuffix("_alternate")
+                minimum_cushion = (
+                    CUSHION_MINIMUMS["shots_strong"]
+                    if canonical_market == "player_shots_on_goal"
+                    else CUSHION_MINIMUMS["points_strong"]
+                )
+                gate_reasons = []
+                if stale_participation:
+                    gate_reasons.append("no appearance in last 14 days")
+                if toi_low:
+                    gate_reasons.append(
+                        f"season TOI unavailable or below {minimum_toi:g} min/game"
+                    )
+                if not _cushion_passes(market, cushion):
+                    gate_reasons.append(f"projection cushion below {minimum_cushion:g}")
+                minimum_projection = MIN_PROJECTIONS.get(canonical_market)
+                if minimum_projection is not None and adjusted_projection < minimum_projection:
+                    gate_reasons.append(f"projection below {minimum_projection:g}")
+                if (
+                    canonical_market == "player_shots_on_goal"
+                    and point < MIN_PROJECTIONS["player_shots_on_goal"]
+                ):
+                    gate_reasons.append("offered SOG line below 2.5")
+                minimum_season_average = MIN_SEASON_AVERAGES.get(canonical_market)
+                if (
+                    minimum_season_average is not None
+                    and season_average < minimum_season_average
+                ):
+                    gate_reasons.append(f"season average below {minimum_season_average:g}")
+                if pp_role_unknown:
+                    gate_reasons.append("PP1 deployment is not verifiable")
+                label = _cushion_label(market, cushion)
+                if not label:
+                    gate_reasons.append(f"projection cushion below {minimum_cushion:g}")
+                if edge <= 0:
+                    gate_reasons.append("no positive raw projection edge")
+                rows.append({
+                    "date": target.isoformat(),
+                    "game_id": game_id,
+                    "event_id": str(event.get("id") or ""),
+                    "player_id": str(player_id),
+                    "player": _player_name(player),
+                    "team": team_abbrev,
+                    "opponent": opponent,
+                    "puck_drop": str(game.get("startTimeUTC") or game.get("startTimeUtc") or ""),
+                    "puck_drop_et": _eastern_display(
+                        game.get("startTimeUTC") or game.get("startTimeUtc")
+                    ),
+                    "odds_retrieved_at": datetime.now(timezone.utc).isoformat(timespec="microseconds"),
+                    "odds_source": "live Odds API response; cache bypassed",
+                    "market": market,
+                    "point": point,
+                    "side": side,
+                    "sportsbook": best["book"],
+                    "american_odds": best["price"],
+                    "decimal_odds": round(best["decimal"], 4),
+                    "model_projection": round(adjusted_projection, 3),
+                    "season_average": round(season_average, 3),
+                    "recent_average": round(recent_average, 3),
+                    "average_toi_minutes": round(season_average_toi, 2) if season_average_toi is not None else "",
+                    "pp_toi_per_game_minutes": pp_toi.get(str(player_id), {}).get("minutes", ""),
+                    "pp_toi_raw": pp_toi.get(str(player_id), {}).get("raw", ""),
+                    "cushion": round(cushion, 3),
+                    "model_probability": round(model_prob, 4),
+                    "market_probability": round(market_prob, 4) if market_prob is not None else "",
+                    "edge": round(edge, 4),
+                    "recommendation": label if not gate_reasons else "gated",
+                    "gate_reason": "; ".join(gate_reasons),
+                    "availability_status": "injury status unavailable; roster/recent participation is not medical clearance",
+                    "pp1_status": "PP TOI only; current PP1 assignment unavailable",
+                    "sample_games": sample,
+                    "actual": "",
+                    "grade": "",
+                    "graded_at": "",
+                    "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                })
+        return rows
+
+    def _load_log(self) -> list[dict[str, str]]:
+        try:
+            if not self.log_path.exists():
+                return []
+            with self.log_path.open(newline="", encoding="utf-8") as handle:
+                reader = csv.DictReader(handle)
+                required = {
+                    "date", "game_id", "player_id", "market", "point",
+                    "side", "american_odds",
+                }
+                if not reader.fieldnames or not required.issubset(reader.fieldnames):
+                    raise csv.Error("archive header is missing required columns")
+                rows = []
+                for row in reader:
+                    if None in row:
+                        raise csv.Error("archive row has extra columns")
+                    rows.append(dict(row))
+                return rows
+        except (OSError, csv.Error) as exc:
+            raise PipelineError(
+                f"Could not read existing daily prop log: {exc.__class__.__name__}"
+            ) from None
+
+    def _grade_archives(self, rows: list[dict[str, str]], today: date) -> int:
+        by_player: dict[tuple[str, int, int], list[dict[str, Any]]] = {}
+        final_status: dict[str, bool] = {}
+        graded_count = 0
+        for row in rows:
+            if row.get("grade") in ("win", "loss", "push") or not row.get("player_id"):
+                continue
+            try:
+                game_date = date.fromisoformat(row["date"])
+                if game_date > today:
+                    continue
+                game_id = row["game_id"]
+                if game_id not in final_status:
+                    schedule = self.api.nhl(f"schedule/{game_date.isoformat()}")
+                    schedule_games = _extract_games(schedule if isinstance(schedule, Mapping) else {})
+                    archived_game = next(
+                        (game for game in schedule_games
+                         if str(game.get("id") or game.get("gameId") or "") == str(game_id)),
+                        None,
+                    )
+                    final_status[game_id] = bool(
+                        archived_game
+                        and str(archived_game.get("gameState") or "").upper() in ("FINAL", "OFF")
+                    )
+                if not final_status[game_id]:
+                    continue
+                season = _season_for_date(game_date)
+                game_type = _game_type(game_id)
+                key = (row["player_id"], season, game_type)
+                if key not in by_player:
+                    payload = self.api.nhl(
+                        f"player/{key[0]}/game-log/{season}/{game_type}",
+                        cache_seconds=3600,
+                    )
+                    logs = payload.get("gameLog", []) if isinstance(payload, Mapping) else []
+                    by_player[key] = [log for log in logs if isinstance(log, Mapping)]
+                game_log = next(
+                    (log for log in by_player[key]
+                     if str(log.get("gameId") or log.get("id") or "") == str(game_id)),
+                    None,
+                )
+                if game_log is None:
+                    continue
+                stat = MARKETS.get(str(row.get("market", "")).removesuffix("_alternate"))
+                actual = _stat_value(game_log, stat) if stat else None
+                if actual is None:
+                    continue
+                row["actual"] = str(int(actual) if actual.is_integer() else actual)
+                row["grade"] = _grade(actual, row.get("point"), row.get("side", ""))
+                row["graded_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+                graded_count += 1
+            except (PipelineError, ValueError, TypeError, KeyError) as exc:
+                self._warn(f"Could not grade archived row {row.get('game_id', '')}", exc)
+        return graded_count
+
+    def _save_log(self, existing: list[dict[str, str]], new_rows: list[dict[str, Any]]) -> int:
+        # Include the line and sportsbook in the key: a later price/alternate
+        # cannot replace the original archived quote.
+        keyed: dict[tuple[str, ...], dict[str, Any]] = {}
+        for row in existing:
+            key = tuple(str(row.get(field, "")) for field in
+                        (
+                            "date", "game_id", "player_id", "market", "point",
+                            "side", "sportsbook", "american_odds", "odds_retrieved_at",
+                        ))
+            keyed[key] = row
+        added = 0
+        for row in new_rows:
+            key = tuple(str(row.get(field, "")) for field in
+                        (
+                            "date", "game_id", "player_id", "market", "point",
+                            "side", "sportsbook", "american_odds", "odds_retrieved_at",
+                        ))
+            if key not in keyed:
+                keyed[key] = row
+                added += 1
+            # Existing quotes are immutable by design; grading may update only
+            # result columns on existing rows.
+        temporary_path = self.log_path.with_name(self.log_path.name + ".writing")
+        try:
+            self.log_path.parent.mkdir(parents=True, exist_ok=True)
+            with temporary_path.open("w", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(handle, fieldnames=LOG_FIELDS, extrasaction="ignore")
+                writer.writeheader()
+                for row in keyed.values():
+                    writer.writerow({field: row.get(field, "") for field in LOG_FIELDS})
+                handle.flush()
+                os.fsync(handle.fileno())
+            os.replace(temporary_path, self.log_path)
+        except Exception as exc:
+            try:
+                temporary_path.unlink(missing_ok=True)
+            except OSError:
+                pass
+            raise PipelineError(f"Could not write {self.log_path}: {exc.__class__.__name__}") from None
+        return added
+
+    def run(self, target: date) -> RunResult:
+        games = self.get_schedule(target)
+        existing = self._load_log()
+        graded = self._grade_archives(existing, target)
+        all_new_rows: list[dict[str, Any]] = []
+        matched_events = 0
+        locked = sum(not _is_unstarted(game) for game in games)
+        if not self.odds_api_key:
+            self._warn("ODDS_API_KEY is unset; odds and current prop candidates were not fetched", PipelineError("configuration unavailable"))
+        elif any(_is_unstarted(game) for game in games):
+            try:
+                events = self._event_list(target)
+            except PipelineError as exc:
+                self._warn("Odds API event list unavailable", exc)
+                events = []
+            teams: dict[str, list[dict[str, Any]]] = defaultdict(list)
+            for game in games:
+                if _is_unstarted(game):
+                    for abbrev in (_team_info(game.get("homeTeam"))[1],
+                                   _team_info(game.get("awayTeam"))[1]):
+                        if abbrev:
+                            teams[abbrev].append(game)
+            roster_by_team: dict[str, dict[str, dict[str, Any]]] = {}
+            for abbrev in teams:
+                try:
+                    roster_by_team[abbrev] = self._roster_index(self._get_roster(abbrev))
+                except PipelineError as exc:
+                    self._warn(f"Official roster unavailable for {abbrev}", exc)
+                    roster_by_team[abbrev] = {}
+            logs_by_player: dict[int, list[dict[str, Any]]] = {}
+            participating_team_ids = {
+                team_id
+                for game in games if _is_unstarted(game)
+                for team_id in (_team_info(game.get("homeTeam"))[0],
+                                _team_info(game.get("awayTeam"))[0])
+                if team_id
+            }
+            team_context = self._get_team_context(target, participating_team_ids)
+            pp_toi = self._get_powerplay_toi(target)
+            for game in games:
+                if not _is_unstarted(game):
+                    continue
+                matching = [
+                    event for event in events
+                    if _event_matches_game(event, game, target)
+                ]
+                if len(matching) != 1:
+                    label = str(game.get("id") or game.get("gameId") or "unknown")
+                    self._warn(
+                        f"Odds event mapping for game {label} was {'ambiguous' if matching else 'not found'}; skipped",
+                        PipelineError("no exact fixture match"),
+                    )
+                    continue
+                try:
+                    event = self._event_odds(str(matching[0].get("id") or ""))
+                except PipelineError as exc:
+                    self._warn(f"Odds unavailable for game {game.get('id', '')}", exc)
+                    continue
+                # Never trust a response solely because it was fetched by id.
+                if not _event_matches_game(event, game, target):
+                    self._warn(f"Odds response did not match official game {game.get('id', '')}", PipelineError("fixture mismatch"))
+                    continue
+                matched_events += 1
+                all_new_rows.extend(self._make_rows(
+                    target, game, event, roster_by_team, logs_by_player,
+                    team_context, pp_toi,
+                ))
+        lines_added = self._save_log(existing, all_new_rows)
+        recommendations = self._qualifying_plays(all_new_rows)
+        tickets = self._build_tickets(recommendations, len(games))
+        return RunResult(
+            game_count=len(games),
+            locked_games=locked,
+            matched_events=matched_events,
+            recommendations=recommendations,
+            tickets=tickets,
+            warnings=self.warnings.copy(),
+            odds_api_metrics=dict(getattr(self.api, "usage_metrics", {}) or {}),
+            lines_added=lines_added,
+            graded=graded,
+        )
+
+    @staticmethod
+    def _build_tickets(
+        rows: list[dict[str, Any]],
+        game_count: int,
+        ticket_count: int = 3,
+    ) -> list[list[dict[str, Any]]]:
+        if not rows:
+            return []
+        ranked = sorted(
+            (
+                row for row in rows
+                if row.get("recommendation") in ("TOP PRIORITY", "STRONG LEAN")
+                and not row.get("gate_reason")
+            ),
+            key=lambda row: (
+                1 if row.get("recommendation") == "TOP PRIORITY" else 0,
+                float(row.get("edge") or 0),
+                float(row.get("cushion") or 0),
+            ),
+            reverse=True,
+        )
+        tickets: list[list[dict[str, Any]]] = []
+        used_players: set[str] = set()
+        for ticket_index in range(ticket_count):
+            allowed_labels = (
+                {"TOP PRIORITY"}
+                if ticket_index == 0
+                else {"TOP PRIORITY", "STRONG LEAN"}
+            )
+            ticket: list[dict[str, Any]] = []
+            in_ticket_players: set[str] = set()
+            team_counts: dict[str, int] = defaultdict(int)
+            for row in ranked:
+                if row.get("recommendation") not in allowed_labels:
+                    continue
+                player_id = str(row.get("player_id") or "")
+                team = str(row.get("team") or "")
+                if not player_id or player_id in used_players or player_id in in_ticket_players:
+                    continue
+                if team_counts[team] >= 2:
+                    continue
+                ticket.append(row)
+                in_ticket_players.add(player_id)
+                team_counts[team] += 1
+                if len(ticket) >= 7:
+                    break
+            if len(ticket) < 3:
+                break
+            tickets.append(ticket)
+            used_players.update(str(row.get("player_id") or "") for row in ticket)
+        return tickets
+
+    @staticmethod
+    def _qualifying_plays(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        best_by_player_stat: dict[tuple[str, str], dict[str, Any]] = {}
+        for row in rows:
+            if (
+                row.get("recommendation") not in ("TOP PRIORITY", "STRONG LEAN")
+                or row.get("gate_reason")
+            ):
+                continue
+            key = (
+                str(row.get("player_id") or ""),
+                str(row.get("market") or "").removesuffix("_alternate"),
+            )
+            previous = best_by_player_stat.get(key)
+            if previous is None or (
+                float(row.get("edge") or 0),
+                float(row.get("cushion") or 0),
+            ) > (
+                float(previous.get("edge") or 0),
+                float(previous.get("cushion") or 0),
+            ):
+                best_by_player_stat[key] = row
+        plays = list(best_by_player_stat.values())
+        return sorted(
+            plays,
+            key=lambda row: _parse_utc(row.get("puck_drop"))
+            or datetime.max.replace(tzinfo=timezone.utc),
+        )
+
+
+def _write_report(path: Path, target: date, result: RunResult, odds_configured: bool) -> None:
+    lines = [
+        f"# NHL Player Props — {target.isoformat()}",
+        "",
+        "Conservative research output only; not a betting instruction. "
+        f"Official NHL games: {result.game_count}; locked games: {result.locked_games}; "
+        f"exact Odds API fixtures: {result.matched_events}; archived quote snapshots added: "
+        f"{result.lines_added}; final grades recorded: {result.graded}.",
+        "",
+    ]
+    lines.extend(["## Parlays", ""])
+    if result.tickets:
+        for index, ticket in enumerate(result.tickets, 1):
+            combined_decimal = math.prod(float(row.get("decimal_odds") or 1) for row in ticket)
+            combined_probability = math.prod(float(row.get("model_probability") or 0) for row in ticket)
+            lines.append(
+                f"**Ticket {index}** ({len(ticket)} legs; listed combined decimal odds "
+                f"{combined_decimal:.2f}; illustrative independent-leg model probability "
+                f"{combined_probability:.1%}):"
+            )
+            for row in ticket:
+                lines.append(
+                    f"- {row.get('recommendation')} — {row.get('puck_drop_et') or 'time unavailable'}: "
+                    f"{row.get('player')} Over {row.get('market')} {row.get('point')} "
+                    f"({row.get('american_odds'):+})"
+                )
+            lines.append("")
+    else:
+        lines.extend(["No 3–7 leg tickets met the eligibility and tier rules.", ""])
+    lines.append(
+        "Up to three tickets are formed; Ticket 1 uses TOP PRIORITY only, later tickets "
+        "may also use STRONG LEAN. Each ticket has 3–7 legs, at most two selections per "
+        "player team, and no player is reused across tickets. Combined probability assumes "
+        "independence and is illustrative, not a forecast."
+    )
+    lines.extend(["", "## Top individual plays", ""])
+    if result.recommendations:
+        lines.extend([
+            "| Label | Puck drop (ET) | Player | Game | Market | Over line | FanDuel price | Cushion | Model probability | No-vig market | Raw projection edge | Sample |",
+            "|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        ])
+        for row in result.recommendations:
+            odds = row.get("american_odds")
+            market_probability = row.get("market_probability")
+            market_display = (
+                f"{float(market_probability):.1%}"
+                if market_probability not in (None, "")
+                else "N/A"
+            )
+            lines.append(
+                f"| {row.get('recommendation')} | {row.get('puck_drop_et') or 'N/A'} | "
+                f"{row.get('player')} | {row.get('team')} vs {row.get('opponent')} | "
+                f"{row.get('market')} | {row.get('point')} | "
+                f"{odds:+} | {float(row.get('cushion')):.2f} | "
+                f"{float(row.get('model_probability')):.1%} | "
+                f"{market_display} | "
+                f"{float(row.get('edge')):.1%} | {row.get('sample_games')} |"
+            )
+        lines.append("")
+    else:
+        lines.extend(["No qualifying individual plays for this run.", ""])
+    lines.extend(["## Live Odds & API Credit Audit", ""])
+    lines.append(
+        f"- Odds API key configured: **{'yes' if odds_configured else 'no'}**; live odds requests bypass cache."
+    )
+    lines.append("- Odds markets are restricted to FanDuel prices, exact permitted keys, and `regions=us`.")
+    lines.append("- Over-only alternate lines are eligible; without an Under quote, no-vig market probability is unavailable rather than a reason to drop the Over.")
+    lines.append("- Automatic slate selection prioritizes any games today, including already-started games; otherwise it searches official schedule weeks up to 400 days and fails without overwriting outputs if no slate is found.")
+    lines.append("- Latest Odds API response headers:")
+    for name in ("x-requests-remaining", "x-requests-used", "x-requests-last"):
+        lines.append(f"  - `{name}`: `{(result.odds_api_metrics or {}).get(name) or 'not returned'}`")
+    lines.extend([
+        "- Schedule and Odds API fixtures are isolated by `commence_time` converted to America/New_York, plus exact home/away matchup and start-time proximity.",
+        "- Only NHL games in explicit `FUT` state with future `startTimeUTC` are unlocked. Missing or stale times are locked.",
+        "- Projections blend season and last-seven-game averages 60/40, then adjust by opponent defensive rates capped at ±15% and a 1.03 home / 0.97 away factor.",
+        "- Guardrails: season-average TOI ≥15.5 minutes for forwards (including C/L/R/LW/RW) or ≥19.5 for defensemen; offered SOG line and projection ≥2.5; SOG cushion ≥0.75 STRONG / ≥1.15 TOP; points/assists cushion ≥0.35 STRONG / ≥0.50 TOP and season average ≥0.85/0.60. Main price floor -135; alternate floor -185.",
+        "- Labels use raw cushion. Individual plays retain the highest `(projection - line) / line` per player and canonical stat, then sort by puck drop ET.",
+        "- Injury status is not exposed by the used NHL data: roster membership and recent play are not medical clearance. A best-effort official `skater/powerplay` season lookup records PP TOI only when the explicit `powerPlayTimeOnIcePerGame` field is present; response-field semantics are not independently validated here, and absent/unrecognized values stay blank. PP TOI does not establish current PP1 assignment, so points/assists remain gated.",
+        "- Quotes retain their retrieval timestamp and distinct price snapshots. Grading occurs only when the official NHL schedule marks a game `FINAL` or `OFF`; each saved quote receives the result.",
+        "- `data/daily_props_log.csv` contains the complete archived quotes and grades.",
+    ])
+    if result.warnings:
+        lines.extend(f"- {warning}" for warning in result.warnings)
+    else:
+        lines.append("- No upstream or data-quality warnings.")
+    lines.append("")
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("\n".join(lines), encoding="utf-8")
+    except OSError as exc:
+        raise PipelineError(f"Could not write report {path}: {exc.__class__.__name__}") from None
+
+
+def _parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--date", help="Eastern slate date YYYY-MM-DD (default: nearest scheduled slate; today first)")
+    parser.add_argument("--output-dir", type=Path, help="repository/output root (default: project root)")
+    parser.add_argument("--cache-dir", type=Path, help="JSON cache directory (default: <root>/data/.cache)")
+    parser.add_argument("--timeout", type=float, default=15.0, help="HTTP timeout seconds")
+    parser.add_argument("--minimum-sample", type=int, default=8, help="minimum recent games to assess a line")
+    return parser.parse_args(argv)
+
+
+def main(argv: Optional[list[str]] = None) -> int:
+    args = _parse_args(argv)
+    try:
+        target = date.fromisoformat(args.date) if args.date else datetime.now(EASTERN).date()
+    except ValueError:
+        print("Invalid --date; expected YYYY-MM-DD.", file=sys.stderr)
+        return 2
+    odds_api_key = os.environ.get("ODDS_API_KEY", "").strip()
+    if not odds_api_key:
+        print("ERROR: ODDS_API_KEY is required; no report or CSV was written.", file=sys.stderr)
+        return 2
+    root = args.output_dir or Path(__file__).resolve().parents[1]
+    cache_dir = args.cache_dir or (root / "data" / ".cache")
+    api = ApiClient(JsonCache(cache_dir), timeout=args.timeout)
+    pipeline = NHLPropsPipeline(
+        root, api, odds_api_key,
+        minimum_sample=max(1, args.minimum_sample),
+    )
+    try:
+        if not args.date:
+            target, _ = pipeline.next_slate_date(datetime.now(EASTERN).date())
+        result = pipeline.run(target)
+        result.warnings = pipeline.warnings.copy()
+        _write_report(root / "results" / "README.md", target, result, True)
+    except PipelineError as exc:
+        print(f"Pipeline failed: {exc}", file=sys.stderr)
+        return 1
+    print(
+        f"{target}: {result.game_count} games, {result.matched_events} matched events, "
+        f"{len(result.recommendations)} candidates, {result.graded} grades; "
+        f"report={root / 'results' / 'README.md'}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
