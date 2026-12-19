@@ -2,9 +2,8 @@
 """Build a cautious NHL player-prop research report from official NHL and Odds API data.
 
 The NHL API does not expose a dependable injury report or current power-play units.
-This pipeline therefore never infers either: it reports availability as unverified,
-uses recent game participation only as a recency safeguard, and omits PP1-dependent
-markets altogether.
+This pipeline therefore never infers either: it reports availability and PP1 status
+as unverified and uses recent game participation only as a recency safeguard.
 """
 
 from __future__ import annotations
@@ -20,7 +19,7 @@ import sys
 import unicodedata
 from collections import defaultdict
 from dataclasses import dataclass
-from datetime import date, datetime, time, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Optional
 from urllib.parse import urlparse
@@ -30,7 +29,6 @@ import pytz
 
 
 NHL_WEB_API = "https://api-web.nhle.com/v1"
-NHL_STATS_API = "https://api.nhle.com/stats/rest/en"
 ODDS_API = "https://api.the-odds-api.com/v4"
 EASTERN = pytz.timezone("America/New_York")
 LOG_FIELDS = [
@@ -424,60 +422,32 @@ def _over_price_allowed(market: str, price: Any) -> bool:
 
 
 def _defense_multiplier(opponent_value: Optional[float], league_value: Optional[float]) -> float:
-    if not opponent_value or not league_value or opponent_value <= 0 or league_value <= 0:
+    if opponent_value is None or league_value is None or opponent_value < 0 or league_value <= 0:
         return 1.0
     return max(0.85, min(1.15, opponent_value / league_value))
 
 
-def _team_defense_context(rows: Any, requested_ids: set[str]) -> dict[str, dict[str, float]]:
-    data = rows.get("data", []) if isinstance(rows, Mapping) else []
-    usable = [row for row in data if isinstance(row, Mapping)]
-    averages = {}
-    for field in ("shotsAgainstPerGame", "goalsAgainstPerGame"):
-        vals = []
-        for row in usable:
-            try:
-                val = float(row[field])
-                if math.isfinite(val) and val > 0:
-                    vals.append(val)
-            except (KeyError, TypeError, ValueError):
-                pass
-        if vals:
-            averages[field] = sum(vals) / len(vals)
-    result = {}
-    for row in usable:
-        team_id = str(row.get("teamId") or "")
-        if team_id not in requested_ids:
-            continue
-        result[team_id] = {}
-        for field in ("shotsAgainstPerGame", "goalsAgainstPerGame"):
-            try:
-                result[team_id][field] = float(row[field])
-            except (KeyError, TypeError, ValueError):
-                continue
-        for field, avg in averages.items():
-            result[team_id][f"league_{field}"] = avg
-    return result
-
-
-def _powerplay_toi_index(payload: Any) -> dict[str, dict[str, Any]]:
-    """Use only the explicitly named per-game PP TOI field; never infer PP1."""
-    data = payload.get("data", []) if isinstance(payload, Mapping) else []
-    result = {}
+def _team_defense_context(payload: Any, requested_teams: set[str]) -> dict[str, dict[str, float]]:
+    data = payload.get("standings", []) if isinstance(payload, Mapping) else []
+    rates = {}
     for row in data if isinstance(data, list) else []:
         if not isinstance(row, Mapping):
             continue
-        player_id = _as_int(row.get("playerId"))
-        raw = row.get("powerPlayTimeOnIcePerGame")
-        if player_id is None or raw is None:
+        abbrev = _nested_default(row.get("teamAbbrev"))
+        try:
+            goals = float(row["goalAgainst"])
+            games = float(row["gamesPlayed"])
+        except (KeyError, TypeError, ValueError):
             continue
-        minutes = _toi_minutes({"powerPlayTimeOnIcePerGame": raw})
-        if minutes is not None:
-            result[str(player_id)] = {
-                "minutes": round(minutes, 2),
-                "raw": str(raw),
-            }
-    return result
+        if abbrev and math.isfinite(goals) and goals >= 0 and math.isfinite(games) and games > 0:
+            rates[abbrev] = goals / games
+    if not rates:
+        return {}
+    league_rate = sum(rates.values()) / len(rates)
+    return {
+        team: {"goalsAgainstPerGame": rate, "league_goalsAgainstPerGame": league_rate}
+        for team, rate in rates.items() if team in requested_teams
+    }
 
 
 class JsonCache:
@@ -581,9 +551,6 @@ class ApiClient:
             cache_seconds=cache_seconds,
             fresh=fresh,
         )
-
-    def stats(self, path: str, params: Mapping[str, Any], *, cache_seconds: int = 21600) -> Any:
-        return self.get_json(f"{NHL_STATS_API}/{path.lstrip('/')}", params, cache_seconds=cache_seconds)
 
 
 @dataclass
@@ -691,15 +658,9 @@ class NHLPropsPipeline:
     def _event_list(self, target: date) -> list[dict[str, Any]]:
         if not self.odds_api_key:
             return []
-        # A wide UTC window handles local dates that cross UTC midnight. The
-        # official schedule fixture is used below to reject other dates/matches.
-        local_start = EASTERN.localize(datetime.combine(target, time.min))
-        local_end = EASTERN.localize(datetime.combine(target + timedelta(days=1), time.min))
         params = {
             "apiKey": self.odds_api_key,
             "dateFormat": "iso",
-            "commenceTimeFrom": (local_start.astimezone(timezone.utc) - timedelta(hours=12)).isoformat(),
-            "commenceTimeTo": (local_end.astimezone(timezone.utc) + timedelta(hours=12)).isoformat(),
         }
         payload = self.api.odds(
             "sports/icehockey_nhl/events", params, cache_seconds=180, fresh=True,
@@ -726,40 +687,18 @@ class NHLPropsPipeline:
             raise PipelineError(f"Unexpected odds response for event {event_id}")
         return dict(payload)
 
-    def _get_team_context(self, target: date, team_ids: set[str]) -> dict[str, dict[str, float]]:
+    def _get_team_context(self, team_abbrevs: set[str]) -> dict[str, dict[str, float]]:
         try:
-            payload = self.api.stats(
-                "team/summary",
-                {"cayenneExp": f"seasonId={_season_for_date(target)} and gameTypeId=2"},
-            )
+            payload = self.api.nhl("standings/now", cache_seconds=21600)
         except PipelineError as exc:
             self._warn("NHL team defensive rates unavailable; neutral factor used", exc)
             return {}
-        result = _team_defense_context(payload, team_ids)
-        if not result:
+        result = _team_defense_context(payload, team_abbrevs)
+        missing = team_abbrevs - result.keys()
+        if missing:
             self._warn(
-                "NHL team defensive-rate fields unavailable; neutral factor used",
-                PipelineError("no usable stats rows"),
-            )
-        return result
-
-    def _get_powerplay_toi(self, target: date) -> dict[str, dict[str, Any]]:
-        try:
-            payload = self.api.stats(
-                "skater/powerplay",
-                {
-                    "cayenneExp": f"seasonId={_season_for_date(target)} and gameTypeId=2",
-                    "limit": 1000,
-                },
-            )
-        except PipelineError as exc:
-            self._warn("NHL skater power-play TOI unavailable; no PP1 inference made", exc)
-            return {}
-        result = _powerplay_toi_index(payload)
-        if not result:
-            self._warn(
-                "Recognized powerPlayTimeOnIcePerGame field unavailable; PP TOI left blank",
-                PipelineError("no verified per-game values"),
+                "NHL team defensive rates unavailable; neutral factor used",
+                PipelineError(f"no usable standings rows for {', '.join(sorted(missing))}"),
             )
         return result
 
@@ -779,11 +718,10 @@ class NHLPropsPipeline:
         roster_by_team: Mapping[str, dict[str, dict[str, Any]]],
         logs_by_player: dict[int, list[dict[str, Any]]],
         team_context: Mapping[str, Mapping[str, float]],
-        pp_toi: Mapping[str, Mapping[str, Any]],
     ) -> list[dict[str, Any]]:
         game_id = str(game.get("id") or game.get("gameId") or "")
-        home_id, home_abbrev, _ = _team_info(game.get("homeTeam"))
-        away_id, away_abbrev, _ = _team_info(game.get("awayTeam"))
+        _, home_abbrev, _ = _team_info(game.get("homeTeam"))
+        _, away_abbrev, _ = _team_info(game.get("awayTeam"))
         home_players = roster_by_team.get(home_abbrev, {})
         away_players = roster_by_team.get(away_abbrev, {})
         grouped = _parse_odds_outcomes(event)
@@ -850,17 +788,12 @@ class NHLPropsPipeline:
                 or season_average_toi is None
                 or season_average_toi < minimum_toi
             )
-            # Point/assist props lean heavily on power-play deployment, but the
-            # published data does not label PP1 membership. Fail closed for those
-            # props instead of promoting a proxy as confirmed PP1.
-            pp_role_unknown = canonical_market in ("player_points", "player_assists")
-            opponent_id = away_id if team_abbrev == home_abbrev else home_id
             defense_field = (
                 "shotsAgainstPerGame"
                 if canonical_market == "player_shots_on_goal"
                 else "goalsAgainstPerGame"
             )
-            opponent_stats = team_context.get(opponent_id, {})
+            opponent_stats = team_context.get(opponent, {})
             defense_factor = _defense_multiplier(
                 opponent_stats.get(defense_field),
                 opponent_stats.get(f"league_{defense_field}"),
@@ -902,6 +835,7 @@ class NHLPropsPipeline:
                 if toi_low:
                     gate_reasons.append(
                         f"season TOI unavailable or below {minimum_toi:g} min/game"
+                        if minimum_toi is not None else "skater position unavailable"
                     )
                 if not _cushion_passes(market, cushion):
                     gate_reasons.append(f"projection cushion below {minimum_cushion:g}")
@@ -919,8 +853,6 @@ class NHLPropsPipeline:
                     and season_average < minimum_season_average
                 ):
                     gate_reasons.append(f"season average below {minimum_season_average:g}")
-                if pp_role_unknown:
-                    gate_reasons.append("PP1 deployment is not verifiable")
                 label = _cushion_label(market, cushion)
                 if not label:
                     gate_reasons.append(f"projection cushion below {minimum_cushion:g}")
@@ -950,8 +882,8 @@ class NHLPropsPipeline:
                     "season_average": round(season_average, 3),
                     "recent_average": round(recent_average, 3),
                     "average_toi_minutes": round(season_average_toi, 2) if season_average_toi is not None else "",
-                    "pp_toi_per_game_minutes": pp_toi.get(str(player_id), {}).get("minutes", ""),
-                    "pp_toi_raw": pp_toi.get(str(player_id), {}).get("raw", ""),
+                    "pp_toi_per_game_minutes": "",
+                    "pp_toi_raw": "",
                     "cushion": round(cushion, 3),
                     "model_probability": round(model_prob, 4),
                     "market_probability": round(market_prob, 4) if market_prob is not None else "",
@@ -959,7 +891,7 @@ class NHLPropsPipeline:
                     "recommendation": label if not gate_reasons else "gated",
                     "gate_reason": "; ".join(gate_reasons),
                     "availability_status": "injury status unavailable; roster/recent participation is not medical clearance",
-                    "pp1_status": "PP TOI only; current PP1 assignment unavailable",
+                    "pp1_status": "current PP1 assignment unavailable",
                     "sample_games": sample,
                     "actual": "",
                     "grade": "",
@@ -1118,15 +1050,14 @@ class NHLPropsPipeline:
                     self._warn(f"Official roster unavailable for {abbrev}", exc)
                     roster_by_team[abbrev] = {}
             logs_by_player: dict[int, list[dict[str, Any]]] = {}
-            participating_team_ids = {
-                team_id
+            participating_teams = {
+                abbrev
                 for game in games if _is_unstarted(game)
-                for team_id in (_team_info(game.get("homeTeam"))[0],
-                                _team_info(game.get("awayTeam"))[0])
-                if team_id
+                for abbrev in (_team_info(game.get("homeTeam"))[1],
+                               _team_info(game.get("awayTeam"))[1])
+                if abbrev
             }
-            team_context = self._get_team_context(target, participating_team_ids)
-            pp_toi = self._get_powerplay_toi(target)
+            team_context = self._get_team_context(participating_teams)
             for game in games:
                 if not _is_unstarted(game):
                     continue
@@ -1153,7 +1084,7 @@ class NHLPropsPipeline:
                 matched_events += 1
                 all_new_rows.extend(self._make_rows(
                     target, game, event, roster_by_team, logs_by_player,
-                    team_context, pp_toi,
+                    team_context,
                 ))
         lines_added = self._save_log(existing, all_new_rows)
         recommendations = self._qualifying_plays(all_new_rows)
@@ -1326,10 +1257,10 @@ def _write_report(path: Path, target: date, result: RunResult, odds_configured: 
     lines.extend([
         "- Schedule and Odds API fixtures are isolated by `commence_time` converted to America/New_York, plus exact home/away matchup and start-time proximity.",
         "- Only NHL games in explicit `FUT` state with future `startTimeUTC` are unlocked. Missing or stale times are locked.",
-        "- Projections blend season and last-seven-game averages 60/40, then adjust by opponent defensive rates capped at ±15% and a 1.03 home / 0.97 away factor.",
+        "- Projections blend season and last-seven-game averages 60/40, then adjust points/assists by current standings goals against per game relative to the league, capped at ±15%. Shots use a neutral defensive factor. A 1.03 home / 0.97 away factor also applies.",
         "- Guardrails: season-average TOI ≥15.5 minutes for forwards (including C/L/R/LW/RW) or ≥19.5 for defensemen; offered SOG line and projection ≥2.5; SOG cushion ≥0.75 STRONG / ≥1.15 TOP; points/assists cushion ≥0.35 STRONG / ≥0.50 TOP and season average ≥0.85/0.60. Main price floor -135; alternate floor -185.",
         "- Labels use raw cushion. Individual plays retain the highest `(projection - line) / line` per player and canonical stat, then sort by puck drop ET.",
-        "- Injury status is not exposed by the used NHL data: roster membership and recent play are not medical clearance. A best-effort official `skater/powerplay` season lookup records PP TOI only when the explicit `powerPlayTimeOnIcePerGame` field is present; response-field semantics are not independently validated here, and absent/unrecognized values stay blank. PP TOI does not establish current PP1 assignment, so points/assists remain gated.",
+        "- Injury status and current PP1 assignment are unavailable; roster membership and recent play are not medical clearance. Points/assists do not require PP1 confirmation. PP TOI fields are left blank.",
         "- Quotes retain their retrieval timestamp and distinct price snapshots. Grading occurs only when the official NHL schedule marks a game `FINAL` or `OFF`; each saved quote receives the result.",
         "- `data/daily_props_log.csv` contains the complete archived quotes and grades.",
     ])
