@@ -1,6 +1,6 @@
 # NHL Player Props — 2026-12-19
 
-Conservative research output only; not a betting instruction. Official NHL games: 9; locked games: 3; exact Odds API fixtures: 6; archived quote snapshots added: 277; final grades recorded: 0.
+Conservative research output only; not a betting instruction. Official NHL games: 9; locked games: 3; exact Odds API fixtures: 6; archived quote snapshots added: 279; final grades recorded: 0.
 
 ## Parlays
 
@@ -25,8 +25,8 @@ Up to three tickets are formed; Ticket 1 uses TOP PRIORITY only, later tickets m
 - Over-only alternate lines are eligible; without an Under quote, no-vig market probability is unavailable rather than a reason to drop the Over.
 - Automatic slate selection prioritizes any games today, including already-started games; otherwise it searches official schedule weeks up to 400 days and fails without overwriting outputs if no slate is found.
 - Latest Odds API response headers:
-  - `x-requests-remaining`: `18787`
-  - `x-requests-used`: `1213`
+  - `x-requests-remaining`: `18769`
+  - `x-requests-used`: `1231`
   - `x-requests-last`: `3`
 - Schedule and Odds API fixtures are isolated by `commence_time` converted to America/New_York, plus exact home/away matchup and start-time proximity.
 - Only NHL games in explicit `FUT` state with future `startTimeUTC` are unlocked. Missing or stale times are locked.
