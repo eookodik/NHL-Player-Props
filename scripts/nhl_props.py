@@ -75,6 +75,9 @@ MIN_SEASON_AVERAGES = {
     "player_assists": 0.60,
 }
 MIN_SEASON_TOI = {"F": 15.5, "D": 19.5}
+PARLAY_MIN_TOI = {"F": 17.0, "D": 22.0}
+PARLAY_MIN_RECENT_TOI = {"F": 16.0, "D": 20.0}
+PARLAY_EXCLUDED_PLAYERS = {"beckett sennecke", "jimmy snuggerud"}
 MIN_OVER_PRICE = {"main": -135, "alternate": -185}
 HOME_AWAY_MULTIPLIER = {"home": 1.03, "away": 0.97}
 TEAM_ALIASES = {
@@ -301,6 +304,21 @@ def _empirical_probability(values: Iterable[float], point: float, side: str) -> 
     wins = sum(v > point if side == "Over" else v < point for v in observed)
     # Laplace smoothing limits small-sample certainty. Ties are not wins either way.
     return (wins + 1.0) / (len(observed) + 2.0), len(observed)
+
+
+def _has_prior_experience(profile: Any, target: date) -> bool:
+    totals = profile.get("seasonTotals", []) if isinstance(profile, Mapping) else []
+    if not isinstance(totals, list):
+        return False
+    season = _season_for_date(target)
+    return any(
+        isinstance(entry, Mapping)
+        and entry.get("leagueAbbrev") == "NHL"
+        and _as_int(entry.get("gameTypeId")) == 2
+        and (_as_int(entry.get("season")) or season) < season
+        and (_as_int(entry.get("gamesPlayed")) or 0) > 25
+        for entry in totals
+    )
 
 
 def _parse_odds_outcomes(
@@ -882,6 +900,18 @@ class NHLPropsPipeline:
                     "season_average": round(season_average, 3),
                     "recent_average": round(recent_average, 3),
                     "average_toi_minutes": round(season_average_toi, 2) if season_average_toi is not None else "",
+                    "recent_toi_minutes": round(average_toi, 2) if average_toi is not None else "",
+                    "position_group": position,
+                    "game_environment": (
+                        team_context[team_abbrev]["goalsAgainstPerGame"]
+                        + team_context[opponent]["goalsAgainstPerGame"]
+                        - 2 * team_context[opponent]["league_goalsAgainstPerGame"]
+                        if team_abbrev in team_context and opponent in team_context
+                        and all(key in team_context[opponent] for key in
+                                ("goalsAgainstPerGame", "league_goalsAgainstPerGame"))
+                        and "goalsAgainstPerGame" in team_context[team_abbrev]
+                        else None
+                    ),
                     "pp_toi_per_game_minutes": "",
                     "pp_toi_raw": "",
                     "cushion": round(cushion, 3),
@@ -1088,7 +1118,24 @@ class NHLPropsPipeline:
                 ))
         lines_added = self._save_log(existing, all_new_rows)
         recommendations = self._qualifying_plays(all_new_rows)
-        tickets = self._build_tickets(recommendations, len(games))
+        parlay_rows = []
+        experienced: dict[str, bool] = {}
+        for row in all_new_rows:
+            if not self._parlay_eligible(row):
+                continue
+            player_id = row["player_id"]
+            if player_id not in experienced:
+                try:
+                    profile = self.api.nhl(f"player/{player_id}/landing", cache_seconds=21600)
+                    if not isinstance(profile, Mapping) or not isinstance(profile.get("seasonTotals"), list):
+                        raise PipelineError("player profile has no season totals")
+                    experienced[player_id] = _has_prior_experience(profile, target)
+                except PipelineError as exc:
+                    self._warn(f"Prior NHL experience unavailable for {player_id}", exc)
+                    experienced[player_id] = False
+            if experienced[player_id]:
+                parlay_rows.append(row)
+        tickets = self._build_tickets(parlay_rows)
         return RunResult(
             game_count=len(games),
             locked_games=locked,
@@ -1102,40 +1149,49 @@ class NHLPropsPipeline:
         )
 
     @staticmethod
-    def _build_tickets(
-        rows: list[dict[str, Any]],
-        game_count: int,
-        ticket_count: int = 3,
-    ) -> list[list[dict[str, Any]]]:
-        if not rows:
-            return []
+    def _parlay_eligible(row: Mapping[str, Any]) -> bool:
+        position = row.get("position_group")
+        try:
+            probability = float(row["model_probability"])
+            season_toi = float(row["average_toi_minutes"])
+            recent_toi = float(row["recent_toi_minutes"])
+            point = float(row["point"])
+        except (KeyError, TypeError, ValueError):
+            return False
+        market = str(row.get("market") or "").removesuffix("_alternate")
+        reasons = set(str(row.get("gate_reason") or "").split("; ")) - {""}
+        if market == "player_shots_on_goal" and point == 1.5:
+            reasons.discard("offered SOG line below 2.5")
+        return (
+            position in PARLAY_MIN_TOI and math.isfinite(probability)
+            and probability >= 0.62 and math.isfinite(season_toi)
+            and season_toi >= PARLAY_MIN_TOI[position] and math.isfinite(recent_toi)
+            and recent_toi >= PARLAY_MIN_RECENT_TOI[position]
+            and _clean_team(row.get("player") or "") not in PARLAY_EXCLUDED_PLAYERS
+            and row.get("side") == "Over" and not reasons
+            and ((market == "player_points" and point == 0.5)
+                 or (market == "player_shots_on_goal" and point in (1.5, 2.5)))
+        )
+
+    @staticmethod
+    def _build_tickets(rows: list[dict[str, Any]]) -> list[list[dict[str, Any]]]:
         ranked = sorted(
-            (
-                row for row in rows
-                if row.get("recommendation") in ("TOP PRIORITY", "STRONG LEAN")
-                and not row.get("gate_reason")
-            ),
+            (row for row in rows if NHLPropsPipeline._parlay_eligible(row)),
             key=lambda row: (
-                1 if row.get("recommendation") == "TOP PRIORITY" else 0,
-                float(row.get("edge") or 0),
+                float(row["model_probability"]) + max(-0.05, min(0.05,
+                    float(row.get("game_environment") or 0) * 0.05)),
+                float(row["model_probability"]),
                 float(row.get("cushion") or 0),
             ),
             reverse=True,
         )
         tickets: list[list[dict[str, Any]]] = []
         used_players: set[str] = set()
-        for ticket_index in range(ticket_count):
-            allowed_labels = (
-                {"TOP PRIORITY"}
-                if ticket_index == 0
-                else {"TOP PRIORITY", "STRONG LEAN"}
-            )
+        for size in (4, 5, 6):
             ticket: list[dict[str, Any]] = []
             in_ticket_players: set[str] = set()
             team_counts: dict[str, int] = defaultdict(int)
             for row in ranked:
-                if row.get("recommendation") not in allowed_labels:
-                    continue
                 player_id = str(row.get("player_id") or "")
                 team = str(row.get("team") or "")
                 if not player_id or player_id in used_players or player_id in in_ticket_players:
@@ -1145,12 +1201,13 @@ class NHLPropsPipeline:
                 ticket.append(row)
                 in_ticket_players.add(player_id)
                 team_counts[team] += 1
-                if len(ticket) >= 7:
+                if len(ticket) == size:
                     break
-            if len(ticket) < 3:
-                break
-            tickets.append(ticket)
-            used_players.update(str(row.get("player_id") or "") for row in ticket)
+            if len(ticket) == size:
+                tickets.append(ticket)
+                used_players.update(in_ticket_players)
+            else:
+                tickets.append([])
         return tickets
 
     @staticmethod
@@ -1184,6 +1241,27 @@ class NHLPropsPipeline:
 
 
 def _write_report(path: Path, target: date, result: RunResult, odds_configured: bool) -> None:
+    def prop_name(row: Mapping[str, Any]) -> str:
+        market = str(row.get("market") or "").removesuffix("_alternate")
+        stat = {"player_points": "Points", "player_shots_on_goal": "Shots on Goal",
+                "player_assists": "Assists"}.get(market, market)
+        return f"{int(float(row['point']) + 0.5)}+ {stat}"
+
+    def table(rows: list[dict[str, Any]]) -> list[str]:
+        output = [
+            "| Puck Drop ET | Player | Prop | Odds | Projection | Edge | Hit Estimate | Tier |",
+            "|---|---|---|---:|---:|---:|---:|---|",
+        ]
+        for row in rows:
+            output.append(
+                f"| {row.get('puck_drop_et') or 'N/A'} | {row.get('player')} | "
+                f"{prop_name(row)} | {row['american_odds']:+} | "
+                f"{float(row['model_projection']):.2f} | {float(row['edge']):.1%} | "
+                f"{float(row['model_probability']):.1%} | "
+                f"{_cushion_label(str(row['market']), float(row['cushion']))} |"
+            )
+        return output
+
     lines = [
         f"# NHL Player Props — {target.isoformat()}",
         "",
@@ -1193,54 +1271,31 @@ def _write_report(path: Path, target: date, result: RunResult, odds_configured: 
         f"{result.lines_added}; final grades recorded: {result.graded}.",
         "",
     ]
-    lines.extend(["## Parlays", ""])
-    if result.tickets:
-        for index, ticket in enumerate(result.tickets, 1):
+    lines.extend(["## Zero-Overlap NHL Player Prop Parlays", ""])
+    for index, title in enumerate(("4-Leg Core", "5-Leg Matchup", "6-Leg Max Payout")):
+        lines.extend([f"### {title}", ""])
+        ticket = result.tickets[index] if index < len(result.tickets) else []
+        if ticket:
             combined_decimal = math.prod(float(row.get("decimal_odds") or 1) for row in ticket)
             combined_probability = math.prod(float(row.get("model_probability") or 0) for row in ticket)
             lines.append(
-                f"**Ticket {index}** ({len(ticket)} legs; listed combined decimal odds "
-                f"{combined_decimal:.2f}; illustrative independent-leg model probability "
-                f"{combined_probability:.1%}):"
+                f"Listed combined decimal odds: {combined_decimal:.2f}; illustrative "
+                f"independent-leg hit estimate: {combined_probability:.1%}."
             )
-            for row in ticket:
-                lines.append(
-                    f"- {row.get('recommendation')} — {row.get('puck_drop_et') or 'time unavailable'}: "
-                    f"{row.get('player')} Over {row.get('market')} {row.get('point')} "
-                    f"({row.get('american_odds'):+})"
-                )
             lines.append("")
-    else:
-        lines.extend(["No 3–7 leg tickets met the eligibility and tier rules.", ""])
+            lines.extend(table(ticket))
+            lines.append("")
+        else:
+            lines.extend(["Not available: insufficient eligible, non-overlapping players.", ""])
     lines.append(
-        "Up to three tickets are formed; Ticket 1 uses TOP PRIORITY only, later tickets "
-        "may also use STRONG LEAN. Each ticket has 3–7 legs, at most two selections per "
-        "player team, and no player is reused across tickets. Combined probability assumes "
-        "independence and is illustrative, not a forecast."
+        "Each player appears on at most one ticket; each ticket has at most two players "
+        "per team. Hit estimates are Laplace-smoothed historical hit rates, not "
+        "projection-derived probabilities. Combined estimates assume independence; "
+        "same-game legs can be correlated."
     )
-    lines.extend(["", "## Top individual plays", ""])
+    lines.extend(["", "## Top Individual NHL Player Prop Plays", ""])
     if result.recommendations:
-        lines.extend([
-            "| Label | Puck drop (ET) | Player | Game | Market | Over line | FanDuel price | Cushion | Model probability | No-vig market | Raw projection edge | Sample |",
-            "|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
-        ])
-        for row in result.recommendations:
-            odds = row.get("american_odds")
-            market_probability = row.get("market_probability")
-            market_display = (
-                f"{float(market_probability):.1%}"
-                if market_probability not in (None, "")
-                else "N/A"
-            )
-            lines.append(
-                f"| {row.get('recommendation')} | {row.get('puck_drop_et') or 'N/A'} | "
-                f"{row.get('player')} | {row.get('team')} vs {row.get('opponent')} | "
-                f"{row.get('market')} | {row.get('point')} | "
-                f"{odds:+} | {float(row.get('cushion')):.2f} | "
-                f"{float(row.get('model_probability')):.1%} | "
-                f"{market_display} | "
-                f"{float(row.get('edge')):.1%} | {row.get('sample_games')} |"
-            )
+        lines.extend(table(result.recommendations))
         lines.append("")
     else:
         lines.extend(["No qualifying individual plays for this run.", ""])
@@ -1260,6 +1315,10 @@ def _write_report(path: Path, target: date, result: RunResult, odds_configured: 
         "- Projections blend season and last-seven-game averages 60/40, then adjust points/assists by current standings goals against per game relative to the league, capped at ±15%. Shots use a neutral defensive factor. A 1.03 home / 0.97 away factor also applies.",
         "- Guardrails: season-average TOI ≥15.5 minutes for forwards (including C/L/R/LW/RW) or ≥19.5 for defensemen; offered SOG line and projection ≥2.5; SOG cushion ≥0.75 STRONG / ≥1.15 TOP; points/assists cushion ≥0.35 STRONG / ≥0.50 TOP and season average ≥0.85/0.60. Main price floor -135; alternate floor -185.",
         "- Labels use raw cushion. Individual plays retain the highest `(projection - line) / line` per player and canonical stat, then sort by puck drop ET.",
+        "- Parlay candidates require a hit estimate ≥62%, 1+ points or 2+/3+ shots, a prior NHL regular season with more than 25 games, and season/recent TOI ≥17/16 minutes for forwards or ≥22/20 for defensemen. TOI is a role proxy, not verified top-six or PP1 status.",
+        "- Beckett Sennecke and Jimmy Snuggerud are explicitly excluded from parlays.",
+        "- Parlay ranking adds a capped ±5 percentage-point adjustment to the historical hit estimate based on both teams' goals-against rates relative to league average. This is a game-environment proxy, not a sportsbook total; the displayed hit estimate is unadjusted.",
+        "- Primary assists are unavailable in these feeds; total assists in individual plays are not primary-assist props. The experience filter is conservative but does not prove current lineup or injury status.",
         "- Injury status and current PP1 assignment are unavailable; roster membership and recent play are not medical clearance. Points/assists do not require PP1 confirmation. PP TOI fields are left blank.",
         "- Quotes retain their retrieval timestamp and distinct price snapshots. Grading occurs only when the official NHL schedule marks a game `FINAL` or `OFF`; each saved quote receives the result.",
         "- `data/daily_props_log.csv` contains the complete archived quotes and grades.",

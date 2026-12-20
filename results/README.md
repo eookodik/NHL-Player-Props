@@ -2,29 +2,25 @@
 
 Conservative research output only; not a betting instruction. Official NHL games: 9; locked games: 1; exact Odds API fixtures: 8; archived quote snapshots added: 379; final grades recorded: 556.
 
-## Parlays
+**Archived snapshot:** The tables below predate the zero-overlap generator. Live odds, player experience, and current game status were not refreshed for this update; do not treat these historical individual plays as current picks.
 
-**Ticket 1** (7 legs; listed combined decimal odds 33.74; illustrative independent-leg model probability 5.6%):
-- TOP PRIORITY — 2026-12-20 19:00 EST: Arseny Gritsyuk Over player_points_alternate 0.5 (-132)
-- TOP PRIORITY — 2026-12-20 18:00 EST: Alex Laferriere Over player_points_alternate 0.5 (-120)
-- TOP PRIORITY — 2026-12-20 19:00 EST: Filip Forsberg Over player_points_alternate 0.5 (-172)
-- TOP PRIORITY — 2026-12-20 19:00 EST: Steven Stamkos Over player_points_alternate 0.5 (-166)
-- TOP PRIORITY — 2026-12-20 17:00 EST: Kyle Connor Over player_shots_on_goal_alternate 2.5 (-184)
-- TOP PRIORITY — 2026-12-20 19:00 EST: Connor McDavid Over player_points_alternate 1.5 (-140)
-- TOP PRIORITY — 2026-12-20 19:00 EST: Leon Draisaitl Over player_shots_on_goal_alternate 2.5 (-178)
+## Zero-Overlap NHL Player Prop Parlays
 
-**Ticket 2** (7 legs; listed combined decimal odds 35.26; illustrative independent-leg model probability 3.5%):
-- STRONG LEAN — 2026-12-20 19:00 EST: Roman Josi Over player_points_alternate 0.5 (-158)
-- STRONG LEAN — 2026-12-20 13:00 EST: Morgan Geekie Over player_points_alternate 0.5 (-156)
-- STRONG LEAN — 2026-12-20 19:00 EST: Connor Brown Over player_points_alternate 0.5 (-140)
-- STRONG LEAN — 2026-12-20 19:00 EST: Beckett Sennecke Over player_points_alternate 0.5 (-172)
-- STRONG LEAN — 2026-12-20 19:00 EST: Alexis Lafrenière Over player_points_alternate 0.5 (-128)
-- STRONG LEAN — 2026-12-20 19:00 EST: Ryan O'Reilly Over player_points_alternate 0.5 (-162)
-- STRONG LEAN — 2026-12-20 19:00 EST: Mika Zibanejad Over player_points_alternate 0.5 (-146)
+### 4-Leg Core
 
-Up to three tickets are formed; Ticket 1 uses TOP PRIORITY only, later tickets may also use STRONG LEAN. Each ticket has 3–7 legs, at most two selections per player team, and no player is reused across tickets. Combined probability assumes independence and is illustrative, not a forecast.
+Not available: a fresh run is required.
 
-## Top individual plays
+### 5-Leg Matchup
+
+Not available: a fresh run is required.
+
+### 6-Leg Max Payout
+
+Not available: a fresh run is required.
+
+Tickets use a ≥62% historical hit estimate, conservative prior-experience and ice-time filters, and a team goals-against environment proxy. Beckett Sennecke and Jimmy Snuggerud are explicitly excluded. Ice time does not verify top-six or PP1 status, and the proxy is not a quoted game total. Primary-assist props are unavailable. A fresh run requires `ODDS_API_KEY`; see `NHL_PROPS_INSTRUCTIONS.md`.
+
+## Top Individual NHL Player Prop Plays
 
 | Label | Puck drop (ET) | Player | Game | Market | Over line | FanDuel price | Cushion | Model probability | No-vig market | Raw projection edge | Sample |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|

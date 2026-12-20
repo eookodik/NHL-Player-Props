@@ -244,6 +244,60 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(props._defense_multiplier(None, 5), 1.0)
         self.assertEqual(props.HOME_AWAY_MULTIPLIER, {"home": 1.03, "away": 0.97})
 
+    def test_prior_experience_rejects_rookies_and_missing_profiles(self):
+        target = date(2026, 3, 7)
+        prior = {"leagueAbbrev": "NHL", "gameTypeId": 2,
+                 "season": 20242025, "gamesPlayed": 26}
+        self.assertTrue(props._has_prior_experience({"seasonTotals": [prior]}, target))
+        for change in ({"gamesPlayed": 25}, {"season": 20252026},
+                       {"leagueAbbrev": "AHL"}, {"gameTypeId": 3}):
+            self.assertFalse(props._has_prior_experience(
+                {"seasonTotals": [{**prior, **change}]}, target))
+        self.assertFalse(props._has_prior_experience({"seasonTotals": None}, target))
+        self.assertFalse(props._has_prior_experience({}, target))
+
+    def test_parlay_pipeline_filters_experience_and_renders_all_tickets(self):
+        target = date(2026, 3, 7)
+        game = nhl_game()
+        event = odds_event()
+        rows = [{
+            "recommendation": "TOP PRIORITY", "gate_reason": "",
+            "player_id": str(i), "player": f"Player {i}", "team": f"team-{i % 4}",
+            "game_id": str(game["id"]), "position_group": "F",
+            "average_toi_minutes": 18, "recent_toi_minutes": 17,
+            "market": "player_points", "point": 0.5, "side": "Over",
+            "model_probability": 0.7, "model_projection": 1.1,
+            "edge": 1.2, "cushion": 0.6, "american_odds": -120,
+            "decimal_odds": 1.8333, "puck_drop": game["startTimeUTC"],
+            "puck_drop_et": "2026-03-07 22:30 EST",
+        } for i in range(16)]
+
+        class ProfileApi(FakeApi):
+            def nhl(self, path, **kwargs):
+                if path.endswith("/landing"):
+                    player_id = int(path.split("/")[1])
+                    return {"seasonTotals": [{
+                        "leagueAbbrev": "NHL", "gameTypeId": 2,
+                        "season": 20242025, "gamesPlayed": 0 if player_id == 0 else 26,
+                    }]}
+                return super().nhl(path, **kwargs)
+
+        pipeline = props.NHLPropsPipeline(TEST_OUTPUT, ProfileApi(), "test-key")
+        with patch.object(pipeline, "get_schedule", return_value=[game]), \
+             patch.object(pipeline, "_event_list", return_value=[event]), \
+             patch.object(pipeline, "_event_odds", return_value=event), \
+             patch.object(pipeline, "_make_rows", return_value=rows), \
+             patch.object(pipeline, "_get_team_context", return_value={}), \
+             patch("nhl_props._is_unstarted", return_value=True):
+            result = pipeline.run(target)
+        self.assertEqual([len(ticket) for ticket in result.tickets], [4, 5, 6])
+        self.assertNotIn("0", {row["player_id"] for ticket in result.tickets for row in ticket})
+        report_path = TEST_OUTPUT / "results" / "README.md"
+        props._write_report(report_path, target, result, True)
+        report = report_path.read_text(encoding="utf-8")
+        self.assertEqual(report.count("| Puck Drop ET | Player | Prop | Odds | Projection | Edge | Hit Estimate | Tier |"), 4)
+        self.assertIn("| Player 1 | 1+ Points | -120 | 1.10 | 120.0% | 70.0% | TOP PRIORITY |", report)
+
     def test_standings_defense_rates_use_all_valid_teams(self):
         standings = {"standings": [
             {"teamAbbrev": {"default": "TOR"}, "goalAgainst": 30, "gamesPlayed": 10},
@@ -337,6 +391,13 @@ class PipelineTest(unittest.TestCase):
                 "edge": -0.2,  # Labels/ticket eligibility come from raw cushion, not edge.
                 "cushion": 1.2 if label == "TOP PRIORITY" else 0.8,
                 "sample_games": 10,
+                "model_probability": 0.7,
+                "average_toi_minutes": 18,
+                "recent_toi_minutes": 17,
+                "position_group": "F",
+                "market": "player_points",
+                "point": 0.5,
+                "side": "Over",
                 "game_id": f"game-{index}",
                 "player_id": f"player-{index}",
                 "team": f"team-{index % 4}",
@@ -349,7 +410,6 @@ class PipelineTest(unittest.TestCase):
 
         two_top = [candidate(0, "TOP PRIORITY"), candidate(1, "TOP PRIORITY")]
         two_top.extend(candidate(index, "STRONG LEAN") for index in range(2, 12))
-        self.assertEqual(props.NHLPropsPipeline._build_tickets(two_top, 12), [])
         self.assertEqual(len(props.NHLPropsPipeline._qualifying_plays(two_top)), 12)
         sorted_plays = props.NHLPropsPipeline._qualifying_plays(two_top)
         self.assertTrue(sorted_plays[0]["puck_drop"].startswith("2026-03-07T18:00:00"))
@@ -363,27 +423,12 @@ class PipelineTest(unittest.TestCase):
         self.assertIn("player_shots_on_goal_alternate", [row["market"] for row in deduped])
         self.assertNotIn("player_shots_on_goal", [row["market"] for row in deduped])
 
-        three_top = [candidate(index, "TOP PRIORITY") for index in range(3)]
-        tickets = props.NHLPropsPipeline._build_tickets(three_top, 3)
-        self.assertEqual([len(ticket) for ticket in tickets], [3])
-        self.assertTrue(all(row["recommendation"] == "TOP PRIORITY" for row in tickets[0]))
-
-        mixed = [candidate(index, "TOP PRIORITY") for index in range(3)]
-        mixed.extend(candidate(index, "STRONG LEAN") for index in range(3, 10))
-        mixed_tickets = props.NHLPropsPipeline._build_tickets(mixed, 10)
-        self.assertEqual([len(ticket) for ticket in mixed_tickets], [3, 7])
-        self.assertTrue(all(row["recommendation"] == "TOP PRIORITY" for row in mixed_tickets[0]))
-        self.assertTrue(all(row["recommendation"] in ("TOP PRIORITY", "STRONG LEAN")
-                            for row in mixed_tickets[1]))
-        self.assertFalse(
-            {row["player_id"] for row in mixed_tickets[0]}
-            & {row["player_id"] for row in mixed_tickets[1]}
-        )
-
-        many = [candidate(index, "TOP PRIORITY") for index in range(21)]
+        few = [candidate(index, "TOP PRIORITY") for index in range(3)]
+        self.assertEqual(props.NHLPropsPipeline._build_tickets(few), [[], [], []])
+        many = [candidate(index, "TOP PRIORITY") for index in range(15)]
         many.insert(1, {**candidate(99, "TOP PRIORITY"), "player_id": "player-0"})
-        tickets = props.NHLPropsPipeline._build_tickets(many, 1)
-        self.assertEqual([len(ticket) for ticket in tickets], [7, 7, 7])
+        tickets = props.NHLPropsPipeline._build_tickets(many)
+        self.assertEqual([len(ticket) for ticket in tickets], [4, 5, 6])
         player_sets = [{row["player_id"] for row in ticket} for ticket in tickets]
         for ticket in tickets:
             self.assertEqual(len(ticket), len({row["player_id"] for row in ticket}))
@@ -395,6 +440,22 @@ class PipelineTest(unittest.TestCase):
             for row in ticket:
                 teams[row["team"]] = teams.get(row["team"], 0) + 1
             self.assertLessEqual(max(teams.values()), 2)
+
+        base = candidate(100, "TOP PRIORITY")
+        for changes in ({"model_probability": 0.6199}, {"average_toi_minutes": 16.99},
+                        {"recent_toi_minutes": 15.99}, {"position_group": ""},
+                        {"market": "player_assists"}, {"point": 1.5},
+                        {"player": "Beckett Sennecke"}, {"player": "Jimmy Snuggerud"},
+                        {"gate_reason": "no appearance in last 14 days"}):
+            self.assertFalse(props.NHLPropsPipeline._parlay_eligible({**base, **changes}))
+        self.assertTrue(props.NHLPropsPipeline._parlay_eligible({
+            **base, "market": "player_shots_on_goal_alternate", "point": 1.5,
+            "gate_reason": "offered SOG line below 2.5", "model_probability": 0.62,
+        }))
+        ranked = [candidate(i, "TOP PRIORITY") for i in range(5)]
+        ranked[0]["game_environment"] = -1
+        ranked[-1]["game_environment"] = 1
+        self.assertEqual(props.NHLPropsPipeline._build_tickets(ranked)[0][0]["player_id"], "player-4")
 
     def test_stale_fut_is_locked_by_puck_drop_time(self):
         from datetime import datetime, timezone, timedelta
@@ -502,8 +563,8 @@ class PipelineTest(unittest.TestCase):
         self.assertIn("`x-requests-used`: `8`", report_text)
         self.assertIn("`x-requests-last`: `2`", report_text)
         headings = [
-            report_text.index("## Parlays"),
-            report_text.index("## Top individual plays"),
+            report_text.index("## Zero-Overlap NHL Player Prop Parlays"),
+            report_text.index("## Top Individual NHL Player Prop Plays"),
             report_text.index("## Live Odds & API Credit Audit"),
         ]
         self.assertEqual(headings, sorted(headings))

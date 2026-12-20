@@ -37,11 +37,29 @@ Standard prices must be at least -135; alternate prices must be at least -185.
 The best qualifying edge per player and stat is selected; an unqualified leg
 is never promoted to fill a ticket.
 
-Ticket 1 uses only **TOP PRIORITY** players. Later tickets may also use
-**STRONG LEAN** players. A ticket needs at least three eligible players and
-has at most seven; no player can appear twice on a ticket or on another ticket,
-and no more than two players on a ticket can come from the same team. If too
-few qualifying players remain, no further ticket is made.
+The dedicated parlay generator makes 4-, 5-, and 6-leg tickets in that order.
+It never reuses a player and allows at most two players per team per ticket.
+Each ticket is omitted if it cannot be filled without relaxing the rules.
+Candidates must have a smoothed historical hit estimate of at least 62%,
+a 1+ points or 2+/3+ shots line, and more than 25 NHL regular-season games
+in a prior season. Players with missing experience are excluded. This
+conservative experience screen can also exclude established players; it
+does not identify every possible low-floor skater. Beckett Sennecke and
+Jimmy Snuggerud are explicitly excluded from parlays. Season and recent
+average ice time must respectively reach 17 and 16 minutes for forwards or
+22 and 20 minutes for defensemen. These are proxies, not verified top-six
+or PP1 assignments, so bottom-six players cannot be categorically excluded.
+Existing price, projection, cushion, participation, and availability-data
+guardrails still apply; the 2+ shots line is permitted for parlays only.
+
+Ticket ranking combines the hit estimate with a capped ±5 percentage-point
+adjustment from both teams' goals-against rates relative to the league.
+That is a scoring-environment proxy, not a quoted game total. The displayed
+hit estimate remains the unadjusted historical rate and is not a
+projection-derived probability. The independent-leg combined estimate is
+illustrative, especially for correlated same-game selections. The feed
+offers total assists, not primary-assist props; the generator does not
+mislabel one as the other.
 
 The report uses `America/New_York` dates and times, and shows the odds and
 credit information returned by the API. Only the selected game date is queried
