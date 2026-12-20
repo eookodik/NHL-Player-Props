@@ -213,6 +213,19 @@ class PipelineTest(unittest.TestCase):
             {"TOR": home_roster, "MTL": {}}, {}, {},
         )
         self.assertEqual(len(rows), 3)
+        self.assertTrue(all(
+            (row["team"], row["away_team"], row["home_team"]) == ("TOR", "MTL", "TOR")
+            for row in rows
+        ))
+        away_rows = pipeline._make_rows(
+            date(2026, 3, 7), game, event,
+            {"TOR": {}, "MTL": home_roster}, {}, {},
+        )
+        self.assertTrue(all(
+            (row["team"], row["away_team"], row["home_team"]) == ("MTL", "MTL", "TOR")
+            for row in away_rows
+        ))
+        self.assertEqual(len(away_rows), 3)
         by_market = {(row["market"], row["point"]): row for row in rows}
         expected = (0.60 * 3.7 + 0.40 * 4.0) * 1.03
         self.assertAlmostEqual(by_market[("player_shots_on_goal", 3.5)]["model_projection"], expected, places=3)
@@ -263,13 +276,14 @@ class PipelineTest(unittest.TestCase):
         rows = [{
             "recommendation": "TOP PRIORITY", "gate_reason": "",
             "player_id": str(i), "player": f"Player {i}", "team": f"team-{i % 4}",
+            "away_team": "MTL", "home_team": "TOR",
             "game_id": str(game["id"]), "position_group": "F",
             "average_toi_minutes": 18, "recent_toi_minutes": 17,
             "market": "player_points", "point": 0.5, "side": "Over",
             "model_probability": 0.7, "model_projection": 1.1,
             "edge": 1.2, "cushion": 0.6, "american_odds": -120,
-            "decimal_odds": 1.8333, "puck_drop": game["startTimeUTC"],
-            "puck_drop_et": "2026-03-07 22:30 EST",
+            "decimal_odds": 1.8333, "puck_drop": f"2026-03-07T{23 - i % 4:02}:00:00Z",
+            "puck_drop_et": f"2026-03-07 {18 - i % 4:02}:00 EST",
         } for i in range(16)]
 
         class ProfileApi(FakeApi):
@@ -295,8 +309,13 @@ class PipelineTest(unittest.TestCase):
         report_path = TEST_OUTPUT / "results" / "README.md"
         props._write_report(report_path, target, result, True)
         report = report_path.read_text(encoding="utf-8")
-        self.assertEqual(report.count("| Puck Drop ET | Player | Prop | Odds | Projection | Edge | Hit Estimate | Tier |"), 4)
-        self.assertIn("| Player 1 | 1+ Points | -120 | 1.10 | 120.0% | 70.0% | TOP PRIORITY |", report)
+        self.assertEqual(report.count("| Start ET | Matchup | Player | Prop | Odds | Projection | Edge | Hit Estimate | Tier |"), 4)
+        self.assertIn("| MTL @ TOR | Player 1 (team-1) | 1+ Points | -120 | 1.10 | 120.0% | 70.0% | TOP PRIORITY |", report)
+        for section, expected_count in zip(report.split("| Start ET | Matchup |")[1:], (4, 5, 6, 16)):
+            table_rows = [line for line in section.splitlines()[2:] if line.startswith("| 2026")]
+            self.assertEqual(len(table_rows), expected_count)
+            times = [line.split("|")[1].strip() for line in table_rows]
+            self.assertEqual(times, sorted(times))
 
     def test_standings_defense_rates_use_all_valid_teams(self):
         standings = {"standings": [

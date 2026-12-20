@@ -884,6 +884,8 @@ class NHLPropsPipeline:
                     "player": _player_name(player),
                     "team": team_abbrev,
                     "opponent": opponent,
+                    "away_team": away_abbrev,
+                    "home_team": home_abbrev,
                     "puck_drop": str(game.get("startTimeUTC") or game.get("startTimeUtc") or ""),
                     "puck_drop_et": _eastern_display(
                         game.get("startTimeUTC") or game.get("startTimeUtc")
@@ -1249,12 +1251,18 @@ def _write_report(path: Path, target: date, result: RunResult, odds_configured: 
 
     def table(rows: list[dict[str, Any]]) -> list[str]:
         output = [
-            "| Puck Drop ET | Player | Prop | Odds | Projection | Edge | Hit Estimate | Tier |",
-            "|---|---|---|---:|---:|---:|---:|---|",
+            "| Start ET | Matchup | Player | Prop | Odds | Projection | Edge | Hit Estimate | Tier |",
+            "|---|---|---|---|---:|---:|---:|---:|---|",
         ]
-        for row in rows:
+        for row in sorted(
+            rows,
+            key=lambda row: _parse_utc(row.get("puck_drop"))
+            or datetime.max.replace(tzinfo=timezone.utc),
+        ):
             output.append(
-                f"| {row.get('puck_drop_et') or 'N/A'} | {row.get('player')} | "
+                f"| {row.get('puck_drop_et') or 'N/A'} | "
+                f"{row.get('away_team') or 'N/A'} @ {row.get('home_team') or 'N/A'} | "
+                f"{row.get('player')} ({row.get('team') or 'N/A'}) | "
                 f"{prop_name(row)} | {row['american_odds']:+} | "
                 f"{float(row['model_projection']):.2f} | {float(row['edge']):.1%} | "
                 f"{float(row['model_probability']):.1%} | "

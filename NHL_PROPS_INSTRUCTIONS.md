@@ -61,8 +61,10 @@ illustrative, especially for correlated same-game selections. The feed
 offers total assists, not primary-assist props; the generator does not
 mislabel one as the other.
 
-The report uses `America/New_York` dates and times, and shows the odds and
-credit information returned by the API. Only the selected game date is queried
+The report uses `America/New_York` dates and times; parlay and individual
+tables list games chronologically, show the away @ home matchup, and identify
+each player's team. It also shows the odds and credit information returned by
+the API. Only the selected game date is queried
 for event-level odds. The public NHL responses used here do not reliably confirm
 injury status or current PP1 membership. Roster membership and recent
 participation are not medical clearance. PP1 confirmation is not required for

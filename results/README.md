@@ -8,12 +8,12 @@ Conservative research output only; not a betting instruction. Official NHL games
 
 Listed combined decimal odds: 6.50; illustrative independent-leg hit estimate: 26.0%.
 
-| Puck Drop ET | Player | Prop | Odds | Projection | Edge | Hit Estimate | Tier |
-|---|---|---|---:|---:|---:|---:|---|
-| 2026-12-20 19:00 EST | Steven Stamkos | 1+ Points | -166 | 1.01 | 101.2% | 75.7% | TOP PRIORITY |
-| 2026-12-20 19:00 EST | Leon Draisaitl | 3+ Shots on Goal | -178 | 3.66 | 46.3% | 72.5% | TOP PRIORITY |
-| 2026-12-20 19:00 EST | Filip Forsberg | 1+ Points | -174 | 1.07 | 113.8% | 73.0% | TOP PRIORITY |
-| 2026-12-20 17:00 EST | Moritz Seider | 2+ Shots on Goal | -154 | 2.98 | 98.9% | 64.9% | TOP PRIORITY |
+| Start ET | Matchup | Player | Prop | Odds | Projection | Edge | Hit Estimate | Tier |
+|---|---|---|---|---:|---:|---:|---:|---|
+| 2026-12-20 17:00 EST | TBL @ DET | Moritz Seider (DET) | 2+ Shots on Goal | -154 | 2.98 | 98.9% | 64.9% | TOP PRIORITY |
+| 2026-12-20 19:00 EST | NSH @ NJD | Steven Stamkos (NSH) | 1+ Points | -166 | 1.01 | 101.2% | 75.7% | TOP PRIORITY |
+| 2026-12-20 19:00 EST | ANA @ EDM | Leon Draisaitl (EDM) | 3+ Shots on Goal | -178 | 3.66 | 46.3% | 72.5% | TOP PRIORITY |
+| 2026-12-20 19:00 EST | NSH @ NJD | Filip Forsberg (NSH) | 1+ Points | -174 | 1.07 | 113.8% | 73.0% | TOP PRIORITY |
 
 ### 5-Leg Matchup
 
@@ -27,23 +27,23 @@ Each player appears on at most one ticket; each ticket has at most two players p
 
 ## Top Individual NHL Player Prop Plays
 
-| Puck Drop ET | Player | Prop | Odds | Projection | Edge | Hit Estimate | Tier |
-|---|---|---|---:|---:|---:|---:|---|
-| 2026-12-20 18:00 EST | Alex Laferriere | 1+ Points | -128 | 1.15 | 130.3% | 51.4% | TOP PRIORITY |
-| 2026-12-20 18:00 EST | Alex Laferriere | 3+ Shots on Goal | -130 | 3.25 | 30.1% | 60.0% | STRONG LEAN |
-| 2026-12-20 19:00 EST | Filip Forsberg | 1+ Points | -174 | 1.07 | 113.8% | 73.0% | TOP PRIORITY |
-| 2026-12-20 19:00 EST | Steven Stamkos | 1+ Points | -166 | 1.01 | 101.2% | 75.7% | TOP PRIORITY |
-| 2026-12-20 19:00 EST | Roman Josi | 1+ Points | -162 | 0.96 | 92.4% | 64.9% | STRONG LEAN |
-| 2026-12-20 19:00 EST | Ryan O'Reilly | 1+ Points | -156 | 0.91 | 82.7% | 64.9% | STRONG LEAN |
-| 2026-12-20 19:00 EST | Connor Brown | 1+ Points | -138 | 0.92 | 84.2% | 60.0% | STRONG LEAN |
-| 2026-12-20 19:00 EST | Arseny Gritsyuk | 1+ Points | -138 | 1.31 | 161.1% | 65.8% | TOP PRIORITY |
-| 2026-12-20 19:00 EST | Filip Forsberg | 3+ Shots on Goal | -140 | 3.30 | 32.1% | 56.8% | STRONG LEAN |
-| 2026-12-20 19:00 EST | Mika Zibanejad | 1+ Points | -142 | 0.89 | 77.7% | 64.9% | STRONG LEAN |
-| 2026-12-20 19:00 EST | Alexis Lafrenière | 1+ Points | -125 | 0.92 | 83.8% | 52.6% | STRONG LEAN |
-| 2026-12-20 19:00 EST | Beckett Sennecke | 1+ Points | -172 | 0.92 | 84.1% | 68.6% | STRONG LEAN |
-| 2026-12-20 19:00 EST | Connor McDavid | 2+ Points | -140 | 2.38 | 58.4% | 60.0% | TOP PRIORITY |
-| 2026-12-20 19:00 EST | Leon Draisaitl | 2+ Points | -102 | 2.11 | 40.9% | 55.0% | TOP PRIORITY |
-| 2026-12-20 19:00 EST | Leon Draisaitl | 3+ Shots on Goal | -178 | 3.66 | 46.3% | 72.5% | TOP PRIORITY |
+| Start ET | Matchup | Player | Prop | Odds | Projection | Edge | Hit Estimate | Tier |
+|---|---|---|---|---:|---:|---:|---:|---|
+| 2026-12-20 18:00 EST | LAK @ BUF | Alex Laferriere (LAK) | 1+ Points | -128 | 1.15 | 130.3% | 51.4% | TOP PRIORITY |
+| 2026-12-20 18:00 EST | LAK @ BUF | Alex Laferriere (LAK) | 3+ Shots on Goal | -130 | 3.25 | 30.1% | 60.0% | STRONG LEAN |
+| 2026-12-20 19:00 EST | NSH @ NJD | Filip Forsberg (NSH) | 1+ Points | -174 | 1.07 | 113.8% | 73.0% | TOP PRIORITY |
+| 2026-12-20 19:00 EST | NSH @ NJD | Steven Stamkos (NSH) | 1+ Points | -166 | 1.01 | 101.2% | 75.7% | TOP PRIORITY |
+| 2026-12-20 19:00 EST | NSH @ NJD | Roman Josi (NSH) | 1+ Points | -162 | 0.96 | 92.4% | 64.9% | STRONG LEAN |
+| 2026-12-20 19:00 EST | NSH @ NJD | Ryan O'Reilly (NSH) | 1+ Points | -156 | 0.91 | 82.7% | 64.9% | STRONG LEAN |
+| 2026-12-20 19:00 EST | NSH @ NJD | Connor Brown (NJD) | 1+ Points | -138 | 0.92 | 84.2% | 60.0% | STRONG LEAN |
+| 2026-12-20 19:00 EST | NSH @ NJD | Arseny Gritsyuk (NJD) | 1+ Points | -138 | 1.31 | 161.1% | 65.8% | TOP PRIORITY |
+| 2026-12-20 19:00 EST | NSH @ NJD | Filip Forsberg (NSH) | 3+ Shots on Goal | -140 | 3.30 | 32.1% | 56.8% | STRONG LEAN |
+| 2026-12-20 19:00 EST | NYR @ NYI | Mika Zibanejad (NYR) | 1+ Points | -142 | 0.89 | 77.7% | 64.9% | STRONG LEAN |
+| 2026-12-20 19:00 EST | NYR @ NYI | Alexis Lafrenière (NYR) | 1+ Points | -125 | 0.92 | 83.8% | 52.6% | STRONG LEAN |
+| 2026-12-20 19:00 EST | ANA @ EDM | Beckett Sennecke (ANA) | 1+ Points | -172 | 0.92 | 84.1% | 68.6% | STRONG LEAN |
+| 2026-12-20 19:00 EST | ANA @ EDM | Connor McDavid (EDM) | 2+ Points | -140 | 2.38 | 58.4% | 60.0% | TOP PRIORITY |
+| 2026-12-20 19:00 EST | ANA @ EDM | Leon Draisaitl (EDM) | 2+ Points | -102 | 2.11 | 40.9% | 55.0% | TOP PRIORITY |
+| 2026-12-20 19:00 EST | ANA @ EDM | Leon Draisaitl (EDM) | 3+ Shots on Goal | -178 | 3.66 | 46.3% | 72.5% | TOP PRIORITY |
 
 ## Live Odds & API Credit Audit
 
