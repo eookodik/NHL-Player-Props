@@ -1,6 +1,6 @@
 # NHL Player Props — 2026-12-21
 
-Conservative research output only; not a betting instruction. Official NHL games: 5; locked games: 0; exact Odds API fixtures: 5; archived quote snapshots added: 244; final grades recorded: 1164.
+Conservative research output only; not a betting instruction. Official NHL games: 5; locked games: 1; exact Odds API fixtures: 4; archived quote snapshots added: 186; final grades recorded: 62.
 
 ## Zero-Overlap NHL Player Prop Parlays
 
@@ -22,9 +22,10 @@ Each player appears on at most one ticket; each ticket has at most two players p
 
 | Start ET | Matchup | Player | Prop | Odds | Projection | Edge | Hit Estimate | Tier |
 |---|---|---|---|---:|---:|---:|---:|---|
-| 2026-12-21 19:00 EST | STL @ FLA | Aleksander Barkov (FLA) | 1+ Points | -174 | 1.09 | 118.6% | 62.5% | TOP PRIORITY |
-| 2026-12-21 19:00 EST | STL @ FLA | Seth Jones (FLA) | 1+ Points | -136 | 1.04 | 109.0% | 65.8% | TOP PRIORITY |
-| 2026-12-21 22:00 EST | CAR @ VGK | Nikolaj Ehlers (CAR) | 1+ Points | -164 | 0.87 | 74.5% | 65.5% | STRONG LEAN |
+| 2026-12-21 19:00 EST | STL @ FLA | Robert Thomas (STL) | 1+ Points | -180 | 1.13 | 125.2% | 62.2% | TOP PRIORITY |
+| 2026-12-21 19:00 EST | STL @ FLA | Seth Jones (FLA) | 1+ Points | -150 | 1.05 | 109.2% | 65.8% | TOP PRIORITY |
+| 2026-12-21 22:00 EST | CAR @ VGK | Nikolaj Ehlers (CAR) | 1+ Points | -162 | 0.87 | 74.7% | 65.5% | STRONG LEAN |
+| 2026-12-21 22:00 EST | CAR @ VGK | Jackson Blake (CAR) | 1+ Points | -158 | 1.06 | 111.8% | 78.4% | TOP PRIORITY |
 
 ## Live Odds & API Credit Audit
 
@@ -33,8 +34,8 @@ Each player appears on at most one ticket; each ticket has at most two players p
 - Over-only alternate lines are eligible; without an Under quote, no-vig market probability is unavailable rather than a reason to drop the Over.
 - Automatic slate selection prioritizes any games today, including already-started games; otherwise it searches official schedule weeks up to 400 days and fails without overwriting outputs if no slate is found.
 - Latest Odds API response headers:
-  - `x-requests-remaining`: `17591`
-  - `x-requests-used`: `2409`
+  - `x-requests-remaining`: `17367`
+  - `x-requests-used`: `2633`
   - `x-requests-last`: `3`
 - Schedule and Odds API fixtures are isolated by `commence_time` converted to America/New_York, plus exact home/away matchup and start-time proximity.
 - Only NHL games in explicit `FUT` state with future `startTimeUTC` are unlocked. Missing or stale times are locked.
