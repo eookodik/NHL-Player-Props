@@ -230,7 +230,9 @@ class PipelineTest(unittest.TestCase):
         expected = (0.60 * 3.7 + 0.40 * 4.0) * 1.03
         self.assertAlmostEqual(by_market[("player_shots_on_goal", 3.5)]["model_projection"], expected, places=3)
         self.assertEqual(by_market[("player_shots_on_goal", 3.5)]["recommendation"], "gated")
-        self.assertEqual(by_market[("player_shots_on_goal_alternate", 2.5)]["recommendation"], "TOP PRIORITY")
+        self.assertEqual(by_market[("player_shots_on_goal_alternate", 2.5)]["recommendation"], "gated")
+        self.assertIn("3+ SOG requires season average >= 4.10 SOG/game",
+                      by_market[("player_shots_on_goal_alternate", 2.5)]["gate_reason"])
         self.assertEqual(by_market[("player_shots_on_goal_alternate", 2.5)]["side"], "Over")
         self.assertEqual(by_market[("player_shots_on_goal_alternate", 2.5)]["average_toi_minutes"], 16.0)
         self.assertEqual(
@@ -250,6 +252,88 @@ class PipelineTest(unittest.TestCase):
         self.assertTrue(all(row["sportsbook"] == "FanDuel" for row in rows))
         self.assertEqual(props._position_group("LW"), "F")
         self.assertEqual(props._position_group("D"), "D")
+
+    def test_sog_volume_gate_routes_scorers_to_offered_lower_lines(self):
+        target = date(2026, 3, 7)
+        player = {
+            "id": 101, "firstName": {"default": "Alex"},
+            "lastName": {"default": "Forward"}, "positionCode": "C",
+        }
+        cases = [
+            ("3.0", [4] * 7 + [1, 1, 0], False),
+            ("recent surge", [5] * 7 + [0] * 3, False),
+            ("4.09 rounded", [5] * 4 + [4] * 41, False),
+            ("just below 4.10", [5] * 8 + [4] * 73, False),
+            ("exactly 4.10", [5] + [4] * 9, True),
+            ("above 4.10", [5] * 2 + [4] * 8, True),
+        ]
+        for label, shots, allowed in cases:
+            for team in ("TOR", "MTL"):
+                with self.subTest(volume=label, team=team):
+                    logs = [{
+                        "gameDate": (target - props.timedelta(days=i + 1)).isoformat(),
+                        "shots": value, "goals": 1, "assists": 0, "toi": "18:00",
+                    } for i, value in enumerate(shots)]
+                    api = FakeApi(game_logs={"101": logs})
+                    pipeline = props.NHLPropsPipeline(TEST_OUTPUT, api, "test-key")
+                    roster = pipeline._roster_index([player])
+                    event = {
+                        **odds_event(),
+                        "bookmakers": [{"key": "fanduel", "markets": [
+                            {"key": market, "outcomes": [{
+                                "name": "Over", "description": "Alex Forward",
+                                "point": point, "price": -120,
+                            }]}
+                            for market, point in (
+                                ("player_shots_on_goal", 2.5),
+                                ("player_shots_on_goal_alternate", 2.5),
+                                ("player_shots_on_goal_alternate", 3.5),
+                                ("player_shots_on_goal_alternate", 1.5),
+                                ("player_points_alternate", 0.5),
+                            )
+                        ]}],
+                    }
+                    rows = pipeline._make_rows(
+                        target, nhl_game(), event,
+                        {"TOR": roster if team == "TOR" else {},
+                         "MTL": roster if team == "MTL" else {}}, {}, {},
+                    )
+                    self.assertEqual(len(rows), 5)
+                    for row in rows:
+                        if row["market"].startswith("player_shots_on_goal") and row["point"] >= 2.5:
+                            self.assertEqual(
+                                "3+ SOG requires season average >= 4.10 SOG/game" in row["gate_reason"],
+                                not allowed,
+                            )
+                            if row["point"] == 2.5:
+                                self.assertEqual(pipeline._parlay_eligible(row), allowed)
+                    lower_shots = next(row for row in rows if row["point"] == 1.5)
+                    points = next(row for row in rows if row["market"] == "player_points_alternate")
+                    self.assertTrue(pipeline._parlay_eligible(lower_shots))
+                    self.assertTrue(pipeline._parlay_eligible(points))
+                    plays = pipeline._qualifying_plays(rows)
+                    self.assertIn(points, plays)
+                    self.assertNotIn(lower_shots, plays)
+                    self.assertEqual(
+                        any(row["market"].startswith("player_shots_on_goal") for row in plays),
+                        allowed,
+                    )
+                    tickets = pipeline._build_tickets([
+                        {**row, "player_id": str(i), "team": f"team-{i}"}
+                        for i in range(4) for row in rows
+                    ])
+                    self.assertEqual(len(tickets[0]), 4)
+                    if not allowed:
+                        self.assertTrue(all(
+                            row["market"] == "player_points_alternate" or row["point"] == 1.5
+                            for row in tickets[0]
+                        ))
+                        higher_lines_only = [
+                            row for row in rows
+                            if row["market"].startswith("player_shots_on_goal") and row["point"] >= 2.5
+                        ]
+                        self.assertEqual(pipeline._qualifying_plays(higher_lines_only), [])
+                        self.assertEqual(pipeline._build_tickets(higher_lines_only), [[], [], []])
 
     def test_team_defense_cap_and_home_away_multiplier(self):
         self.assertEqual(props._defense_multiplier(100, 5), 1.15)

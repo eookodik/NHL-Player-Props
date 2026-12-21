@@ -37,6 +37,17 @@ Standard prices must be at least -135; alternate prices must be at least -185.
 The best qualifying edge per player and stat is selected; an unqualified leg
 is never promoted to fill a ticket.
 
+For both individual plays and parlays, **3+ SOG and higher shot milestones
+require a season average of at least 4.10 SOG/game**, evaluated before rounding,
+recent-form blending, or the home/away adjustment. This is a volume screen,
+not a player-name whitelist: even established stars must meet the threshold.
+Scorers and playmakers averaging 3.0–4.09 SOG/game are instead considered for
+offered 1+ point or parlay-only 2+ SOG lines that pass the existing eligibility
+rules. No lower line is fabricated or promoted past a failed guardrail.
+This strict screen also applies to heavy home favorites (-155 or shorter);
+team moneylines and verified top-six assignments are unavailable in these
+feeds, so no additional favorite-specific or lineup adjustment is inferred.
+
 The dedicated parlay generator makes 4-, 5-, and 6-leg tickets in that order.
 It never reuses a player and allows at most two players per team per ticket.
 Each ticket is omitted if it cannot be filled without relaxing the rules.

@@ -74,6 +74,7 @@ MIN_SEASON_AVERAGES = {
     "player_points_alternate": 0.85,
     "player_assists": 0.60,
 }
+MIN_3_PLUS_SOG_AVERAGE = 4.10
 MIN_SEASON_TOI = {"F": 15.5, "D": 19.5}
 PARLAY_MIN_TOI = {"F": 17.0, "D": 22.0}
 PARLAY_MIN_RECENT_TOI = {"F": 16.0, "D": 20.0}
@@ -865,6 +866,14 @@ class NHLPropsPipeline:
                     and point < MIN_PROJECTIONS["player_shots_on_goal"]
                 ):
                     gate_reasons.append("offered SOG line below 2.5")
+                if (
+                    canonical_market == "player_shots_on_goal" and point >= 2.5
+                    and (not math.isfinite(season_average)
+                         or season_average < MIN_3_PLUS_SOG_AVERAGE)
+                ):
+                    gate_reasons.append(
+                        f"3+ SOG requires season average >= {MIN_3_PLUS_SOG_AVERAGE:.2f} SOG/game"
+                    )
                 minimum_season_average = MIN_SEASON_AVERAGES.get(canonical_market)
                 if (
                     minimum_season_average is not None
@@ -1322,6 +1331,7 @@ def _write_report(path: Path, target: date, result: RunResult, odds_configured: 
         "- Only NHL games in explicit `FUT` state with future `startTimeUTC` are unlocked. Missing or stale times are locked.",
         "- Projections blend season and last-seven-game averages 60/40, then adjust points/assists by current standings goals against per game relative to the league, capped at ±15%. Shots use a neutral defensive factor. A 1.03 home / 0.97 away factor also applies.",
         "- Guardrails: season-average TOI ≥15.5 minutes for forwards (including C/L/R/LW/RW) or ≥19.5 for defensemen; offered SOG line and projection ≥2.5; SOG cushion ≥0.75 STRONG / ≥1.15 TOP; points/assists cushion ≥0.35 STRONG / ≥0.50 TOP and season average ≥0.85/0.60. Main price floor -135; alternate floor -185.",
+        "- 3+ SOG (and higher shot milestones) require an unrounded season average ≥4.10 SOG/game in both individual plays and parlays, independent of recent form or home advantage. Scorers below that threshold can still qualify for offered 1+ point or parlay-only 2+ SOG alternatives under existing guardrails. Team moneylines are unavailable; no separate heavy-home-favorite adjustment is inferred.",
         "- Labels use raw cushion. Individual plays retain the highest `(projection - line) / line` per player and canonical stat, then sort by puck drop ET.",
         "- Parlay candidates require a hit estimate ≥62%, 1+ points or 2+/3+ shots, a prior NHL regular season with more than 25 games, and season/recent TOI ≥17/16 minutes for forwards or ≥22/20 for defensemen. TOI is a role proxy, not verified top-six or PP1 status.",
         "- Beckett Sennecke and Jimmy Snuggerud are explicitly excluded from parlays.",
