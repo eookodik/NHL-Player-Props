@@ -46,6 +46,12 @@ def odds_event():
     }
 
 
+HIGH_SCORING_CONTEXT = {
+    team: {"goalsForPerGame": 3.4, "goalsAgainstPerGame": 3.2, "league_goalsAgainstPerGame": 3.0}
+    for team in ("TOR", "MTL")
+}
+
+
 class FakeApi:
     def __init__(self, schedules=None, game_logs=None):
         self.schedules = schedules or {}
@@ -210,7 +216,7 @@ class PipelineTest(unittest.TestCase):
         home_roster = pipeline._roster_index(pipeline._get_roster("TOR") + [player])
         rows = pipeline._make_rows(
             date(2026, 3, 7), game, event,
-            {"TOR": home_roster, "MTL": {}}, {}, {},
+            {"TOR": home_roster, "MTL": {}}, {}, HIGH_SCORING_CONTEXT,
         )
         self.assertEqual(len(rows), 3)
         self.assertTrue(all(
@@ -219,7 +225,7 @@ class PipelineTest(unittest.TestCase):
         ))
         away_rows = pipeline._make_rows(
             date(2026, 3, 7), game, event,
-            {"TOR": {}, "MTL": home_roster}, {}, {},
+            {"TOR": {}, "MTL": home_roster}, {}, HIGH_SCORING_CONTEXT,
         )
         self.assertTrue(all(
             (row["team"], row["away_team"], row["home_team"]) == ("MTL", "MTL", "TOR")
@@ -272,7 +278,7 @@ class PipelineTest(unittest.TestCase):
                 with self.subTest(volume=label, team=team):
                     logs = [{
                         "gameDate": (target - props.timedelta(days=i + 1)).isoformat(),
-                        "shots": value, "goals": 1, "assists": 0, "toi": "18:00",
+                        "shots": value, "goals": 1, "assists": 0, "toi": "18:30",
                     } for i, value in enumerate(shots)]
                     api = FakeApi(game_logs={"101": logs})
                     pipeline = props.NHLPropsPipeline(TEST_OUTPUT, api, "test-key")
@@ -296,7 +302,7 @@ class PipelineTest(unittest.TestCase):
                     rows = pipeline._make_rows(
                         target, nhl_game(), event,
                         {"TOR": roster if team == "TOR" else {},
-                         "MTL": roster if team == "MTL" else {}}, {}, {},
+                         "MTL": roster if team == "MTL" else {}}, {}, HIGH_SCORING_CONTEXT,
                     )
                     self.assertEqual(len(rows), 5)
                     for row in rows:
@@ -362,7 +368,7 @@ class PipelineTest(unittest.TestCase):
             "player_id": str(i), "player": f"Player {i}", "team": f"team-{i % 4}",
             "away_team": "MTL", "home_team": "TOR",
             "game_id": str(game["id"]), "position_group": "F",
-            "average_toi_minutes": 18, "recent_toi_minutes": 17,
+            "average_toi_minutes": 18, "recent_toi_minutes": 17, "team_proj_goals": 3.3,
             "market": "player_points", "point": 0.5, "side": "Over",
             "model_probability": 0.7, "model_projection": 1.1,
             "edge": 1.2, "cushion": 0.6, "american_odds": -120,
@@ -393,8 +399,8 @@ class PipelineTest(unittest.TestCase):
         report_path = TEST_OUTPUT / "results" / "README.md"
         props._write_report(report_path, target, result, True)
         report = report_path.read_text(encoding="utf-8")
-        self.assertEqual(report.count("| Start ET | Matchup | Player | Prop | Odds | Projection | Edge | Hit Estimate | Tier |"), 4)
-        self.assertIn("| MTL @ TOR | Player 1 (team-1) | 1+ Points | -120 | 1.10 | 120.0% | 70.0% | TOP PRIORITY |", report)
+        self.assertEqual(report.count("| Start ET | Matchup | Player | Prop | Odds | Player Proj | Team Proj Goals | Edge | Hit Estimate | Tier |"), 4)
+        self.assertIn("| MTL @ TOR | Player 1 (team-1) | 1+ Points | -120 | 1.10 | 3.30 | 120.0% | 70.0% | TOP PRIORITY |", report)
         for section, expected_count in zip(report.split("| Start ET | Matchup |")[1:], (4, 5, 6, 16)):
             table_rows = [line for line in section.splitlines()[2:] if line.startswith("| 2026")]
             self.assertEqual(len(table_rows), expected_count)
@@ -450,10 +456,10 @@ class PipelineTest(unittest.TestCase):
             return {row["market"]: row for row in pipeline._make_rows(
                 date(2026, 3, 7), nhl_game(), event,
                 {"TOR": pipeline._roster_index([player]), "MTL": {}},
-                {101: logs}, context or {},
+                {101: logs}, {**HIGH_SCORING_CONTEXT, **(context or {})},
             )}
 
-        for position, toi in (("C", "15:30"), ("D", "19:30")):
+        for position, toi in (("C", "18:30"), ("D", "19:30")):
             with self.subTest(position=position):
                 rows = make_rows(position, toi)
                 for row in rows.values():
@@ -464,13 +470,21 @@ class PipelineTest(unittest.TestCase):
             with self.subTest(position=position, toi=toi):
                 self.assertTrue(all("season TOI" in row["gate_reason"]
                                     for row in make_rows(position, toi).values()))
-        low_points = make_rows("C", "15:30", goals_count=4)
+        low_team = make_rows("C", "18:30", context={
+            "TOR": {"goalsForPerGame": 2.6, "goalsAgainstPerGame": 3.2, "league_goalsAgainstPerGame": 3.0},
+            "MTL": {"goalsAgainstPerGame": 3.2, "league_goalsAgainstPerGame": 3.0},
+        })
+        self.assertIn("team projected goals", low_team["player_points"]["gate_reason"])
+        self.assertNotIn("team projected goals", low_team["player_assists"]["gate_reason"])
+        low_toi_points = make_rows("C", "18:29")
+        self.assertIn("points props require season TOI", low_toi_points["player_points"]["gate_reason"])
+        low_points = make_rows("C", "18:30", goals_count=4)
         self.assertIn("season average below 0.85", low_points["player_points"]["gate_reason"])
         self.assertIn("season average below 0.85", low_points["player_points_alternate"]["gate_reason"])
-        low_assists = make_rows("C", "15:30", assists_count=5)
+        low_assists = make_rows("C", "18:30", assists_count=5)
         self.assertIn("season average below 0.6", low_assists["player_assists"]["gate_reason"])
-        neutral = make_rows("C", "15:30")
-        adjusted = make_rows("C", "15:30", context={
+        neutral = make_rows("C", "18:30")
+        adjusted = make_rows("C", "18:30", context={
             "MTL": {"goalsAgainstPerGame": 4.0, "league_goalsAgainstPerGame": 3.0},
         })
         self.assertGreater(adjusted["player_points"]["model_projection"],

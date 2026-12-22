@@ -42,8 +42,13 @@ require a season average of at least 4.10 SOG/game**, evaluated before rounding,
 recent-form blending, or the home/away adjustment. This is a volume screen,
 not a player-name whitelist: even established stars must meet the threshold.
 Scorers and playmakers averaging 3.0–4.09 SOG/game are instead considered for
-offered 1+ point or parlay-only 2+ SOG lines that pass the existing eligibility
+offered 1+ point (only when team projected goals ≥3.15) or parlay-only 2+ SOG lines that pass the existing eligibility
 rules. No lower line is fabricated or promoted past a failed guardrail.
+1+ Point props (all points lines) additionally require team_proj_goals ≥3.15
+(mean of the team's goals-for/game and the opponent's goals-against/game from
+standings; moneyline/total are not fetched), season TOI ≥18.5 min/game as a
+Line 1/PP1 proxy, and season points/game ≥0.85. results/README.md shows
+Team Proj Goals beside Player Proj.
 This strict screen also applies to heavy home favorites (-155 or shorter);
 team moneylines and verified top-six assignments are unavailable in these
 feeds, so no additional favorite-specific or lineup adjustment is inferred.

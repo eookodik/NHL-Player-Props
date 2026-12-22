@@ -39,7 +39,7 @@ LOG_FIELDS = [
     "model_projection", "season_average", "recent_average", "average_toi_minutes",
     "pp_toi_per_game_minutes", "pp_toi_raw",
     "cushion", "model_probability", "market_probability", "edge", "recommendation",
-    "gate_reason", "availability_status", "pp1_status", "sample_games", "actual", "grade",
+    "gate_reason", "team_proj_goals", "availability_status", "pp1_status", "sample_games", "actual", "grade",
     "graded_at", "updated_at",
 ]
 
@@ -75,6 +75,8 @@ MIN_SEASON_AVERAGES = {
     "player_assists": 0.60,
 }
 MIN_3_PLUS_SOG_AVERAGE = 4.10
+MIN_TEAM_PROJ_GOALS = 3.15
+MIN_POINT_TOI = 18.5
 MIN_SEASON_TOI = {"F": 15.5, "D": 19.5}
 PARLAY_MIN_TOI = {"F": 17.0, "D": 22.0}
 PARLAY_MIN_RECENT_TOI = {"F": 16.0, "D": 20.0}
@@ -449,22 +451,30 @@ def _defense_multiplier(opponent_value: Optional[float], league_value: Optional[
 def _team_defense_context(payload: Any, requested_teams: set[str]) -> dict[str, dict[str, float]]:
     data = payload.get("standings", []) if isinstance(payload, Mapping) else []
     rates = {}
+    for_rates = {}
     for row in data if isinstance(data, list) else []:
         if not isinstance(row, Mapping):
             continue
         abbrev = _nested_default(row.get("teamAbbrev"))
         try:
             goals = float(row["goalAgainst"])
+            goals_for = float(row.get("goalFor", math.nan))
             games = float(row["gamesPlayed"])
         except (KeyError, TypeError, ValueError):
             continue
         if abbrev and math.isfinite(goals) and goals >= 0 and math.isfinite(games) and games > 0:
             rates[abbrev] = goals / games
+            if math.isfinite(goals_for) and goals_for >= 0:
+                for_rates[abbrev] = goals_for / games
     if not rates:
         return {}
     league_rate = sum(rates.values()) / len(rates)
     return {
-        team: {"goalsAgainstPerGame": rate, "league_goalsAgainstPerGame": league_rate}
+        team: {
+            "goalsAgainstPerGame": rate,
+            "league_goalsAgainstPerGame": league_rate,
+            **({"goalsForPerGame": for_rates[team]} if team in for_rates else {}),
+        }
         for team, rate in rates.items() if team in requested_teams
     }
 
@@ -818,6 +828,15 @@ class NHLPropsPipeline:
                 opponent_stats.get(f"league_{defense_field}"),
             )
             home_away = "home" if team_abbrev == home_abbrev else "away"
+            # Moneylines/totals are not fetched; proxy = average of the team's
+            # goals for and the opponent's goals against per game.
+            team_goals_for = team_context.get(team_abbrev, {}).get("goalsForPerGame")
+            opp_goals_against = opponent_stats.get("goalsAgainstPerGame")
+            team_proj_goals = (
+                (team_goals_for + opp_goals_against) / 2
+                if team_goals_for is not None and opp_goals_against is not None
+                else None
+            )
             adjusted_projection = projection * defense_factor * HOME_AWAY_MULTIPLIER[home_away]
             for side in ("Over",):
                 prices = sides[side]
@@ -861,6 +880,15 @@ class NHLPropsPipeline:
                 minimum_projection = MIN_PROJECTIONS.get(canonical_market)
                 if minimum_projection is not None and adjusted_projection < minimum_projection:
                     gate_reasons.append(f"projection below {minimum_projection:g}")
+                if canonical_market == "player_points":
+                    if team_proj_goals is None or team_proj_goals < MIN_TEAM_PROJ_GOALS:
+                        gate_reasons.append(
+                            f"team projected goals unavailable or below {MIN_TEAM_PROJ_GOALS:.2f}"
+                        )
+                    if season_average_toi is None or season_average_toi < MIN_POINT_TOI:
+                        gate_reasons.append(
+                            f"points props require season TOI >= {MIN_POINT_TOI:.2f} min/game"
+                        )
                 if (
                     canonical_market == "player_shots_on_goal"
                     and point < MIN_PROJECTIONS["player_shots_on_goal"]
@@ -923,6 +951,7 @@ class NHLPropsPipeline:
                         and "goalsAgainstPerGame" in team_context[team_abbrev]
                         else None
                     ),
+                    "team_proj_goals": round(team_proj_goals, 2) if team_proj_goals is not None else "",
                     "pp_toi_per_game_minutes": "",
                     "pp_toi_raw": "",
                     "cushion": round(cushion, 3),
@@ -1260,20 +1289,23 @@ def _write_report(path: Path, target: date, result: RunResult, odds_configured: 
 
     def table(rows: list[dict[str, Any]]) -> list[str]:
         output = [
-            "| Start ET | Matchup | Player | Prop | Odds | Projection | Edge | Hit Estimate | Tier |",
-            "|---|---|---|---|---:|---:|---:|---:|---|",
+            "| Start ET | Matchup | Player | Prop | Odds | Player Proj | Team Proj Goals | Edge | Hit Estimate | Tier |",
+            "|---|---|---|---|---:|---:|---:|---:|---:|---|",
         ]
         for row in sorted(
             rows,
             key=lambda row: _parse_utc(row.get("puck_drop"))
             or datetime.max.replace(tzinfo=timezone.utc),
         ):
+            team_goals = row.get("team_proj_goals")
+            team_goals_text = f"{float(team_goals):.2f}" if team_goals not in (None, "") else "N/A"
             output.append(
                 f"| {row.get('puck_drop_et') or 'N/A'} | "
                 f"{row.get('away_team') or 'N/A'} @ {row.get('home_team') or 'N/A'} | "
                 f"{row.get('player')} ({row.get('team') or 'N/A'}) | "
                 f"{prop_name(row)} | {row['american_odds']:+} | "
-                f"{float(row['model_projection']):.2f} | {float(row['edge']):.1%} | "
+                f"{float(row['model_projection']):.2f} | {team_goals_text} | "
+                f"{float(row['edge']):.1%} | "
                 f"{float(row['model_probability']):.1%} | "
                 f"{_cushion_label(str(row['market']), float(row['cushion']))} |"
             )
@@ -1331,13 +1363,14 @@ def _write_report(path: Path, target: date, result: RunResult, odds_configured: 
         "- Only NHL games in explicit `FUT` state with future `startTimeUTC` are unlocked. Missing or stale times are locked.",
         "- Projections blend season and last-seven-game averages 60/40, then adjust points/assists by current standings goals against per game relative to the league, capped at ±15%. Shots use a neutral defensive factor. A 1.03 home / 0.97 away factor also applies.",
         "- Guardrails: season-average TOI ≥15.5 minutes for forwards (including C/L/R/LW/RW) or ≥19.5 for defensemen; offered SOG line and projection ≥2.5; SOG cushion ≥0.75 STRONG / ≥1.15 TOP; points/assists cushion ≥0.35 STRONG / ≥0.50 TOP and season average ≥0.85/0.60. Main price floor -135; alternate floor -185.",
+        "- 1+ Point (all points props) additionally require team projected goals ≥3.15 (proxy: mean of the team's goals-for/game and the opponent's goals-against/game; moneyline/total not fetched), season TOI ≥18.5 min/game as a Line 1/PP1 proxy, and season points/game ≥0.85. Team Proj Goals is shown beside Player Proj.",
         "- 3+ SOG (and higher shot milestones) require an unrounded season average ≥4.10 SOG/game in both individual plays and parlays, independent of recent form or home advantage. Scorers below that threshold can still qualify for offered 1+ point or parlay-only 2+ SOG alternatives under existing guardrails. Team moneylines are unavailable; no separate heavy-home-favorite adjustment is inferred.",
         "- Labels use raw cushion. Individual plays retain the highest `(projection - line) / line` per player and canonical stat, then sort by puck drop ET.",
         "- Parlay candidates require a hit estimate ≥62%, 1+ points or 2+/3+ shots, a prior NHL regular season with more than 25 games, and season/recent TOI ≥17/16 minutes for forwards or ≥22/20 for defensemen. TOI is a role proxy, not verified top-six or PP1 status.",
         "- Beckett Sennecke and Jimmy Snuggerud are explicitly excluded from parlays.",
         "- Parlay ranking adds a capped ±5 percentage-point adjustment to the historical hit estimate based on both teams' goals-against rates relative to league average. This is a game-environment proxy, not a sportsbook total; the displayed hit estimate is unadjusted.",
         "- Primary assists are unavailable in these feeds; total assists in individual plays are not primary-assist props. The experience filter is conservative but does not prove current lineup or injury status.",
-        "- Injury status and current PP1 assignment are unavailable; roster membership and recent play are not medical clearance. Points/assists do not require PP1 confirmation. PP TOI fields are left blank.",
+        "- Injury status and current PP1 assignment are unavailable; roster membership and recent play are not medical clearance. Points props use the TOI/team-goals proxies above rather than confirmed PP1 status; assists do not require it. PP TOI fields are left blank.",
         "- Quotes retain their retrieval timestamp and distinct price snapshots. Grading occurs only when the official NHL schedule marks a game `FINAL` or `OFF`; each saved quote receives the result.",
         "- `data/daily_props_log.csv` contains the complete archived quotes and grades.",
     ])
