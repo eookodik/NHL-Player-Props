@@ -6,6 +6,9 @@ on:
     # One UTC hour matches each Eastern time across standard and daylight time.
     - cron: '0 15,21 * * *'
     - cron: '0 16,22 * * *'
+    # Wave 4: 8:15 PM ET refresh (unstarted 9:00 PM+ ET games); started games are preserved.
+    - cron: '15 0 * * *'
+    - cron: '15 1 * * *'
 
 permissions:
   contents: write
@@ -28,7 +31,9 @@ jobs:
           offset=$(date +%z)
           if [ "$EVENT_NAME" = "workflow_dispatch" ] ||
              { [ "$offset" = "-0400" ] && [ "$SCHEDULE" = "0 15,21 * * *" ]; } ||
-             { [ "$offset" = "-0500" ] && [ "$SCHEDULE" = "0 16,22 * * *" ]; }; then
+             { [ "$offset" = "-0500" ] && [ "$SCHEDULE" = "0 16,22 * * *" ]; } ||
+             { [ "$offset" = "-0400" ] && [ "$SCHEDULE" = "15 0 * * *" ]; } ||
+             { [ "$offset" = "-0500" ] && [ "$SCHEDULE" = "15 1 * * *" ]; }; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
