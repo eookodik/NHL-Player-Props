@@ -1,19 +1,12 @@
 # NHL Player Props — 2026-12-22
 
-Conservative research output only; not a betting instruction. Official NHL games: 11; locked games: 0; exact Odds API fixtures: 11; archived quote snapshots added: 523; final grades recorded: 363.
+Conservative research output only; not a betting instruction. Official NHL games: 11; locked games: 9; exact Odds API fixtures: 2; archived quote snapshots added: 93; final grades recorded: 0.
 
 ## Zero-Overlap NHL Player Prop Parlays
 
 ### 4-Leg Core
 
-Listed combined decimal odds: 6.89; illustrative independent-leg hit estimate: 21.5%.
-
-| Start ET | Matchup | Player | Prop | Odds | Player Proj | Team Proj Goals | Edge | Hit Estimate | Tier |
-|---|---|---|---|---:|---:|---:|---:|---:|---|
-| 2026-12-22 19:00 EST | BUF @ PIT | Erik Karlsson (PIT) | 1+ Points | -170 | 1.05 | 3.19 | 110.9% | 63.2% | TOP PRIORITY |
-| 2026-12-22 19:00 EST | STL @ TBL | Robert Thomas (STL) | 1+ Points | -150 | 1.22 | 3.22 | 143.1% | 63.2% | TOP PRIORITY |
-| 2026-12-22 20:00 EST | CGY @ DAL | Joel Farabee (CGY) | 2+ Shots on Goal | -160 | 2.75 | 2.60 | 83.5% | 74.4% | TOP PRIORITY |
-| 2026-12-22 21:30 EST | VGK @ ANA | Jackson LaCombe (ANA) | 1+ Points | -166 | 0.99 | 3.30 | 98.0% | 72.5% | STRONG LEAN |
+Not available: insufficient eligible, non-overlapping players.
 
 ### 5-Leg Matchup
 
@@ -29,9 +22,8 @@ Each player appears on at most one ticket; each ticket has at most two players p
 
 | Start ET | Matchup | Player | Prop | Odds | Player Proj | Team Proj Goals | Edge | Hit Estimate | Tier |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
-| 2026-12-22 19:00 EST | STL @ TBL | Robert Thomas (STL) | 1+ Points | -150 | 1.22 | 3.22 | 143.1% | 63.2% | TOP PRIORITY |
-| 2026-12-22 19:00 EST | BUF @ PIT | Erik Karlsson (PIT) | 1+ Points | -170 | 1.05 | 3.19 | 110.9% | 63.2% | TOP PRIORITY |
-| 2026-12-22 21:30 EST | VGK @ ANA | Jackson LaCombe (ANA) | 1+ Points | -166 | 0.99 | 3.30 | 98.0% | 72.5% | STRONG LEAN |
+| 2026-12-22 21:30 EST | VGK @ ANA | Leo Carlsson (ANA) | 1+ Points | -184 | 1.05 | 3.30 | 109.1% | 65.7% | TOP PRIORITY |
+| 2026-12-22 21:30 EST | VGK @ ANA | Jackson LaCombe (ANA) | 1+ Points | -170 | 0.99 | 3.30 | 98.0% | 72.5% | STRONG LEAN |
 
 ## Live Odds & API Credit Audit
 
@@ -40,8 +32,8 @@ Each player appears on at most one ticket; each ticket has at most two players p
 - Over-only alternate lines are eligible; without an Under quote, no-vig market probability is unavailable rather than a reason to drop the Over.
 - Automatic slate selection prioritizes any games today, including already-started games; otherwise it searches official schedule weeks up to 400 days and fails without overwriting outputs if no slate is found.
 - Latest Odds API response headers:
-  - `x-requests-remaining`: `17037`
-  - `x-requests-used`: `2963`
+  - `x-requests-remaining`: `16725`
+  - `x-requests-used`: `3275`
   - `x-requests-last`: `3`
 - Schedule and Odds API fixtures are isolated by `commence_time` converted to America/New_York, plus exact home/away matchup and start-time proximity.
 - Only NHL games in explicit `FUT` state with future `startTimeUTC` are unlocked. Missing or stale times are locked.
