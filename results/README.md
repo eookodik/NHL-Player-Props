@@ -1,6 +1,6 @@
 # NHL Player Props — 2026-12-26
 
-Conservative research output only; not a betting instruction. Official NHL games: 11; locked games: 0; exact Odds API fixtures: 11; archived quote snapshots added: 0; final grades recorded: 0.
+Conservative research output only; not a betting instruction. Official NHL games: 11; locked games: 0; exact Odds API fixtures: 11; archived quote snapshots added: 278; final grades recorded: 0.
 
 ## Zero-Overlap NHL Player Prop Parlays
 
@@ -29,9 +29,9 @@ No qualifying individual plays for this run.
 - Over-only alternate lines are eligible; without an Under quote, no-vig market probability is unavailable rather than a reason to drop the Over.
 - Automatic slate selection prioritizes any games today, including already-started games; otherwise it searches official schedule weeks up to 400 days and fails without overwriting outputs if no slate is found.
 - Latest Odds API response headers:
-  - `x-requests-remaining`: `16690`
-  - `x-requests-used`: `3310`
-  - `x-requests-last`: `0`
+  - `x-requests-remaining`: `16607`
+  - `x-requests-used`: `3393`
+  - `x-requests-last`: `2`
 - Schedule and Odds API fixtures are isolated by `commence_time` converted to America/New_York, plus exact home/away matchup and start-time proximity.
 - Only NHL games in explicit `FUT` state with future `startTimeUTC` are unlocked. Missing or stale times are locked.
 - Projections blend season and last-seven-game averages 60/40, then adjust points/assists by current standings goals against per game relative to the league, capped at ±15%. Shots use a neutral defensive factor. A 1.03 home / 0.97 away factor also applies.
@@ -48,4 +48,17 @@ No qualifying individual plays for this run.
 - Injury status and current PP1 assignment are unavailable; roster membership and recent play are not medical clearance. Points props use the TOI/team-goals proxies above rather than confirmed PP1 status; assists do not require it. PP TOI fields are left blank.
 - Quotes retain their retrieval timestamp and distinct price snapshots. Grading occurs only when the official NHL schedule marks a game `FINAL` or `OFF`; each saved quote receives the result.
 - `data/daily_props_log.csv` contains the complete archived quotes and grades.
-- No upstream or data-quality warnings.
+- B2B status unavailable for BOS; candidates gated: team schedule contains a missing or invalid game date
+- B2B status unavailable for NYI; candidates gated: team schedule contains a missing or invalid game date
+- B2B status unavailable for NJD; candidates gated: team schedule contains a missing or invalid game date
+- B2B status unavailable for BUF; candidates gated: team schedule contains a missing or invalid game date
+- B2B status unavailable for CAR; candidates gated: team schedule contains a missing or invalid game date
+- B2B status unavailable for PIT; candidates gated: team schedule contains a missing or invalid game date
+- B2B status unavailable for NSH; candidates gated: team schedule contains a missing or invalid game date
+- B2B status unavailable for DET; candidates gated: team schedule contains a missing or invalid game date
+- B2B status unavailable for MIN; candidates gated: team schedule contains a missing or invalid game date
+- B2B status unavailable for WPG; candidates gated: team schedule contains a missing or invalid game date
+- B2B status unavailable for LAK; candidates gated: team schedule contains a missing or invalid game date
+- B2B status unavailable for UTA; candidates gated: team schedule contains a missing or invalid game date
+- B2B status unavailable for SJS; candidates gated: team schedule contains a missing or invalid game date
+- B2B status unavailable for VGK; candidates gated: team schedule contains a missing or invalid game date
