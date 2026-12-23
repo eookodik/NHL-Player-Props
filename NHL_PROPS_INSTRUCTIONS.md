@@ -8,11 +8,18 @@ Use Python 3.12 and install the dependencies with
 `python scripts/nhl_props.py` from the repository root.
 
 For automation, add `ODDS_API_KEY` as a GitHub Actions repository secret and
-enable workflow write access. The workflow runs at 11 AM and 5 PM Eastern,
-including daylight saving time, and can also be started manually. GitHub may
-delay scheduled runs. Each run updates `results/README.md` and the persistent
+enable workflow write access. The workflow runs at 11:13 AM, 5:13 PM, and
+8:15 PM Eastern, including daylight saving time, and can also be started
+manually. Off-peak scheduling reduces contention but GitHub may still delay
+scheduled runs. Each run updates `results/README.md` and the persistent
 `data/daily_props_log.csv`; keep the CSV when rerunning so completed games can
 be graded.
+
+After publishing, the workflow dispatches `model-updated` to
+`eookodik/Cross-Sport-Parlay-Builder`. Configure `GH_PAT` as a repository
+secret with Contents write access to that repository. Without a usable
+cross-repository token, the workflow warns if the default `GITHUB_TOKEN`
+cannot dispatch. A configured `GH_PAT` dispatch failure fails the workflow.
 
 ## Interpretation
 

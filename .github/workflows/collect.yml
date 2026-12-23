@@ -4,8 +4,8 @@ on:
   workflow_dispatch:
   schedule:
     # One UTC hour matches each Eastern time across standard and daylight time.
-    - cron: '0 15,21 * * *'
-    - cron: '0 16,22 * * *'
+    - cron: '13 15,21 * * *'
+    - cron: '13 16,22 * * *'
     # Wave 4: 8:15 PM ET refresh (unstarted 9:00 PM+ ET games); started games are preserved.
     - cron: '15 0 * * *'
     - cron: '15 1 * * *'
@@ -30,8 +30,8 @@ jobs:
         run: |
           offset=$(date +%z)
           if [ "$EVENT_NAME" = "workflow_dispatch" ] ||
-             { [ "$offset" = "-0400" ] && [ "$SCHEDULE" = "0 15,21 * * *" ]; } ||
-             { [ "$offset" = "-0500" ] && [ "$SCHEDULE" = "0 16,22 * * *" ]; } ||
+             { [ "$offset" = "-0400" ] && [ "$SCHEDULE" = "13 15,21 * * *" ]; } ||
+             { [ "$offset" = "-0500" ] && [ "$SCHEDULE" = "13 16,22 * * *" ]; } ||
              { [ "$offset" = "-0400" ] && [ "$SCHEDULE" = "15 0 * * *" ]; } ||
              { [ "$offset" = "-0500" ] && [ "$SCHEDULE" = "15 1 * * *" ]; }; then
             echo "run=true" >> "$GITHUB_OUTPUT"
@@ -60,4 +60,23 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Update NHL player props"
             git push
+          fi
+      - name: Notify cross-sport parlay builder
+        if: steps.time.outputs.run == 'true'
+        env:
+          CROSS_REPO_PAT: ${{ secrets.GH_PAT }}
+          WORKFLOW_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -n "$CROSS_REPO_PAT" ]; then
+            GH_TOKEN="$CROSS_REPO_PAT" gh api --method POST \
+              repos/eookodik/Cross-Sport-Parlay-Builder/dispatches \
+              -f event_type=model-updated
+          elif [ -n "$WORKFLOW_TOKEN" ]; then
+            if ! GH_TOKEN="$WORKFLOW_TOKEN" gh api --method POST \
+              repos/eookodik/Cross-Sport-Parlay-Builder/dispatches \
+              -f event_type=model-updated; then
+              echo "::warning::Could not dispatch with GITHUB_TOKEN; configure GH_PAT with access to Cross-Sport-Parlay-Builder."
+            fi
+          else
+            echo "::warning::No cross-repository token available; configure GH_PAT to notify Cross-Sport-Parlay-Builder."
           fi
