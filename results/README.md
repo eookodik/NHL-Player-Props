@@ -2,6 +2,8 @@
 
 Conservative research output only; not a betting instruction. Official NHL games: 11; locked games: 0; exact Odds API fixtures: 11; archived quote snapshots added: 0; final grades recorded: 603.
 
+This historical snapshot predates the B2B evaluation; future reports will tag qualifying plays **B2B caution**.
+
 ## Zero-Overlap NHL Player Prop Parlays
 
 ### 4-Leg Core
@@ -37,6 +39,7 @@ No qualifying individual plays for this run.
 - Projections blend season and last-seven-game averages 60/40, then adjust points/assists by current standings goals against per game relative to the league, capped at ±15%. Shots use a neutral defensive factor. A 1.03 home / 0.97 away factor also applies.
 - Guardrails: season-average TOI ≥15.5 minutes for forwards (including C/L/R/LW/RW) or ≥19.5 for defensemen; offered SOG line and projection ≥2.5; SOG cushion ≥0.75 STRONG / ≥1.15 TOP; points/assists cushion ≥0.35 STRONG / ≥0.50 TOP and season average ≥0.85/0.60. Main price floor -135; alternate floor -185.
 - 1+ Point (all points props) additionally require team projected goals ≥3.15 (proxy: mean of the team's goals-for/game and the opponent's goals-against/game; moneyline/total not fetched), season TOI ≥18.5 min/game as a Line 1/PP1 proxy, and season points/game ≥0.85. Team Proj Goals is shown beside Player Proj.
+- Future B2B evaluations require season points/game ≥0.90, season TOI ≥19:00, player B2B points/game ≥0.75, and adjusted team projected goals ≥3.15 for all markets. Team B2B goals/game is blended with the baseline at weight N/(N+5); road B2Bs subtract 0.35 goals. Missing schedules or splits gate candidates. The role screen is a proxy, not confirmed Line 1/PP1.
 - 3+ SOG (and higher shot milestones) require an unrounded season average ≥4.10 SOG/game in both individual plays and parlays, independent of recent form or home advantage. Scorers below that threshold can still qualify for offered 1+ point or parlay-only 2+ SOG alternatives under existing guardrails. Team moneylines are unavailable; no separate heavy-home-favorite adjustment is inferred.
 - Labels use raw cushion. Individual plays retain the highest `(projection - line) / line` per player and canonical stat, then sort by puck drop ET.
 - Parlay candidates require a hit estimate ≥62%, 1+ points or 2+/3+ shots, a prior NHL regular season with more than 25 games, and season/recent TOI ≥17/16 minutes for forwards or ≥22/20 for defensemen. TOI is a role proxy, not verified top-six or PP1 status.

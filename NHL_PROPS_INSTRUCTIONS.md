@@ -53,6 +53,23 @@ This strict screen also applies to heavy home favorites (-155 or shorter);
 team moneylines and verified top-six assignments are unavailable in these
 feeds, so no additional favorite-specific or lineup adjustment is inferred.
 
+For every market, a team is on a back-to-back (B2B) when its NHL schedule
+has games on consecutive official game dates. Postponed and cancelled games
+do not count. The current-season team B2B goals/game uses completed B2B games
+of the same game type before the current game. Its weight in team projected
+goals is N/(N+5), where N is the number of those games; the remainder is
+the normal team-goals proxy. Road B2Bs then subtract 0.35 goals. The 3.15
+floor applies to this unrounded adjusted value.
+
+B2B candidates must also average at least 0.90 season points/game, 19:00
+season TOI, and 0.75 points/game in their own actual B2B appearances, including
+appearances with prior teams this season. The 0.90/19:00 screen is a prime-role
+proxy, not verification of Line 1 or PP1. At least one completed team and
+player B2B game with usable data is required; missing schedules or incomplete
+splits gate candidates rather than treating them as rested. Qualifying plays
+and parlay legs carry a **B2B caution** tag in the report. B2B game counts and
+rates are archived with each new quote. Existing non-B2B rules still apply.
+
 The dedicated parlay generator makes 4-, 5-, and 6-leg tickets in that order.
 It never reuses a player and allows at most two players per team per ticket.
 Each ticket is omitted if it cannot be filled without relaxing the rules.

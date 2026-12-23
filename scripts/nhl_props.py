@@ -39,7 +39,8 @@ LOG_FIELDS = [
     "model_projection", "season_average", "recent_average", "average_toi_minutes",
     "pp_toi_per_game_minutes", "pp_toi_raw",
     "cushion", "model_probability", "market_probability", "edge", "recommendation",
-    "gate_reason", "team_proj_goals", "availability_status", "pp1_status", "sample_games", "actual", "grade",
+    "gate_reason", "team_proj_goals", "is_b2b", "team_b2b_games", "team_b2b_goals_per_game",
+    "player_b2b_games", "player_b2b_points_per_game", "availability_status", "pp1_status", "sample_games", "actual", "grade",
     "graded_at", "updated_at",
 ]
 
@@ -76,6 +77,11 @@ MIN_SEASON_AVERAGES = {
 }
 MIN_3_PLUS_SOG_AVERAGE = 4.10
 MIN_TEAM_PROJ_GOALS = 3.15
+MIN_B2B_POINTS_PER_GAME = 0.75
+MIN_B2B_SEASON_POINTS_PER_GAME = 0.90
+MIN_B2B_TOI = 19.0
+ROAD_B2B_GOALS_TRIM = 0.35
+B2B_PRIOR_GAMES = 5
 MIN_POINT_TOI = 18.5
 MIN_SEASON_TOI = {"F": 15.5, "D": 19.5}
 PARLAY_MIN_TOI = {"F": 17.0, "D": 22.0}
@@ -222,6 +228,13 @@ def _official_et_date(game: Mapping[str, Any]) -> Optional[date]:
         return date.fromisoformat(str(game.get("gameDate") or "")[:10])
     except ValueError:
         return None
+
+
+def _schedule_date(game: Mapping[str, Any]) -> date:
+    try:
+        return date.fromisoformat(str(game.get("gameDate") or "")[:10])
+    except ValueError:
+        raise PipelineError("team schedule contains a missing or invalid game date") from None
 
 
 def _team_info(team: Any) -> tuple[str, str, str]:
@@ -610,6 +623,7 @@ class NHLPropsPipeline:
         self.minimum_sample = minimum_sample
         self.warnings: list[str] = []
         self.log_path = root / "data" / "daily_props_log.csv"
+        self.team_schedules: dict[tuple[str, int], Optional[list[dict[str, Any]]]] = {}
 
     def _warn(self, context: str, error: Exception) -> None:
         message = f"{context}: {error}"
@@ -731,6 +745,113 @@ class NHLPropsPipeline:
             )
         return result
 
+    def _team_schedule(self, team: str, target: date) -> Optional[list[dict[str, Any]]]:
+        key = (team, _season_for_date(target))
+        if key not in self.team_schedules:
+            try:
+                payload = self.api.nhl(f"club-schedule-season/{team}/{key[1]}", cache_seconds=3600)
+                if not isinstance(payload, Mapping) or not isinstance(payload.get("games"), list):
+                    raise PipelineError("team season schedule has no games list")
+                games = payload["games"]
+                if not games or any(
+                    not isinstance(game, dict)
+                    or not (game.get("id") or game.get("gameId"))
+                    or team not in (_team_info(game.get("homeTeam"))[1], _team_info(game.get("awayTeam"))[1])
+                    for game in games
+                ):
+                    raise PipelineError("team season schedule is empty or malformed")
+                for game in games:
+                    _schedule_date(game)
+                self.team_schedules[key] = games
+            except PipelineError as exc:
+                self._warn(f"B2B schedule unavailable for {team}; candidates gated", exc)
+                self.team_schedules[key] = None
+        return self.team_schedules[key]
+
+    @staticmethod
+    def _b2b_game_ids(games: list[dict[str, Any]]) -> set[str]:
+        active = [
+            game for game in games
+            if not any(
+                str(game.get(field) or "").upper() in {"PPD", "POSTPONED", "CNCL", "CANCELLED", "CANCELED"}
+                for field in ("gameState", "gameScheduleState")
+            )
+        ]
+        days = {_schedule_date(game) for game in active}
+        return {
+            str(game.get("id") or game.get("gameId"))
+            for game in active if _schedule_date(game) - timedelta(days=1) in days
+        }
+
+    def _b2b_context(
+        self, team: str, target: date, game: Mapping[str, Any], logs: list[dict[str, Any]],
+    ) -> tuple[Optional[bool], Optional[float], int, Optional[float], int]:
+        games = self._team_schedule(team, target)
+        game_id = str(game.get("id") or game.get("gameId") or "")
+        matching = next((g for g in games or [] if str(g.get("id") or g.get("gameId")) == game_id), None)
+        if matching is None:
+            self._warn(f"B2B status unavailable for {team}; candidates gated",
+                       PipelineError("current game missing from team schedule"))
+            return None, None, 0, None, 0
+        try:
+            current_date = _schedule_date(game)
+            if _schedule_date(matching) != current_date:
+                raise PipelineError("current game date differs from team schedule")
+        except PipelineError as exc:
+            self._warn(f"B2B status unavailable for {team}; candidates gated", exc)
+            return None, None, 0, None, 0
+        b2b_ids = self._b2b_game_ids(games)
+        if game_id not in b2b_ids:
+            return False, None, 0, None, 0
+
+        scores = []
+        for past in games:
+            past_id = str(past.get("id") or past.get("gameId"))
+            if (past_id not in b2b_ids or _schedule_date(past) >= current_date
+                    or _game_type(past_id) != _game_type(game_id)
+                    or str(past.get("gameState") or "").upper() not in {"FINAL", "OFF"}):
+                continue
+            side = past["homeTeam"] if _team_info(past["homeTeam"])[1] == team else past["awayTeam"]
+            score = _as_int(side.get("score"))
+            if score is None or score < 0:
+                self._warn(f"B2B scoring split unavailable for {team}",
+                           PipelineError("completed game has no valid score"))
+                return True, None, 0, None, 0
+            scores.append(score)
+
+        team_rate = sum(scores) / len(scores) if scores else None
+        player_values = []
+        ids_by_team = {team: b2b_ids}
+        games_by_team = {team: {str(g.get("id") or g.get("gameId")) for g in games}}
+        for log in logs:
+            try:
+                if _schedule_date(log) >= current_date:
+                    continue
+            except PipelineError as exc:
+                self._warn(f"Player B2B split unavailable for {team}", exc)
+                return True, team_rate, len(scores), None, 0
+            log_id = str(log.get("gameId") or log.get("id") or "")
+            log_team = str(log.get("teamAbbrev") or team)
+            if log_team not in ids_by_team:
+                other_games = self._team_schedule(log_team, target)
+                if other_games is None:
+                    return True, team_rate, len(scores), None, 0
+                ids_by_team[log_team] = self._b2b_game_ids(other_games)
+                games_by_team[log_team] = {str(g.get("id") or g.get("gameId")) for g in other_games}
+            if not log_id or log_id not in games_by_team[log_team]:
+                self._warn(f"Player B2B split unavailable for {team}",
+                           PipelineError("player game missing from team schedule"))
+                return True, team_rate, len(scores), None, 0
+            if log_id in ids_by_team[log_team]:
+                points = _stat_value(log, "points")
+                if points is None or not math.isfinite(points) or points < 0:
+                    self._warn(f"Player B2B split unavailable for {team}",
+                               PipelineError("B2B game has no valid points"))
+                    return True, team_rate, len(scores), None, 0
+                player_values.append(points)
+        player_rate = sum(player_values) / len(player_values) if player_values else None
+        return True, team_rate, len(scores), player_rate, len(player_values)
+
     @staticmethod
     def _roster_index(roster: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
         return {
@@ -755,6 +876,7 @@ class NHLPropsPipeline:
         away_players = roster_by_team.get(away_abbrev, {})
         grouped = _parse_odds_outcomes(event)
         rows = []
+        b2b_by_player: dict[int, tuple[Optional[bool], Optional[float], int, Optional[float], int]] = {}
         for (outcome_name, market, point), sides in grouped.items():
             canonical_market = market.removesuffix("_alternate")
             player = home_players.get(_clean_team(outcome_name)) or away_players.get(_clean_team(outcome_name))
@@ -837,6 +959,33 @@ class NHLPropsPipeline:
                 if team_goals_for is not None and opp_goals_against is not None
                 else None
             )
+            if player_id not in b2b_by_player:
+                b2b_by_player[player_id] = self._b2b_context(team_abbrev, target, game, logs)
+            is_b2b, team_b2b_rate, team_b2b_games, player_b2b_rate, player_b2b_games = b2b_by_player[player_id]
+            if is_b2b:
+                if team_proj_goals is not None and team_b2b_rate is not None:
+                    weight = team_b2b_games / (team_b2b_games + B2B_PRIOR_GAMES)
+                    team_proj_goals = (1 - weight) * team_proj_goals + weight * team_b2b_rate
+                    if home_away == "away":
+                        team_proj_goals -= ROAD_B2B_GOALS_TRIM
+                else:
+                    team_proj_goals = None
+            season_points = [_stat_value(log, "points") for log in logs]
+            b2b_toi_values = [_toi_minutes(log) for log in logs]
+            b2b_season_toi = (
+                sum(value for value in b2b_toi_values if value is not None) / len(b2b_toi_values)
+                if b2b_toi_values and all(
+                    value is not None and math.isfinite(value) and value >= 0
+                    for value in b2b_toi_values
+                ) else None
+            )
+            season_points_rate = (
+                sum(value for value in season_points if value is not None) / len(season_points)
+                if season_points and all(
+                    value is not None and math.isfinite(value) and value >= 0
+                    for value in season_points
+                ) else None
+            )
             adjusted_projection = projection * defense_factor * HOME_AWAY_MULTIPLIER[home_away]
             for side in ("Over",):
                 prices = sides[side]
@@ -868,6 +1017,23 @@ class NHLPropsPipeline:
                     else CUSHION_MINIMUMS["points_strong"]
                 )
                 gate_reasons = []
+                if is_b2b is None:
+                    gate_reasons.append("team B2B status unavailable")
+                elif is_b2b:
+                    if team_proj_goals is None or team_proj_goals < MIN_TEAM_PROJ_GOALS:
+                        gate_reasons.append(
+                            f"B2B adjusted team projected goals unavailable or below {MIN_TEAM_PROJ_GOALS:.2f}"
+                        )
+                    if season_points_rate is None or season_points_rate < MIN_B2B_SEASON_POINTS_PER_GAME:
+                        gate_reasons.append(
+                            f"B2B requires season points/game >= {MIN_B2B_SEASON_POINTS_PER_GAME:.2f}"
+                        )
+                    if b2b_season_toi is None or b2b_season_toi < MIN_B2B_TOI:
+                        gate_reasons.append(f"B2B requires season TOI >= {MIN_B2B_TOI:.2f} min/game")
+                    if player_b2b_rate is None or player_b2b_rate < MIN_B2B_POINTS_PER_GAME:
+                        gate_reasons.append(
+                            f"B2B player points/game unavailable or below {MIN_B2B_POINTS_PER_GAME:.2f}"
+                        )
                 if stale_participation:
                     gate_reasons.append("no appearance in last 14 days")
                 if toi_low:
@@ -952,6 +1118,11 @@ class NHLPropsPipeline:
                         else None
                     ),
                     "team_proj_goals": round(team_proj_goals, 2) if team_proj_goals is not None else "",
+                    "is_b2b": is_b2b if is_b2b is not None else "",
+                    "team_b2b_games": team_b2b_games if is_b2b else "",
+                    "team_b2b_goals_per_game": round(team_b2b_rate, 3) if team_b2b_rate is not None else "",
+                    "player_b2b_games": player_b2b_games if is_b2b else "",
+                    "player_b2b_points_per_game": round(player_b2b_rate, 3) if player_b2b_rate is not None else "",
                     "pp_toi_per_game_minutes": "",
                     "pp_toi_raw": "",
                     "cushion": round(cushion, 3),
@@ -1302,7 +1473,8 @@ def _write_report(path: Path, target: date, result: RunResult, odds_configured: 
             output.append(
                 f"| {row.get('puck_drop_et') or 'N/A'} | "
                 f"{row.get('away_team') or 'N/A'} @ {row.get('home_team') or 'N/A'} | "
-                f"{row.get('player')} ({row.get('team') or 'N/A'}) | "
+                f"{row.get('player')} ({row.get('team') or 'N/A'})"
+                f"{' **B2B caution**' if row.get('is_b2b') is True else ''} | "
                 f"{prop_name(row)} | {row['american_odds']:+} | "
                 f"{float(row['model_projection']):.2f} | {team_goals_text} | "
                 f"{float(row['edge']):.1%} | "
@@ -1364,6 +1536,8 @@ def _write_report(path: Path, target: date, result: RunResult, odds_configured: 
         "- Projections blend season and last-seven-game averages 60/40, then adjust points/assists by current standings goals against per game relative to the league, capped at ±15%. Shots use a neutral defensive factor. A 1.03 home / 0.97 away factor also applies.",
         "- Guardrails: season-average TOI ≥15.5 minutes for forwards (including C/L/R/LW/RW) or ≥19.5 for defensemen; offered SOG line and projection ≥2.5; SOG cushion ≥0.75 STRONG / ≥1.15 TOP; points/assists cushion ≥0.35 STRONG / ≥0.50 TOP and season average ≥0.85/0.60. Main price floor -135; alternate floor -185.",
         "- 1+ Point (all points props) additionally require team projected goals ≥3.15 (proxy: mean of the team's goals-for/game and the opponent's goals-against/game; moneyline/total not fetched), season TOI ≥18.5 min/game as a Line 1/PP1 proxy, and season points/game ≥0.85. Team Proj Goals is shown beside Player Proj.",
+        "- **B2B caution:** Zero rest is based on consecutive NHL team schedule game dates, not consecutive player appearances. For every market, B2B candidates require season points/game ≥0.90, season TOI ≥19:00, personal B2B points/game ≥0.75, and adjusted team projected goals ≥3.15. Role is a proxy, not confirmed Line 1/PP1. Missing schedule or B2B splits gate candidates.",
+        "- B2B team goals blend the baseline with the team's completed same-season, same-game-type B2B goals/game at weight N/(N+5); road B2Bs then subtract 0.35 goals. Player B2B splits use their actual appearances on team B2B dates, including previous teams. Splits exclude the current game and require at least one usable B2B game; no future results are used.",
         "- 3+ SOG (and higher shot milestones) require an unrounded season average ≥4.10 SOG/game in both individual plays and parlays, independent of recent form or home advantage. Scorers below that threshold can still qualify for offered 1+ point or parlay-only 2+ SOG alternatives under existing guardrails. Team moneylines are unavailable; no separate heavy-home-favorite adjustment is inferred.",
         "- Labels use raw cushion. Individual plays retain the highest `(projection - line) / line` per player and canonical stat, then sort by puck drop ET.",
         "- Parlay candidates require a hit estimate ≥62%, 1+ points or 2+/3+ shots, a prior NHL regular season with more than 25 games, and season/recent TOI ≥17/16 minutes for forwards or ≥22/20 for defensemen. TOI is a role proxy, not verified top-six or PP1 status.",

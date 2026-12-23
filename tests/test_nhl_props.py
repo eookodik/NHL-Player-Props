@@ -53,9 +53,10 @@ HIGH_SCORING_CONTEXT = {
 
 
 class FakeApi:
-    def __init__(self, schedules=None, game_logs=None):
+    def __init__(self, schedules=None, game_logs=None, team_schedules=None):
         self.schedules = schedules or {}
         self.game_logs = game_logs or {}
+        self.team_schedules = team_schedules
         self.odds_calls = []
         self.odds_requests = []
         self.nhl_calls = []
@@ -65,6 +66,9 @@ class FakeApi:
         if path.startswith("schedule/"):
             target = path.split("/", 1)[1]
             return self.schedules.get(target, {"gameWeek": []})
+        if path.startswith("club-schedule-season/"):
+            team = path.split("/")[1]
+            return {"games": self.team_schedules.get(team, []) if self.team_schedules is not None else [nhl_game()]}
         if path.startswith("player/"):
             player_id = path.split("/")[1]
             return {"gameLog": self.game_logs.get(player_id, [])}
@@ -346,6 +350,172 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(props._defense_multiplier(1, 5), 0.85)
         self.assertEqual(props._defense_multiplier(None, 5), 1.0)
         self.assertEqual(props.HOME_AWAY_MULTIPLIER, {"home": 1.03, "away": 0.97})
+
+    def test_b2b_schedule_splits_include_missed_games_and_traded_players(self):
+        target = date(2026, 3, 7)
+        game = nhl_game()
+
+        def historical(game_id, day, team, opponent, score, state="FINAL"):
+            return {
+                "id": game_id, "gameDate": day, "gameState": state,
+                "homeTeam": {"abbrev": team, "score": score},
+                "awayTeam": {"abbrev": opponent, "score": 2},
+            }
+
+        tor = [
+            historical(2026020010, "2026-02-01", "TOR", "MTL", 5),
+            historical(2026020011, "2026-02-02", "TOR", "MTL", 4),
+            historical(2026020012, "2026-02-10", "TOR", "MTL", 2),
+            historical(2026020013, "2026-02-11", "TOR", "MTL", 2),
+            historical(2026020014, "2026-03-06", "TOR", "MTL", 3, "FUT"),
+            game,
+        ]
+        bos = [
+            historical(2026020020, "2026-01-01", "BOS", "BUF", 3),
+            historical(2026020021, "2026-01-02", "BOS", "BUF", 4),
+        ]
+        logs = [
+            {"gameId": 2026020013, "gameDate": "2026-02-11", "teamAbbrev": "TOR", "points": 0},
+            {"gameId": 2026020011, "gameDate": "2026-02-02", "teamAbbrev": "TOR", "points": 1},
+            {"gameId": 2026020021, "gameDate": "2026-01-02", "teamAbbrev": "BOS", "points": 2},
+        ]
+        api = FakeApi(team_schedules={"TOR": tor, "BOS": bos})
+        pipeline = props.NHLPropsPipeline(TEST_OUTPUT, api, "test-key")
+        # None of the player logs include the first night of a B2B.
+        self.assertEqual(pipeline._b2b_context("TOR", target, game, logs), (True, 3.0, 2, 1.0, 3))
+        pipeline._b2b_context("TOR", target, game, logs)
+        self.assertEqual(api.nhl_calls.count("club-schedule-season/TOR/20252026"), 1)
+        self.assertEqual(api.nhl_calls.count("club-schedule-season/BOS/20252026"), 1)
+        postponed = [*tor[:-2], {**tor[-2], "gameScheduleState": "PPD"}, game]
+        pipeline = props.NHLPropsPipeline(TEST_OUTPUT, FakeApi(team_schedules={"TOR": postponed}), "test-key")
+        self.assertEqual(pipeline._b2b_context("TOR", target, game, logs)[0], False)
+        pipeline = props.NHLPropsPipeline(TEST_OUTPUT, FakeApi(team_schedules={"TOR": tor}), "test-key")
+        self.assertIsNone(pipeline._b2b_context("TOR", target, game, logs)[3])
+        self.assertTrue(pipeline.warnings)
+        pipeline = props.NHLPropsPipeline(TEST_OUTPUT, FakeApi(team_schedules={"TOR": tor[-2:]}), "test-key")
+        self.assertEqual(pipeline._b2b_context("TOR", target, game, []), (True, None, 0, None, 0))
+        invalid_score = [*tor]
+        invalid_score[1] = {**invalid_score[1], "homeTeam": {"abbrev": "TOR"}}
+        pipeline = props.NHLPropsPipeline(TEST_OUTPUT, FakeApi(team_schedules={"TOR": invalid_score}), "test-key")
+        self.assertEqual(pipeline._b2b_context("TOR", target, game, []), (True, None, 0, None, 0))
+        self.assertTrue(pipeline.warnings)
+
+    def test_b2b_projection_and_gates_apply_to_all_markets_and_report(self):
+        target = date(2026, 3, 7)
+        game = nhl_game()
+        player = {"id": 101, "firstName": {"default": "Alex"},
+                  "lastName": {"default": "Forward"}, "positionCode": "C"}
+        history = []
+        logs = []
+        for i in range(8):
+            day = date(2026, 2, 1) + props.timedelta(days=i * 3)
+            for offset in (0, 1):
+                game_id = 2026020100 + i * 2 + offset
+                game_day = day + props.timedelta(days=offset)
+                history.append({
+                    "id": game_id, "gameDate": game_day.isoformat(), "gameState": "FINAL",
+                    "homeTeam": {"abbrev": "MTL", "score": 4},
+                    "awayTeam": {"abbrev": "TOR", "score": 2},
+                })
+                logs.append({
+                    "gameId": game_id, "gameDate": game_day.isoformat(), "teamAbbrev": "MTL",
+                    "points": 1, "shots": 5, "assists": 1, "toi": "19:00",
+                })
+        history.extend([
+            {"id": 2026020200, "gameDate": "2026-03-06", "gameState": "FUT",
+             "homeTeam": {"abbrev": "MTL"}, "awayTeam": {"abbrev": "TOR"}},
+            game,
+        ])
+        logs.reverse()
+        api = FakeApi(team_schedules={"MTL": history})
+        pipeline = props.NHLPropsPipeline(TEST_OUTPUT, api, "test-key")
+        event = {**odds_event(), "bookmakers": [{"key": "fanduel", "markets": [
+            {"key": market, "outcomes": [{"name": "Over", "description": "Alex Forward",
+                                           "point": point, "price": -120}]}
+            for market, point in (("player_points", 0.5), ("player_shots_on_goal", 2.5),
+                                  ("player_assists", 0.5))
+        ]}]}
+        roster = {"TOR": {}, "MTL": pipeline._roster_index([player])}
+
+        def rows(player_logs=logs, team_context=HIGH_SCORING_CONTEXT):
+            return pipeline._make_rows(target, game, event, roster, {101: player_logs}, team_context)
+
+        result = rows()
+        expected = 3.3 * 5 / 13 + 4 * 8 / 13 - 0.35
+        self.assertEqual(len(result), 3)
+        self.assertTrue(all(row["recommendation"] != "gated" for row in result))
+        self.assertTrue(all(row["team_proj_goals"] == round(expected, 2) for row in result))
+        self.assertTrue(all(row["player_b2b_games"] == 8 and row["team_b2b_games"] == 8 for row in result))
+        for change, reason in (
+            ({"toi": "18:59"}, "B2B requires season TOI"),
+            ({"points": 0}, "B2B requires season points/game"),
+        ):
+            self.assertTrue(all(reason in row["gate_reason"] for row in rows(
+                [{**log, **change} for log in logs]
+            )))
+        slumping = [{**log, "points": 0 if log["gameId"] % 2 else 2} for log in logs]
+        self.assertTrue(all("B2B player points/game" in row["gate_reason"] for row in rows(slumping)))
+        threshold = [
+            {**log, "points": (0 if log["gameId"] in (2026020101, 2026020103) else
+                               2 if log["gameId"] in (2026020100, 2026020102) else 1)}
+            for log in logs
+        ]
+        self.assertTrue(all(row["recommendation"] != "gated" for row in rows(threshold)))
+        below_threshold = [
+            {**log, "points": (0 if log["gameId"] in (2026020101, 2026020103, 2026020105) else
+                               2 if log["gameId"] % 2 == 0 else 1)}
+            for log in logs
+        ]
+        self.assertTrue(all("B2B player points/game" in row["gate_reason"] for row in rows(below_threshold)))
+        weak = {**HIGH_SCORING_CONTEXT, "MTL": {**HIGH_SCORING_CONTEXT["MTL"], "goalsForPerGame": 1.0}}
+        self.assertTrue(all("B2B adjusted team projected goals" in row["gate_reason"] for row in rows(team_context=weak)))
+        for goals_for, gated in ((2.2001, False), (2.1999, True)):
+            context = {**HIGH_SCORING_CONTEXT, "MTL": {
+                **HIGH_SCORING_CONTEXT["MTL"], "goalsForPerGame": goals_for}}
+            boundary = rows(team_context=context)
+            self.assertTrue(all(row["team_proj_goals"] == 3.15 for row in boundary))
+            self.assertTrue(all(
+                ("B2B adjusted team projected goals" in row["gate_reason"]) == gated
+                for row in boundary
+            ))
+        no_personal_sample = [log for log in logs if log["gameId"] % 2 == 0]
+        self.assertTrue(all("B2B player points/game" in row["gate_reason"] for row in rows(no_personal_sample)))
+
+        report_result = props.RunResult(1, 0, 1, result, [], [], {}, 0, 0)
+        report_path = TEST_OUTPUT / "report.md"
+        props._write_report(report_path, target, report_result, True)
+        self.assertEqual(report_path.read_text(encoding="utf-8").count("**B2B caution**"), 3)
+        pipeline._save_log([], result)
+        with pipeline.log_path.open(encoding="utf-8", newline="") as handle:
+            archived = list(props.csv.DictReader(handle))
+        self.assertTrue(all(
+            row["is_b2b"] == "True" and row["team_b2b_games"] == "8"
+            and row["team_b2b_goals_per_game"] == "4.0"
+            and row["player_b2b_points_per_game"] == "1.0"
+            for row in archived
+        ))
+
+        missing = props.NHLPropsPipeline(TEST_OUTPUT, FakeApi(team_schedules={}), "test-key")
+        missing_rows = missing._make_rows(target, game, event, roster, {101: logs}, HIGH_SCORING_CONTEXT)
+        self.assertTrue(all("team B2B status unavailable" in row["gate_reason"] for row in missing_rows))
+        self.assertTrue(missing.warnings)
+
+        with patch.object(pipeline, "_b2b_context", return_value=(True, 4.0, 8, 0.75, 4)):
+            for points, gated in (([1] * 9 + [0], False), ([1] * 8 + [0] * 2, True)):
+                season = [{**log, "points": points[i]} for i, log in enumerate(logs[:10])]
+                self.assertTrue(all(
+                    ("B2B requires season points/game" in row["gate_reason"]) == gated
+                    for row in rows(season)
+                ))
+
+        home_pipeline = props.NHLPropsPipeline(TEST_OUTPUT, FakeApi(team_schedules={"TOR": history}), "test-key")
+        home_logs = [{**log, "teamAbbrev": "TOR"} for log in logs]
+        home_rows = home_pipeline._make_rows(
+            target, game, event, {"TOR": home_pipeline._roster_index([player]), "MTL": {}},
+            {101: home_logs}, HIGH_SCORING_CONTEXT,
+        )
+        self.assertTrue(all(row["team_proj_goals"] == round(3.3 * 5 / 13 + 2 * 8 / 13, 2)
+                            for row in home_rows))
 
     def test_prior_experience_rejects_rookies_and_missing_profiles(self):
         target = date(2026, 3, 7)
