@@ -1,6 +1,6 @@
 # NHL Player Props — 2026-12-26
 
-Conservative research output only; not a betting instruction. Official NHL games: 11; locked games: 0; exact Odds API fixtures: 11; archived quote snapshots added: 444; final grades recorded: 0.
+Conservative research output only; not a betting instruction. Official NHL games: 11; locked games: 0; exact Odds API fixtures: 11; archived quote snapshots added: 435; final grades recorded: 0.
 
 ## Zero-Overlap NHL Player Prop Parlays
 
@@ -29,8 +29,8 @@ No qualifying individual plays for this run.
 - Over-only alternate lines are eligible; without an Under quote, no-vig market probability is unavailable rather than a reason to drop the Over.
 - Automatic slate selection prioritizes any games today, including already-started games; otherwise it searches official schedule weeks up to 400 days and fails without overwriting outputs if no slate is found.
 - Latest Odds API response headers:
-  - `x-requests-remaining`: `16251`
-  - `x-requests-used`: `3749`
+  - `x-requests-remaining`: `16160`
+  - `x-requests-used`: `3840`
   - `x-requests-last`: `2`
 - Schedule and Odds API fixtures are isolated by `commence_time` converted to America/New_York, plus exact home/away matchup and start-time proximity.
 - Only NHL games in explicit `FUT` state with future `startTimeUTC` are unlocked. Missing or stale times are locked.
