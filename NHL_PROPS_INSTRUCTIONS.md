@@ -46,6 +46,21 @@ alternate prices as low as -275 (see the parlay rules below).
 The best qualifying edge per player and stat is selected; an unqualified leg
 is never promoted to fill a ticket.
 
+Every offered player must pass a mandatory availability screen before either
+individual or parlay selection. The ESPN NHL injuries feed is fetched live;
+any reported status other than explicitly Active or Available, including Out,
+IR, LTIR, Day-to-Day, Questionable, and Scratched, excludes the player. Names
+are matched conservatively against the feed and the NHL roster. A player must
+also appear by game ID in the NHL game-log feed in at least one of their
+current team's last three completed regular-season or playoff games and at
+least two of its last five. The five-game window can span seasons and game
+types, and includes games missed before a trade. Postponed, unfinished, and
+future games are not counted. Fewer than five verifiable completed games,
+ambiguous identity, or an unavailable or malformed injury feed, schedule, or
+game log excludes affected candidates. Exclusions and their reasons appear in
+the Live Odds & API Credit Audit. The checks use current injury and roster
+information even for a historical `--date`.
+
 For both individual plays and parlays, **3+ SOG and higher shot milestones
 require a season average of at least 4.10 SOG/game**, evaluated before rounding,
 recent-form blending, or the home/away adjustment. This is a volume screen,
@@ -112,9 +127,9 @@ The report uses `America/New_York` dates and times; parlay and individual
 tables list games chronologically, show the away @ home matchup, and identify
 each player's team. It also shows the odds and credit information returned by
 the API. Only the selected game date is queried
-for event-level odds. The public NHL responses used here do not reliably confirm
-injury status or current PP1 membership. Roster membership and recent
-participation are not medical clearance. PP1 confirmation is not required for
+for event-level odds. Injury reports can lag and scratches may not be reported
+before publication; passing the screen does not confirm the starting lineup or
+constitute medical clearance. Current PP1 membership is unavailable. PP1 confirmation is not required for
 points or assists, and power-play TOI fields are left blank. Standings are
 current, including when analyzing a past date. Check injuries, line combinations,
 and current odds independently.

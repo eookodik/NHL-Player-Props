@@ -61,6 +61,9 @@ class FakeApi:
         self.odds_requests = []
         self.nhl_calls = []
 
+    def get_json(self, url, **kwargs):
+        return {"injuries": []}
+
     def nhl(self, path, **kwargs):
         self.nhl_calls.append(path)
         if path.startswith("schedule/"):
