@@ -84,10 +84,14 @@ ROAD_B2B_GOALS_TRIM = 0.35
 B2B_PRIOR_GAMES = 5
 MIN_POINT_TOI = 18.5
 MIN_SEASON_TOI = {"F": 15.5, "D": 19.5}
-PARLAY_MIN_TOI = {"F": 17.0, "D": 22.0}
+PARLAY_MIN_TOI = {"F": 17.5, "D": 21.0}
 PARLAY_MIN_RECENT_TOI = {"F": 16.0, "D": 20.0}
 PARLAY_EXCLUDED_PLAYERS = {"beckett sennecke", "jimmy snuggerud"}
 MIN_OVER_PRICE = {"main": -135, "alternate": -185}
+PARLAY_MIN_ALTERNATE_PRICE = -275
+PARLAY_MIN_TEAM_PROJ_GOALS = 3.10
+PARLAY_MIN_CAREER_GAMES = 25
+PRICE_FLOOR_REASON = "price below individual-bet floor"
 HOME_AWAY_MULTIPLIER = {"home": 1.03, "away": 0.97}
 TEAM_ALIASES = {
     "utah hockey club": "utah mammoth",
@@ -323,18 +327,20 @@ def _empirical_probability(values: Iterable[float], point: float, side: str) -> 
 
 
 def _has_prior_experience(profile: Any, target: date) -> bool:
+    """True with at least 25 career NHL regular-season games, current season included."""
     totals = profile.get("seasonTotals", []) if isinstance(profile, Mapping) else []
     if not isinstance(totals, list):
         return False
     season = _season_for_date(target)
-    return any(
-        isinstance(entry, Mapping)
+    games = sum(
+        _as_int(entry.get("gamesPlayed")) or 0
+        for entry in totals
+        if isinstance(entry, Mapping)
         and entry.get("leagueAbbrev") == "NHL"
         and _as_int(entry.get("gameTypeId")) == 2
-        and (_as_int(entry.get("season")) or season) < season
-        and (_as_int(entry.get("gamesPlayed")) or 0) > 25
-        for entry in totals
+        and (_as_int(entry.get("season")) or season) <= season
     )
+    return games >= PARLAY_MIN_CAREER_GAMES
 
 
 def _parse_odds_outcomes(
@@ -446,12 +452,15 @@ def _cushion_label(market: str, cushion: float) -> str:
     return ""
 
 
-def _over_price_allowed(market: str, price: Any) -> bool:
+def _over_price_allowed(market: str, price: Any, parlay: bool = False) -> bool:
     try:
         odds = float(price)
     except (TypeError, ValueError):
         return False
-    floor = MIN_OVER_PRICE["alternate" if market.endswith("_alternate") else "main"]
+    alternate = market.endswith("_alternate")
+    floor = MIN_OVER_PRICE["alternate" if alternate else "main"]
+    if parlay and alternate:
+        floor = PARLAY_MIN_ALTERNATE_PRICE
     return odds >= floor
 
 
@@ -994,7 +1003,7 @@ class NHLPropsPipeline:
                     continue
                 allowed_prices = [
                     price for price in prices
-                    if _over_price_allowed(market, price["price"])
+                    if _over_price_allowed(market, price["price"], parlay=True)
                 ]
                 if not allowed_prices:
                     continue
@@ -1074,6 +1083,8 @@ class NHLPropsPipeline:
                     and season_average < minimum_season_average
                 ):
                     gate_reasons.append(f"season average below {minimum_season_average:g}")
+                if not _over_price_allowed(market, best["price"]):
+                    gate_reasons.append(PRICE_FLOOR_REASON)
                 label = _cushion_label(market, cushion)
                 if not label:
                     gate_reasons.append(f"projection cushion below {minimum_cushion:g}")
@@ -1371,6 +1382,13 @@ class NHLPropsPipeline:
             return False
         market = str(row.get("market") or "").removesuffix("_alternate")
         reasons = set(str(row.get("gate_reason") or "").split("; ")) - {""}
+        reasons.discard(PRICE_FLOOR_REASON)
+        try:
+            team_goals = float(row["team_proj_goals"])
+        except (KeyError, TypeError, ValueError):
+            return False
+        if not math.isfinite(team_goals) or team_goals < PARLAY_MIN_TEAM_PROJ_GOALS:
+            return False
         if market == "player_shots_on_goal" and point == 1.5:
             reasons.discard("offered SOG line below 2.5")
         return (
@@ -1419,7 +1437,32 @@ class NHLPropsPipeline:
                 used_players.update(in_ticket_players)
             else:
                 tickets.append([])
+        if not tickets[0]:
+            distinct = {str(row.get("player_id") or "") for row in ranked} - {""}
+            if len(distinct) < 4:
+                for size in (3, 2):
+                    fallback = NHLPropsPipeline._fill_ticket(ranked, size, set())
+                    if fallback:
+                        tickets[0] = fallback
+                        break
         return tickets
+
+    @staticmethod
+    def _fill_ticket(ranked: list[dict[str, Any]], size: int, used: set[str]) -> list[dict[str, Any]]:
+        ticket: list[dict[str, Any]] = []
+        players: set[str] = set()
+        team_counts: dict[str, int] = defaultdict(int)
+        for row in ranked:
+            player_id = str(row.get("player_id") or "")
+            team = str(row.get("team") or "")
+            if not player_id or player_id in used or player_id in players or team_counts[team] >= 2:
+                continue
+            ticket.append(row)
+            players.add(player_id)
+            team_counts[team] += 1
+            if len(ticket) == size:
+                return ticket
+        return []
 
     @staticmethod
     def _qualifying_plays(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -1494,8 +1537,10 @@ def _write_report(path: Path, target: date, result: RunResult, odds_configured: 
     ]
     lines.extend(["## Zero-Overlap NHL Player Prop Parlays", ""])
     for index, title in enumerate(("4-Leg Core", "5-Leg Matchup", "6-Leg Max Payout")):
-        lines.extend([f"### {title}", ""])
         ticket = result.tickets[index] if index < len(result.tickets) else []
+        if index == 0 and ticket and len(ticket) < 4:
+            title = f"{len(ticket)}-Leg Fallback"
+        lines.extend([f"### {title}", ""])
         if ticket:
             combined_decimal = math.prod(float(row.get("decimal_odds") or 1) for row in ticket)
             combined_probability = math.prod(float(row.get("model_probability") or 0) for row in ticket)
@@ -1540,7 +1585,7 @@ def _write_report(path: Path, target: date, result: RunResult, odds_configured: 
         "- B2B team goals blend the baseline with the team's completed same-season, same-game-type B2B goals/game at weight N/(N+5); road B2Bs then subtract 0.35 goals. Player B2B splits use their actual appearances on team B2B dates, including previous teams. Splits exclude the current game and require at least one usable B2B game; no future results are used.",
         "- 3+ SOG (and higher shot milestones) require an unrounded season average ≥4.10 SOG/game in both individual plays and parlays, independent of recent form or home advantage. Scorers below that threshold can still qualify for offered 1+ point or parlay-only 2+ SOG alternatives under existing guardrails. Team moneylines are unavailable; no separate heavy-home-favorite adjustment is inferred.",
         "- Labels use raw cushion. Individual plays retain the highest `(projection - line) / line` per player and canonical stat, then sort by puck drop ET.",
-        "- Parlay candidates require a hit estimate ≥62%, 1+ points or 2+/3+ shots, a prior NHL regular season with more than 25 games, and season/recent TOI ≥17/16 minutes for forwards or ≥22/20 for defensemen. TOI is a role proxy, not verified top-six or PP1 status.",
+        "- Parlay candidates require a hit estimate ≥62%, 1+ points or 2+/3+ shots, at least 25 career NHL regular-season games (current season included), team projected goals ≥3.10, and season/recent TOI ≥17.5/16 minutes for forwards or ≥21/20 for defensemen. Parlay legs may use alternate prices down to -275; individual plays keep the -135 main / -185 alternate floors. If fewer than 4 distinct players qualify, a 3- or 2-leg fallback parlay replaces the 4-leg ticket. TOI is a role proxy, not verified top-six or PP1 status.",
         "- Beckett Sennecke and Jimmy Snuggerud are explicitly excluded from parlays.",
         "- Parlay ranking adds a capped ±5 percentage-point adjustment to the historical hit estimate based on both teams' goals-against rates relative to league average. This is a game-environment proxy, not a sportsbook total; the displayed hit estimate is unadjusted.",
         "- Primary assists are unavailable in these feeds; total assists in individual plays are not primary-assist props. The experience filter is conservative but does not prove current lineup or injury status.",
