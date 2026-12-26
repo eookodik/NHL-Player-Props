@@ -74,8 +74,9 @@ B2B candidates must also average at least 0.90 season points/game, 19:00
 season TOI, and 0.75 points/game in their own actual B2B appearances, including
 appearances with prior teams this season. The 0.90/19:00 screen is a prime-role
 proxy, not verification of Line 1 or PP1. At least one completed team and
-player B2B game with usable data is required; missing schedules or incomplete
-splits gate candidates rather than treating them as rested. Qualifying plays
+player B2B game with usable data is required; incomplete splits gate confirmed
+B2B candidates. Malformed schedule rows are skipped, and an undetermined B2B
+status defaults to non-B2B with a warning. Qualifying plays
 and parlay legs carry a **B2B caution** tag in the report. B2B game counts and
 rates are archived with each new quote. Existing non-B2B rules still apply.
 
