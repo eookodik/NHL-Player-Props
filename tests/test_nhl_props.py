@@ -404,6 +404,45 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(pipeline._b2b_context("TOR", target, game, []), (True, None, 0, None, 0))
         self.assertTrue(pipeline.warnings)
 
+    def test_b2b_schedule_dates_ignore_invalid_rows_and_normalize_timestamps(self):
+        target = date(2026, 3, 7)
+        game = nhl_game()
+        previous = {
+            **nhl_game(game_id="2026020002"),
+            "gameDate": "2026-03-07T04:30:00Z",
+        }
+        current = {**game, "gameDate": "", "startTimeUTC": "2026-03-08T03:30:00Z"}
+        invalid = {**game, "id": 2026020003, "gameDate": "bad", "startTimeUTC": ""}
+        api = FakeApi(team_schedules={"TOR": [None, invalid, previous, current]})
+        pipeline = props.NHLPropsPipeline(TEST_OUTPUT, api, "test-key")
+        self.assertEqual(props._schedule_date(previous), date(2026, 3, 6))
+        self.assertEqual(props._schedule_date(current), target)
+        self.assertEqual(props._schedule_date(game), target)
+        self.assertEqual(props._schedule_date({**game, "gameDate": "2026-03-07T04:30:00+00:00"}),
+                         date(2026, 3, 6))
+        with self.assertRaises(props.PipelineError):
+            props._schedule_date({"gameDate": "0001-01-01T00:00:00Z"})
+        self.assertEqual(pipeline._b2b_context("TOR", target, game, [])[0], True)
+        self.assertEqual(len(pipeline._team_schedule("TOR", target)), 2)
+        self.assertTrue(any("skipped rows" in warning for warning in pipeline.warnings))
+
+    def test_undetermined_b2b_defaults_to_non_b2b_with_warning(self):
+        target = date(2026, 3, 7)
+        game = nhl_game()
+        for schedule, current in (
+            ([], game),
+            ([{**game, "gameDate": "", "startTimeUTC": ""}], game),
+            ([game], {**game, "gameDate": "2026-03-08"}),
+            ([game], {**game, "gameDate": "", "startTimeUTC": ""}),
+        ):
+            with self.subTest(schedule=schedule, current=current):
+                pipeline = props.NHLPropsPipeline(
+                    TEST_OUTPUT, FakeApi(team_schedules={"TOR": schedule}), "test-key"
+                )
+                self.assertEqual(pipeline._b2b_context("TOR", target, current, []),
+                                 (False, None, 0, None, 0))
+                self.assertTrue(any("assuming non-B2B" in warning for warning in pipeline.warnings))
+
     def test_b2b_projection_and_gates_apply_to_all_markets_and_report(self):
         target = date(2026, 3, 7)
         game = nhl_game()
@@ -501,8 +540,10 @@ class PipelineTest(unittest.TestCase):
 
         missing = props.NHLPropsPipeline(TEST_OUTPUT, FakeApi(team_schedules={}), "test-key")
         missing_rows = missing._make_rows(target, game, event, roster, {101: logs}, HIGH_SCORING_CONTEXT)
-        self.assertTrue(all("team B2B status unavailable" in row["gate_reason"] for row in missing_rows))
-        self.assertTrue(missing.warnings)
+        self.assertTrue(all(row["is_b2b"] is False for row in missing_rows))
+        self.assertTrue(all(row["recommendation"] != "gated" for row in missing_rows))
+        self.assertTrue(any(missing._parlay_eligible(row) for row in missing_rows))
+        self.assertTrue(any("assuming non-B2B" in warning for warning in missing.warnings))
 
         with patch.object(pipeline, "_b2b_context", return_value=(True, 4.0, 8, 0.75, 4)):
             for points, gated in (([1] * 9 + [0], False), ([1] * 8 + [0] * 2, True)):

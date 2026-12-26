@@ -156,7 +156,7 @@ def _parse_utc(value: Any) -> Optional[datetime]:
         if parsed.tzinfo is None:
             parsed = parsed.replace(tzinfo=timezone.utc)
         return parsed.astimezone(timezone.utc)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return None
 
 
@@ -235,10 +235,26 @@ def _official_et_date(game: Mapping[str, Any]) -> Optional[date]:
 
 
 def _schedule_date(game: Mapping[str, Any]) -> date:
-    try:
-        return date.fromisoformat(str(game.get("gameDate") or "")[:10])
-    except ValueError:
-        raise PipelineError("team schedule contains a missing or invalid game date") from None
+    value = str(game.get("gameDate") or "").strip()
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        try:
+            return date.fromisoformat(value)
+        except ValueError:
+            pass
+    elif value:
+        parsed = _parse_utc(value)
+        if parsed:
+            try:
+                return parsed.astimezone(EASTERN).date()
+            except (OverflowError, ValueError):
+                pass
+    start = _parse_utc(game.get("startTimeUTC") or game.get("startTimeUtc"))
+    if start:
+        try:
+            return start.astimezone(EASTERN).date()
+        except (OverflowError, ValueError):
+            pass
+    raise PipelineError("team schedule contains a missing or invalid game date")
 
 
 def _team_info(team: Any) -> tuple[str, str, str]:
@@ -761,19 +777,30 @@ class NHLPropsPipeline:
                 payload = self.api.nhl(f"club-schedule-season/{team}/{key[1]}", cache_seconds=3600)
                 if not isinstance(payload, Mapping) or not isinstance(payload.get("games"), list):
                     raise PipelineError("team season schedule has no games list")
-                games = payload["games"]
-                if not games or any(
-                    not isinstance(game, dict)
-                    or not (game.get("id") or game.get("gameId"))
-                    or team not in (_team_info(game.get("homeTeam"))[1], _team_info(game.get("awayTeam"))[1])
-                    for game in games
-                ):
+                games = []
+                skipped = 0
+                for game in payload["games"]:
+                    if (not isinstance(game, dict)
+                            or not (game.get("id") or game.get("gameId"))
+                            or not isinstance(game.get("homeTeam"), Mapping)
+                            or not isinstance(game.get("awayTeam"), Mapping)
+                            or team not in (_team_info(game.get("homeTeam"))[1], _team_info(game.get("awayTeam"))[1])):
+                        skipped += 1
+                        continue
+                    try:
+                        _schedule_date(game)
+                    except PipelineError:
+                        skipped += 1
+                        continue
+                    games.append(game)
+                if skipped:
+                    self._warn(f"B2B schedule for {team} has skipped rows",
+                               PipelineError(f"{skipped} malformed or undated games"))
+                if not games:
                     raise PipelineError("team season schedule is empty or malformed")
-                for game in games:
-                    _schedule_date(game)
                 self.team_schedules[key] = games
             except PipelineError as exc:
-                self._warn(f"B2B schedule unavailable for {team}; candidates gated", exc)
+                self._warn(f"B2B schedule unavailable for {team}", exc)
                 self.team_schedules[key] = None
         return self.team_schedules[key]
 
@@ -794,21 +821,21 @@ class NHLPropsPipeline:
 
     def _b2b_context(
         self, team: str, target: date, game: Mapping[str, Any], logs: list[dict[str, Any]],
-    ) -> tuple[Optional[bool], Optional[float], int, Optional[float], int]:
+    ) -> tuple[bool, Optional[float], int, Optional[float], int]:
         games = self._team_schedule(team, target)
         game_id = str(game.get("id") or game.get("gameId") or "")
         matching = next((g for g in games or [] if str(g.get("id") or g.get("gameId")) == game_id), None)
         if matching is None:
-            self._warn(f"B2B status unavailable for {team}; candidates gated",
+            self._warn(f"B2B status unavailable for {team}; assuming non-B2B",
                        PipelineError("current game missing from team schedule"))
-            return None, None, 0, None, 0
+            return False, None, 0, None, 0
         try:
             current_date = _schedule_date(game)
             if _schedule_date(matching) != current_date:
                 raise PipelineError("current game date differs from team schedule")
         except PipelineError as exc:
-            self._warn(f"B2B status unavailable for {team}; candidates gated", exc)
-            return None, None, 0, None, 0
+            self._warn(f"B2B status unavailable for {team}; assuming non-B2B", exc)
+            return False, None, 0, None, 0
         b2b_ids = self._b2b_game_ids(games)
         if game_id not in b2b_ids:
             return False, None, 0, None, 0
@@ -885,7 +912,7 @@ class NHLPropsPipeline:
         away_players = roster_by_team.get(away_abbrev, {})
         grouped = _parse_odds_outcomes(event)
         rows = []
-        b2b_by_player: dict[int, tuple[Optional[bool], Optional[float], int, Optional[float], int]] = {}
+        b2b_by_player: dict[int, tuple[bool, Optional[float], int, Optional[float], int]] = {}
         for (outcome_name, market, point), sides in grouped.items():
             canonical_market = market.removesuffix("_alternate")
             player = home_players.get(_clean_team(outcome_name)) or away_players.get(_clean_team(outcome_name))
@@ -1026,9 +1053,7 @@ class NHLPropsPipeline:
                     else CUSHION_MINIMUMS["points_strong"]
                 )
                 gate_reasons = []
-                if is_b2b is None:
-                    gate_reasons.append("team B2B status unavailable")
-                elif is_b2b:
+                if is_b2b:
                     if team_proj_goals is None or team_proj_goals < MIN_TEAM_PROJ_GOALS:
                         gate_reasons.append(
                             f"B2B adjusted team projected goals unavailable or below {MIN_TEAM_PROJ_GOALS:.2f}"
@@ -1581,7 +1606,7 @@ def _write_report(path: Path, target: date, result: RunResult, odds_configured: 
         "- Projections blend season and last-seven-game averages 60/40, then adjust points/assists by current standings goals against per game relative to the league, capped at ±15%. Shots use a neutral defensive factor. A 1.03 home / 0.97 away factor also applies.",
         "- Guardrails: season-average TOI ≥15.5 minutes for forwards (including C/L/R/LW/RW) or ≥19.5 for defensemen; offered SOG line and projection ≥2.5; SOG cushion ≥0.75 STRONG / ≥1.15 TOP; points/assists cushion ≥0.35 STRONG / ≥0.50 TOP and season average ≥0.85/0.60. Main price floor -135; alternate floor -185.",
         "- 1+ Point (all points props) additionally require team projected goals ≥3.15 (proxy: mean of the team's goals-for/game and the opponent's goals-against/game; moneyline/total not fetched), season TOI ≥18.5 min/game as a Line 1/PP1 proxy, and season points/game ≥0.85. Team Proj Goals is shown beside Player Proj.",
-        "- **B2B caution:** Zero rest is based on consecutive NHL team schedule game dates, not consecutive player appearances. For every market, B2B candidates require season points/game ≥0.90, season TOI ≥19:00, personal B2B points/game ≥0.75, and adjusted team projected goals ≥3.15. Role is a proxy, not confirmed Line 1/PP1. Missing schedule or B2B splits gate candidates.",
+        "- **B2B caution:** Zero rest is based on consecutive NHL team schedule game dates, not consecutive player appearances. For every market, B2B candidates require season points/game ≥0.90, season TOI ≥19:00, personal B2B points/game ≥0.75, and adjusted team projected goals ≥3.15. Role is a proxy, not confirmed Line 1/PP1. Undetermined B2B status defaults to non-B2B with a warning; missing B2B splits still gate confirmed B2B candidates.",
         "- B2B team goals blend the baseline with the team's completed same-season, same-game-type B2B goals/game at weight N/(N+5); road B2Bs then subtract 0.35 goals. Player B2B splits use their actual appearances on team B2B dates, including previous teams. Splits exclude the current game and require at least one usable B2B game; no future results are used.",
         "- 3+ SOG (and higher shot milestones) require an unrounded season average ≥4.10 SOG/game in both individual plays and parlays, independent of recent form or home advantage. Scorers below that threshold can still qualify for offered 1+ point or parlay-only 2+ SOG alternatives under existing guardrails. Team moneylines are unavailable; no separate heavy-home-favorite adjustment is inferred.",
         "- Labels use raw cushion. Individual plays retain the highest `(projection - line) / line` per player and canonical stat, then sort by puck drop ET.",
