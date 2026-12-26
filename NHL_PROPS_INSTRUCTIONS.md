@@ -41,6 +41,8 @@ the qualifying play is a **STRONG LEAN**. Points and assists require at least
 of at least 0.85 points or 0.60 assists per game. Forwards need at least 15.5
 minutes average ice time and defensemen 19.5. Already-started games are excluded.
 Standard prices must be at least -135; alternate prices must be at least -185.
+These floors apply to individual straight bets only; parlay legs may use
+alternate prices as low as -275 (see the parlay rules below).
 The best qualifying edge per player and stat is selected; an unqualified leg
 is never promoted to fill a ticket.
 
@@ -81,13 +83,17 @@ The dedicated parlay generator makes 4-, 5-, and 6-leg tickets in that order.
 It never reuses a player and allows at most two players per team per ticket.
 Each ticket is omitted if it cannot be filled without relaxing the rules.
 Candidates must have a smoothed historical hit estimate of at least 62%,
-a 1+ points or 2+/3+ shots line, and more than 25 NHL regular-season games
-in a prior season. Players with missing experience are excluded. This
+a 1+ points or 2+/3+ shots line, team projected goals of at least 3.10, and
+at least 25 career NHL regular-season games (current season included, so
+second-year/breakout players can qualify). Players with missing experience
+are excluded. Parlay alternate prices may be as low as -275. If fewer than 4
+distinct players qualify, a 3-leg (or else 2-leg) fallback replaces the 4-leg
+ticket. This
 conservative experience screen can also exclude established players; it
 does not identify every possible low-floor skater. Beckett Sennecke and
 Jimmy Snuggerud are explicitly excluded from parlays. Season and recent
-average ice time must respectively reach 17 and 16 minutes for forwards or
-22 and 20 minutes for defensemen. These are proxies, not verified top-six
+average ice time must respectively reach 17.5 and 16 minutes for forwards or
+21 and 20 minutes for defensemen. These are proxies, not verified top-six
 or PP1 assignments, so bottom-six players cannot be categorically excluded.
 Existing price, projection, cushion, participation, and availability-data
 guardrails still apply; the 2+ shots line is permitted for parlays only.

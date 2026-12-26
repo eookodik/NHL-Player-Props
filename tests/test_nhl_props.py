@@ -158,6 +158,10 @@ class PipelineTest(unittest.TestCase):
         self.assertFalse(props._over_price_allowed("player_shots_on_goal", -136))
         self.assertTrue(props._over_price_allowed("player_points_alternate", -185))
         self.assertFalse(props._over_price_allowed("player_points_alternate", -186))
+        self.assertTrue(props._over_price_allowed("player_points_alternate", -275, parlay=True))
+        self.assertFalse(props._over_price_allowed("player_points_alternate", -276, parlay=True))
+        self.assertFalse(props._over_price_allowed("player_shots_on_goal", -136, parlay=True))
+        self.assertFalse(props._over_price_allowed("player_points_alternate", -186))
         api = FakeApi()
         props.NHLPropsPipeline(TEST_OUTPUT, api, "test-key")._event_odds("event-42")
         requested = api.odds_requests[0]
@@ -522,7 +526,14 @@ class PipelineTest(unittest.TestCase):
         prior = {"leagueAbbrev": "NHL", "gameTypeId": 2,
                  "season": 20242025, "gamesPlayed": 26}
         self.assertTrue(props._has_prior_experience({"seasonTotals": [prior]}, target))
-        for change in ({"gamesPlayed": 25}, {"season": 20252026},
+        current = {**prior, "season": 20252026, "gamesPlayed": 10}
+        self.assertTrue(props._has_prior_experience(
+            {"seasonTotals": [{**prior, "gamesPlayed": 15}, current]}, target))
+        self.assertTrue(props._has_prior_experience(
+            {"seasonTotals": [{**current, "gamesPlayed": 25}]}, target))
+        self.assertFalse(props._has_prior_experience(
+            {"seasonTotals": [{**prior, "gamesPlayed": 14}, current]}, target))
+        for change in ({"gamesPlayed": 24}, {"season": 20262027},
                        {"leagueAbbrev": "AHL"}, {"gameTypeId": 3}):
             self.assertFalse(props._has_prior_experience(
                 {"seasonTotals": [{**prior, **change}]}, target))
@@ -681,6 +692,7 @@ class PipelineTest(unittest.TestCase):
                 "model_probability": 0.7,
                 "average_toi_minutes": 18,
                 "recent_toi_minutes": 17,
+                "team_proj_goals": 3.3,
                 "position_group": "F",
                 "market": "player_points",
                 "point": 0.5,
@@ -711,7 +723,12 @@ class PipelineTest(unittest.TestCase):
         self.assertNotIn("player_shots_on_goal", [row["market"] for row in deduped])
 
         few = [candidate(index, "TOP PRIORITY") for index in range(3)]
-        self.assertEqual(props.NHLPropsPipeline._build_tickets(few), [[], [], []])
+        fallback = props.NHLPropsPipeline._build_tickets(few)
+        self.assertEqual([len(ticket) for ticket in fallback], [3, 0, 0])
+        self.assertEqual(
+            [len(t) for t in props.NHLPropsPipeline._build_tickets(few[:2])], [2, 0, 0])
+        low_team = [{**row, "team_proj_goals": 3.09} for row in few]
+        self.assertEqual(props.NHLPropsPipeline._build_tickets(low_team), [[], [], []])
         many = [candidate(index, "TOP PRIORITY") for index in range(15)]
         many.insert(1, {**candidate(99, "TOP PRIORITY"), "player_id": "player-0"})
         tickets = props.NHLPropsPipeline._build_tickets(many)
