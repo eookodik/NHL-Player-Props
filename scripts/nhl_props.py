@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Build a cautious NHL player-prop research report from official NHL and Odds API data.
-
-The NHL API does not expose a dependable injury report or current power-play units.
-This pipeline therefore never infers either: it reports availability and PP1 status
-as unverified and uses recent game participation only as a recency safeguard.
-"""
+"""Build a cautious NHL player-prop research report from NHL, ESPN and Odds API data."""
 
 from __future__ import annotations
 
@@ -29,6 +24,7 @@ import pytz
 
 
 NHL_WEB_API = "https://api-web.nhle.com/v1"
+ESPN_INJURIES = "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries"
 ODDS_API = "https://api.the-odds-api.com/v4"
 EASTERN = pytz.timezone("America/New_York")
 LOG_FIELDS = [
@@ -601,8 +597,8 @@ class ApiClient:
         self.cache.put(url, params, payload)
         return payload
 
-    def nhl(self, path: str, *, cache_seconds: int = 900) -> Any:
-        return self.get_json(f"{NHL_WEB_API}/{path.lstrip('/')}", cache_seconds=cache_seconds)
+    def nhl(self, path: str, *, cache_seconds: int = 900, fresh: bool = False) -> Any:
+        return self.get_json(f"{NHL_WEB_API}/{path.lstrip('/')}", cache_seconds=cache_seconds, fresh=fresh)
 
     def odds(
         self,
@@ -631,6 +627,7 @@ class RunResult:
     odds_api_metrics: dict[str, Optional[str]]
     lines_added: int
     graded: int
+    availability_exclusions: Optional[list[dict[str, str]]] = None
 
 
 class NHLPropsPipeline:
@@ -649,6 +646,155 @@ class NHLPropsPipeline:
         self.warnings: list[str] = []
         self.log_path = root / "data" / "daily_props_log.csv"
         self.team_schedules: dict[tuple[str, int], Optional[list[dict[str, Any]]]] = {}
+        self.availability_exclusions: dict[tuple[str, str], dict[str, str]] = {}
+        self.availability_games: dict[tuple[str, str], tuple[list[dict[str, Any]], str]] = {}
+        self.availability_logs: dict[tuple[int, int, int], Optional[set[str]]] = {}
+
+    def _injury_index(self) -> dict[str, set[str]]:
+        payload = self.api.get_json(ESPN_INJURIES, fresh=True)
+        if not isinstance(payload, Mapping) or not isinstance(payload.get("injuries"), list):
+            raise PipelineError("ESPN injury response has no injuries list")
+        index: dict[str, set[str]] = defaultdict(set)
+        for group in payload["injuries"]:
+            if not isinstance(group, Mapping) or not isinstance(group.get("injuries"), list):
+                raise PipelineError("ESPN injury response has a malformed team group")
+            for entry in group["injuries"]:
+                if not isinstance(entry, Mapping) or not isinstance(entry.get("athlete"), Mapping):
+                    raise PipelineError("ESPN injury response has a malformed player")
+                name = _clean_team(entry["athlete"].get("displayName") or entry["athlete"].get("fullName") or "")
+                status = entry.get("status")
+                if not name or not isinstance(status, str) or not status.strip():
+                    raise PipelineError("ESPN injury response has a player without a name or status")
+                if status.strip().lower() not in {"active", "available"}:
+                    index[name].add(status.strip())
+        return dict(index)
+
+    def _recent_team_games(
+        self, team: str, target: date, game: Mapping[str, Any],
+    ) -> tuple[list[dict[str, Any]], str]:
+        key = (team, str(game.get("id") or game.get("gameId") or ""))
+        if key in self.availability_games:
+            return self.availability_games[key]
+        cutoff = _parse_utc(game.get("startTimeUTC") or game.get("startTimeUtc"))
+        cutoff = min(cutoff, datetime.now(timezone.utc)) if cutoff else None
+        if cutoff is None:
+            return [], "current game start time unavailable"
+        season = _season_for_date(target)
+        games: dict[str, dict[str, Any]] = {}
+        try:
+            for current_season in (season, season - 10001):
+                payload = self.api.nhl(f"club-schedule-season/{team}/{current_season}", fresh=True)
+                if not isinstance(payload, Mapping) or not isinstance(payload.get("games"), list):
+                    raise PipelineError("team schedule has no games list")
+                for past in payload["games"]:
+                    if not isinstance(past, dict):
+                        raise PipelineError("team schedule contains a malformed game")
+                    state = str(past.get("gameState") or "").upper()
+                    if not state:
+                        raise PipelineError("team schedule contains a game without a state")
+                    if str(past.get("gameScheduleState") or "").upper() in {
+                        "PPD", "POSTPONED", "CNCL", "CANCELLED", "CANCELED",
+                    }:
+                        continue
+                    if state not in {"FINAL", "OFF"}:
+                        continue
+                    game_id = str(past.get("id") or past.get("gameId") or "")
+                    if not re.fullmatch(r"\d{10}", game_id):
+                        raise PipelineError("completed team game has invalid ID")
+                    if _game_type(game_id) not in (2, 3):
+                        continue
+                    if team not in (_team_info(past.get("homeTeam"))[1], _team_info(past.get("awayTeam"))[1]):
+                        raise PipelineError("completed game does not identify the team")
+                    game_date = _schedule_date(past)
+                    start = _parse_utc(past.get("startTimeUTC") or past.get("startTimeUtc"))
+                    if start is None:
+                        raise PipelineError("completed game has no valid start time")
+                    if game_date > target or start >= cutoff:
+                        continue
+                    games[game_id] = past
+                if len(games) >= 5:
+                    break
+            ordered = sorted(
+                games.values(),
+                key=lambda g: (_schedule_date(g), _parse_utc(g.get("startTimeUTC") or g.get("startTimeUtc"))
+                               or datetime.min.replace(tzinfo=timezone.utc), str(g.get("id") or g.get("gameId"))),
+                reverse=True,
+            )
+            if len(ordered) < 5:
+                raise PipelineError("fewer than five completed team games available")
+            result = (ordered[:5], "")
+        except PipelineError as exc:
+            self._warn(f"Recent participation unavailable for {team}", exc)
+            result = ([], str(exc))
+        self.availability_games[key] = result
+        return result
+
+    def _participation_reason(
+        self, player_id: int, team: str, target: date, game: Mapping[str, Any],
+    ) -> str:
+        games, error = self._recent_team_games(team, target, game)
+        if error:
+            return f"participation unverified: {error}"
+        played: set[str] = set()
+        for season, game_type in {
+            (int(str(g.get("id") or g.get("gameId"))[:4]) * 10001 + 1,
+             _game_type(g.get("id") or g.get("gameId")))
+            for g in games
+        }:
+            key = (player_id, season, game_type)
+            if key not in self.availability_logs:
+                try:
+                    payload = self.api.nhl(f"player/{player_id}/game-log/{season}/{game_type}", fresh=True)
+                    if not isinstance(payload, Mapping) or not isinstance(payload.get("gameLog"), list):
+                        raise PipelineError("player game log has no gameLog list")
+                    ids = set()
+                    for row in payload["gameLog"]:
+                        if not isinstance(row, Mapping) or not (row.get("gameId") or row.get("id")):
+                            raise PipelineError("player game log contains an invalid game ID")
+                        ids.add(str(row.get("gameId") or row.get("id")))
+                    self.availability_logs[key] = ids
+                except PipelineError as exc:
+                    self._warn(f"Recent participation unavailable for player {player_id}", exc)
+                    self.availability_logs[key] = None
+            ids = self.availability_logs[key]
+            if ids is None:
+                return "participation unverified: NHL player game log unavailable or malformed"
+            played.update(ids)
+        recent_ids = [str(g.get("id") or g.get("gameId")) for g in games]
+        last_three = sum(game_id in played for game_id in recent_ids[:3])
+        last_five = sum(game_id in played for game_id in recent_ids)
+        if last_three < 1 or last_five < 2:
+            return f"inactive: {last_three}/3 and {last_five}/5 team games played"
+        return ""
+
+    def _eligible_rosters(
+        self, target: date, game: Mapping[str, Any], event: Mapping[str, Any],
+        rosters: Mapping[str, dict[str, dict[str, Any]]],
+        injuries: Optional[dict[str, set[str]]],
+    ) -> dict[str, dict[str, dict[str, Any]]]:
+        teams = [_team_info(game.get(side))[1] for side in ("homeTeam", "awayTeam")]
+        eligible: dict[str, dict[str, dict[str, Any]]] = {team: {} for team in teams}
+        names = {name for name, _, _ in _parse_odds_outcomes(event)}
+        for name in sorted(names):
+            normalized = _clean_team(name)
+            matches = [(team, rosters.get(team, {}).get(normalized)) for team in teams]
+            matches = [(team, player) for team, player in matches if player is not None]
+            team, player = matches[0] if len(matches) == 1 else ("unknown", None)
+            if injuries is None:
+                reason = "injury status unverified: ESPN feed unavailable or malformed"
+            elif normalized in injuries:
+                reason = "ESPN injury status: " + ", ".join(sorted(injuries[normalized]))
+            elif player is None:
+                reason = "availability unverified: player not uniquely matched to an NHL roster"
+            else:
+                player_id = _as_int(player.get("id") or player.get("playerId"))
+                reason = self._participation_reason(player_id, team, target, game) if player_id is not None else "player ID unavailable"
+            if reason:
+                key = (str(game.get("id") or game.get("gameId") or ""), normalized)
+                self.availability_exclusions[key] = {"player": name, "team": team, "reason": reason}
+            else:
+                eligible[team][normalized] = player
+        return eligible
 
     def _warn(self, context: str, error: Exception) -> None:
         message = f"{context}: {error}"
@@ -890,11 +1036,11 @@ class NHLPropsPipeline:
 
     @staticmethod
     def _roster_index(roster: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
-        return {
-            _clean_team(_player_name(player)): player
-            for player in roster
-            if _player_name(player) and _as_int(player.get("id") or player.get("playerId")) is not None
-        }
+        grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for player in roster:
+            if _player_name(player) and _as_int(player.get("id") or player.get("playerId")) is not None:
+                grouped[_clean_team(_player_name(player))].append(player)
+        return {name: players[0] for name, players in grouped.items() if len(players) == 1}
 
     def _make_rows(
         self,
@@ -1167,7 +1313,7 @@ class NHLPropsPipeline:
                     "edge": round(edge, 4),
                     "recommendation": label if not gate_reasons else "gated",
                     "gate_reason": "; ".join(gate_reasons),
-                    "availability_status": "injury status unavailable; roster/recent participation is not medical clearance",
+                    "availability_status": "ESPN injury screen and NHL recent participation passed; lineup unconfirmed",
                     "pp1_status": "current PP1 assignment unavailable",
                     "sample_games": sample,
                     "actual": "",
@@ -1298,6 +1444,9 @@ class NHLPropsPipeline:
         return added
 
     def run(self, target: date) -> RunResult:
+        self.availability_exclusions.clear()
+        self.availability_games.clear()
+        self.availability_logs.clear()
         games = self.get_schedule(target)
         existing = self._load_log()
         graded = self._grade_archives(existing, target)
@@ -1307,6 +1456,11 @@ class NHLPropsPipeline:
         if not self.odds_api_key:
             self._warn("ODDS_API_KEY is unset; odds and current prop candidates were not fetched", PipelineError("configuration unavailable"))
         elif any(_is_unstarted(game) for game in games):
+            try:
+                injuries = self._injury_index()
+            except PipelineError as exc:
+                self._warn("ESPN injury feed unavailable; all candidates excluded", exc)
+                injuries = None
             try:
                 events = self._event_list(target)
             except PipelineError as exc:
@@ -1359,8 +1513,11 @@ class NHLPropsPipeline:
                     self._warn(f"Odds response did not match official game {game.get('id', '')}", PipelineError("fixture mismatch"))
                     continue
                 matched_events += 1
+                eligible_rosters = self._eligible_rosters(
+                    target, game, event, roster_by_team, injuries,
+                )
                 all_new_rows.extend(self._make_rows(
-                    target, game, event, roster_by_team, logs_by_player,
+                    target, game, event, eligible_rosters, logs_by_player,
                     team_context,
                 ))
         lines_added = self._save_log(existing, all_new_rows)
@@ -1393,6 +1550,7 @@ class NHLPropsPipeline:
             odds_api_metrics=dict(getattr(self.api, "usage_metrics", {}) or {}),
             lines_added=lines_added,
             graded=graded,
+            availability_exclusions=list(self.availability_exclusions.values()),
         )
 
     @staticmethod
@@ -1600,7 +1758,14 @@ def _write_report(path: Path, target: date, result: RunResult, odds_configured: 
     lines.append("- Latest Odds API response headers:")
     for name in ("x-requests-remaining", "x-requests-used", "x-requests-last"):
         lines.append(f"  - `{name}`: `{(result.odds_api_metrics or {}).get(name) or 'not returned'}`")
+    lines.append("- Availability exclusions (offered players; injury, inactivity, or unverifiable data):")
+    if result.availability_exclusions:
+        for entry in result.availability_exclusions:
+            lines.append(f"  - {entry['player']} ({entry['team']}): {entry['reason']}")
+    else:
+        lines.append("  - None recorded.")
     lines.extend([
+        "- ESPN injury data and NHL team schedules/player game logs are fetched fresh. Players listed with an uncleared injury status or without ≥1 appearance in the last 3 and ≥2 in the last 5 completed team games are excluded from all plays and parlays. Missing or malformed availability data excludes affected candidates.",
         "- Schedule and Odds API fixtures are isolated by `commence_time` converted to America/New_York, plus exact home/away matchup and start-time proximity.",
         "- Only NHL games in explicit `FUT` state with future `startTimeUTC` are unlocked. Missing or stale times are locked.",
         "- Projections blend season and last-seven-game averages 60/40, then adjust points/assists by current standings goals against per game relative to the league, capped at ±15%. Shots use a neutral defensive factor. A 1.03 home / 0.97 away factor also applies.",
@@ -1614,9 +1779,9 @@ def _write_report(path: Path, target: date, result: RunResult, odds_configured: 
         "- Beckett Sennecke and Jimmy Snuggerud are explicitly excluded from parlays.",
         "- Parlay ranking adds a capped ±5 percentage-point adjustment to the historical hit estimate based on both teams' goals-against rates relative to league average. This is a game-environment proxy, not a sportsbook total; the displayed hit estimate is unadjusted.",
         "- Primary assists are unavailable in these feeds; total assists in individual plays are not primary-assist props. The experience filter is conservative but does not prove current lineup or injury status.",
-        "- Injury status and current PP1 assignment are unavailable; roster membership and recent play are not medical clearance. Points props use the TOI/team-goals proxies above rather than confirmed PP1 status; assists do not require it. PP TOI fields are left blank.",
+        "- Injury feeds may lag and do not guarantee a current lineup or medical clearance; current PP1 assignments are unavailable. Points props use TOI/team-goals proxies rather than confirmed PP1 status; assists do not require it. PP TOI fields are left blank.",
         "- Quotes retain their retrieval timestamp and distinct price snapshots. Grading occurs only when the official NHL schedule marks a game `FINAL` or `OFF`; each saved quote receives the result.",
-        "- `data/daily_props_log.csv` contains the complete archived quotes and grades.",
+        "- `data/daily_props_log.csv` contains archived modelled quotes and grades; availability-excluded players are recorded in this audit instead.",
     ])
     if result.warnings:
         lines.extend(f"- {warning}" for warning in result.warnings)
