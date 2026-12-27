@@ -1,6 +1,6 @@
 # NHL Player Props — 2026-12-27
 
-Conservative research output only; not a betting instruction. Official NHL games: 7; locked games: 0; exact Odds API fixtures: 7; archived quote snapshots added: 363; final grades recorded: 6942.
+Conservative research output only; not a betting instruction. Official NHL games: 7; locked games: 0; exact Odds API fixtures: 7; archived quote snapshots added: 427; final grades recorded: 0.
 
 ## Zero-Overlap NHL Player Prop Parlays
 
@@ -11,9 +11,9 @@ Listed combined decimal odds: 5.66; illustrative independent-leg hit estimate: 3
 | Start ET | Matchup | Player | Prop | Odds | Player Proj | Team Proj Goals | Edge | Hit Estimate | Tier |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
 | 2026-12-27 18:00 EST | EDM @ CBJ | Evan Bouchard (EDM) | 1+ Points | -260 | 1.28 | 3.47 | 156.7% | 85.4% | TOP PRIORITY |
-| 2026-12-27 20:00 EST | COL @ ANA | Artturi Lehkonen (COL) | 2+ Shots on Goal | -196 | 2.60 | 3.74 | 73.5% | 73.7% | STRONG LEAN |
-| 2026-12-27 20:00 EST | COL @ ANA | Jackson LaCombe (ANA) | 1+ Points | -120 | 0.92 | 3.21 | 84.2% | 70.7% | STRONG LEAN |
-| 2026-12-27 20:00 EST | COL @ ANA | Cutter Gauthier (ANA) | 1+ Points | -210 | 1.07 | 3.21 | 115.0% | 67.5% | TOP PRIORITY |
+| 2026-12-27 20:00 EST | COL @ ANA | Artturi Lehkonen (COL) | 2+ Shots on Goal | -205 | 2.60 | 3.74 | 73.5% | 73.7% | STRONG LEAN |
+| 2026-12-27 20:00 EST | COL @ ANA | Jackson LaCombe (ANA) | 1+ Points | -118 | 0.92 | 3.21 | 84.2% | 70.7% | STRONG LEAN |
+| 2026-12-27 20:00 EST | COL @ ANA | Cutter Gauthier (ANA) | 1+ Points | -205 | 1.07 | 3.21 | 115.0% | 67.5% | TOP PRIORITY |
 
 ### 5-Leg Matchup
 
@@ -29,12 +29,12 @@ Each player appears on at most one ticket; each ticket has at most two players p
 
 | Start ET | Matchup | Player | Prop | Odds | Player Proj | Team Proj Goals | Edge | Hit Estimate | Tier |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
-| 2026-12-27 18:00 EST | EDM @ CBJ | Connor McDavid (EDM) | 2+ Points | -140 | 2.04 | 3.47 | 35.9% | 61.0% | TOP PRIORITY |
-| 2026-12-27 20:00 EST | COL @ ANA | Beckett Sennecke (ANA) | 1+ Points | -164 | 1.00 | 3.21 | 99.9% | 67.6% | TOP PRIORITY |
-| 2026-12-27 20:00 EST | COL @ ANA | Leo Carlsson (ANA) | 1+ Points | -158 | 1.04 | 3.21 | 107.7% | 66.7% | TOP PRIORITY |
+| 2026-12-27 18:00 EST | EDM @ CBJ | Connor McDavid (EDM) | 2+ Points | -138 | 2.04 | 3.47 | 35.9% | 61.0% | TOP PRIORITY |
+| 2026-12-27 20:00 EST | COL @ ANA | Leo Carlsson (ANA) | 1+ Points | -164 | 1.04 | 3.21 | 107.7% | 66.7% | TOP PRIORITY |
+| 2026-12-27 20:00 EST | COL @ ANA | Beckett Sennecke (ANA) | 1+ Points | -166 | 1.00 | 3.21 | 99.9% | 67.6% | TOP PRIORITY |
 | 2026-12-27 20:00 EST | COL @ ANA | Artturi Lehkonen (COL) | 1+ Points | -122 | 0.88 | 3.74 | 76.0% | 63.2% | STRONG LEAN |
-| 2026-12-27 20:00 EST | COL @ ANA | Jackson LaCombe (ANA) | 1+ Points | -120 | 0.92 | 3.21 | 84.2% | 70.7% | STRONG LEAN |
-| 2026-12-27 20:00 EST | COL @ ANA | Cutter Gauthier (ANA) | 4+ Shots on Goal | -178 | 4.26 | 3.21 | 21.7% | 57.5% | STRONG LEAN |
+| 2026-12-27 20:00 EST | COL @ ANA | Jackson LaCombe (ANA) | 1+ Points | -118 | 0.92 | 3.21 | 84.2% | 70.7% | STRONG LEAN |
+| 2026-12-27 20:00 EST | COL @ ANA | Cutter Gauthier (ANA) | 4+ Shots on Goal | -176 | 4.26 | 3.21 | 21.7% | 57.5% | STRONG LEAN |
 
 ## Live Odds & API Credit Audit
 
@@ -43,8 +43,8 @@ Each player appears on at most one ticket; each ticket has at most two players p
 - Over-only alternate lines are eligible; without an Under quote, no-vig market probability is unavailable rather than a reason to drop the Over.
 - Automatic slate selection prioritizes any games today, including already-started games; otherwise it searches official schedule weeks up to 400 days and fails without overwriting outputs if no slate is found.
 - Latest Odds API response headers:
-  - `x-requests-remaining`: `14826`
-  - `x-requests-used`: `5174`
+  - `x-requests-remaining`: `14692`
+  - `x-requests-used`: `5308`
   - `x-requests-last`: `3`
 - Availability exclusions (offered players; injury, inactivity, or unverifiable data):
   - Patrick Kane (CHI): inactive: 0/3 and 0/5 team games played
