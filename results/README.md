@@ -1,44 +1,27 @@
 # NHL Player Props — 2026-12-26
 
-Conservative research output only; not a betting instruction. Official NHL games: 11; locked games: 0; exact Odds API fixtures: 11; archived quote snapshots added: 646; final grades recorded: 0.
+Conservative research output only; not a betting instruction. Official NHL games: 11; locked games: 8; exact Odds API fixtures: 3; archived quote snapshots added: 178; final grades recorded: 0.
 
 ## Zero-Overlap NHL Player Prop Parlays
 
 ### 4-Leg Core
 
-Listed combined decimal odds: 3.95; illustrative independent-leg hit estimate: 31.2%.
+Listed combined decimal odds: 4.03; illustrative independent-leg hit estimate: 28.2%.
 
 | Start ET | Matchup | Player | Prop | Odds | Player Proj | Team Proj Goals | Edge | Hit Estimate | Tier |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
-| 2026-12-26 18:00 EST | TBL @ FLA | Sam Reinhart (FLA) | 2+ Shots on Goal | -265 | 2.85 | 3.18 | 90.4% | 76.9% | TOP PRIORITY |
 | 2026-12-26 22:00 EST | VGK @ SJS | Mitch Marner (VGK) | 1+ Points | -265 | 1.33 | 3.55 | 165.6% | 79.0% | TOP PRIORITY |
 | 2026-12-26 22:00 EST | VAN @ CGY | Mikael Backlund (CGY) | 2+ Shots on Goal | -250 | 2.73 | 3.35 | 82.1% | 71.0% | TOP PRIORITY |
-| 2026-12-26 22:00 EST | UTA @ LAK | Logan Cooley (UTA) | 1+ Points | -205 | 1.11 | 3.26 | 122.4% | 72.2% | TOP PRIORITY |
+| 2026-12-26 22:00 EST | UTA @ LAK | Logan Cooley (UTA) | 1+ Points | -215 | 1.11 | 3.26 | 122.4% | 72.2% | TOP PRIORITY |
+| 2026-12-26 22:00 EST | UTA @ LAK | Artemi Panarin (LAK) | 1+ Points | -235 | 1.62 | 3.24 | 224.3% | 69.7% | TOP PRIORITY |
 
 ### 5-Leg Matchup
 
-Listed combined decimal odds: 5.94; illustrative independent-leg hit estimate: 17.7%.
-
-| Start ET | Matchup | Player | Prop | Odds | Player Proj | Team Proj Goals | Edge | Hit Estimate | Tier |
-|---|---|---|---|---:|---:|---:|---:|---:|---|
-| 2026-12-26 19:00 EST | WPG @ MIN | Brock Faber (MIN) | 2+ Shots on Goal | -198 | 3.32 | 3.31 | 121.4% | 75.0% | TOP PRIORITY |
-| 2026-12-26 19:00 EST | DET @ NSH | Filip Forsberg (NSH) | 1+ Points | -235 | 1.02 | 3.18 | 103.4% | 71.8% | TOP PRIORITY |
-| 2026-12-26 19:00 EST | TOR @ MTL | Juraj Slafkovský (MTL) | 2+ Shots on Goal | -270 | 2.62 | 3.17 | 75.0% | 70.0% | STRONG LEAN |
-| 2026-12-26 22:00 EST | UTA @ LAK | Artemi Panarin (LAK) | 1+ Points | -240 | 1.62 | 3.24 | 224.3% | 69.7% | TOP PRIORITY |
-| 2026-12-26 22:00 EST | UTA @ LAK | Clayton Keller (UTA) | 1+ Points | -235 | 0.98 | 3.26 | 96.0% | 67.5% | STRONG LEAN |
+Not available: insufficient eligible, non-overlapping players.
 
 ### 6-Leg Max Payout
 
-Listed combined decimal odds: 8.61; illustrative independent-leg hit estimate: 8.4%.
-
-| Start ET | Matchup | Player | Prop | Odds | Player Proj | Team Proj Goals | Edge | Hit Estimate | Tier |
-|---|---|---|---|---:|---:|---:|---:|---:|---|
-| 2026-12-26 18:00 EST | TBL @ FLA | Matthew Tkachuk (FLA) | 2+ Shots on Goal | -270 | 2.60 | 3.18 | 73.4% | 70.3% | STRONG LEAN |
-| 2026-12-26 19:00 EST | NJD @ BUF | Luke Hughes (NJD) | 2+ Shots on Goal | -240 | 2.83 | 3.64 | 88.4% | 70.0% | TOP PRIORITY |
-| 2026-12-26 19:00 EST | TOR @ MTL | Nick Suzuki (MTL) | 1+ Points | -245 | 1.42 | 3.17 | 184.5% | 64.7% | TOP PRIORITY |
-| 2026-12-26 19:00 EST | DET @ NSH | Roman Josi (NSH) | 1+ Points | -215 | 1.02 | 3.18 | 105.1% | 64.1% | TOP PRIORITY |
-| 2026-12-26 19:00 EST | DET @ NSH | Ryan O'Reilly (NSH) | 1+ Points | -205 | 1.01 | 3.18 | 101.8% | 64.1% | TOP PRIORITY |
-| 2026-12-26 22:00 EST | VGK @ SJS | Mark Stone (VGK) | 1+ Points | -225 | 1.12 | 3.55 | 124.0% | 63.9% | TOP PRIORITY |
+Not available: insufficient eligible, non-overlapping players.
 
 Each player appears on at most one ticket; each ticket has at most two players per team. Hit estimates are Laplace-smoothed historical hit rates, not projection-derived probabilities. Combined estimates assume independence; same-game legs can be correlated.
 
@@ -46,11 +29,7 @@ Each player appears on at most one ticket; each ticket has at most two players p
 
 | Start ET | Matchup | Player | Prop | Odds | Player Proj | Team Proj Goals | Edge | Hit Estimate | Tier |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
-| 2026-12-26 18:00 EST | TBL @ FLA | Sam Reinhart (FLA) | 1+ Points | -178 | 1.00 | 3.18 | 99.6% | 59.0% | STRONG LEAN |
-| 2026-12-26 18:00 EST | TBL @ FLA | Aleksander Barkov (FLA) | 1+ Points | -174 | 1.01 | 3.18 | 101.5% | 64.7% | TOP PRIORITY |
-| 2026-12-26 19:00 EST | NJD @ BUF | Nico Hischier (NJD) | 1+ Points | -184 | 0.90 | 3.64 | 79.1% | 60.0% | STRONG LEAN |
-| 2026-12-26 19:00 EST | TOR @ MTL | Lane Hutson (MTL) | 1+ Points | -166 | 1.26 | 3.17 | 152.4% | 60.0% | TOP PRIORITY |
-| 2026-12-26 22:00 EST | UTA @ LAK | Alex Laferriere (LAK) | 1+ Points | -142 | 1.33 | 3.24 | 165.9% | 51.3% | TOP PRIORITY |
+| 2026-12-26 22:00 EST | UTA @ LAK | Alex Laferriere (LAK) | 1+ Points | -146 | 1.33 | 3.24 | 165.9% | 51.3% | TOP PRIORITY |
 
 ## Live Odds & API Credit Audit
 
@@ -59,11 +38,11 @@ Each player appears on at most one ticket; each ticket has at most two players p
 - Over-only alternate lines are eligible; without an Under quote, no-vig market probability is unavailable rather than a reason to drop the Over.
 - Automatic slate selection prioritizes any games today, including already-started games; otherwise it searches official schedule weeks up to 400 days and fails without overwriting outputs if no slate is found.
 - Latest Odds API response headers:
-  - `x-requests-remaining`: `15076`
-  - `x-requests-used`: `4924`
+  - `x-requests-remaining`: `14857`
+  - `x-requests-used`: `5143`
   - `x-requests-last`: `3`
 - Availability exclusions (offered players; injury, inactivity, or unverifiable data):
-  - Brandon Hagel (TBL): inactive: 0/3 and 0/5 team games played
+  - None recorded.
 - ESPN injury data and NHL team schedules/player game logs are fetched fresh. Players listed with an uncleared injury status or without ≥1 appearance in the last 3 and ≥2 in the last 5 completed team games are excluded from all plays and parlays. Missing or malformed availability data excludes affected candidates.
 - Schedule and Odds API fixtures are isolated by `commence_time` converted to America/New_York, plus exact home/away matchup and start-time proximity.
 - Only NHL games in explicit `FUT` state with future `startTimeUTC` are unlocked. Missing or stale times are locked.
