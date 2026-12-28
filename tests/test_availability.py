@@ -1,4 +1,5 @@
 import sys
+import os
 import tempfile
 import unittest
 from datetime import date, datetime, timedelta, timezone
@@ -38,13 +39,24 @@ def logs(games):
 
 class AvailabilityApi:
     def __init__(self):
-        self.payload = {"injuries": [{"id": "1", "injuries": [
-            {"athlete": {"displayName": "Injured Player"}, "status": "Day-To-Day"},
-        ]}]}
+        self.payload = {
+            "date": TARGET.isoformat(), "updated_at": datetime.now(timezone.utc).isoformat(),
+            "players": {str(i): {"player": f"{name} Player", "status": "DTD" if i == 1 else "ACTIVE",
+                                "top6_ev": True, "pp1": True}
+                        for i, name in enumerate(("Injured", "Inactive", "Active", "Second"), 1)},
+            "teams": {},
+            "games": {str(GAME["id"]): {
+                side + "_goalie": {"status": "expected", "save_pct": .898,
+                                  "gsax_per_60": -.2, "gsax_rank": 25,
+                                  "player_id": 90 if side == "home" else 91}
+                for side in ("home", "away")}},
+        }
         self.players = [player("Injured Player", 1), player("Inactive Player", 2),
                         player("Active Player", 3), player("Second Player", 4)]
         self.player_logs = {"1": logs(PAST), "2": logs(PAST[3:]),
-                            "3": logs(PAST), "4": logs(PAST)}
+                            "3": logs(PAST), "4": logs(PAST),
+                            "90": [{**log, "shotsAgainst": 100, "goalsAgainst": 10} for log in logs(PAST)],
+                            "91": [{**log, "shotsAgainst": 100, "goalsAgainst": 10} for log in logs(PAST)]}
         self.calls = []
         self.usage_metrics = {}
 
@@ -58,12 +70,14 @@ class AvailabilityApi:
         self.calls.append((path, kwargs))
         if path.startswith("schedule/"):
             return {"gameWeek": [{"games": [GAME]}]}
+        if path.startswith("gamecenter/"):
+            return {"id": GAME["id"]}
         if path.startswith("club-schedule-season/"):
             return {"games": PAST + [GAME]}
         if path.startswith("roster/TOR/"):
-            return {"forwards": self.players}
+            return {"forwards": self.players, "goalies": [{**player("Home Goalie", 90), "positionCode": "G"}]}
         if path.startswith("roster/"):
-            return {"forwards": []}
+            return {"forwards": [], "goalies": [{**player("Away Goalie", 91), "positionCode": "G"}]}
         if path.endswith("/landing"):
             return {"seasonTotals": [{"leagueAbbrev": "NHL", "gameTypeId": 2,
                                       "season": 20252026, "gamesPlayed": 30}]}
@@ -78,26 +92,31 @@ class AvailabilityTest(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.api = AvailabilityApi()
         self.pipeline = props.NHLPropsPipeline(Path(self.temp.name), self.api, "key")
+        self.env = patch.dict(os.environ, {"NHL_CONTEXT_URL": "https://example.test/context"})
+        self.env.start()
+        self.addCleanup(self.env.stop)
 
     def test_injury_statuses_and_invalid_feed(self):
         for status in ("Out", "IR", "LTIR", "Injured Reserve", "Day-To-Day",
                        "Scratched", "Questionable"):
             with self.subTest(status=status):
-                self.api.payload["injuries"][0]["injuries"][0]["status"] = status
+                self.api.payload["players"]["1"]["status"] = status
+                self.pipeline._load_live_context(TARGET)
                 self.assertIn("injured player", self.pipeline._injury_index())
-        self.api.payload["injuries"][0]["injuries"][0]["status"] = "Active"
+        self.api.payload["players"]["1"]["status"] = "Active"
+        self.pipeline._load_live_context(TARGET)
         self.assertNotIn("injured player", self.pipeline._injury_index())
         self.assertTrue(all(call[1]["fresh"] for call in self.api.calls))
         for payload in ({}, {"injuries": [{}]}, {"injuries": [{"injuries": [
             {"athlete": {"displayName": "Player"}}
         ]}]}):
             self.api.payload = payload
-            with self.assertRaises(props.PipelineError):
-                self.pipeline._injury_index()
+            self.pipeline._load_live_context(TARGET)
+            self.assertEqual(self.pipeline.live_context, {})
 
     def test_recency_thresholds_and_missing_data_fail_closed(self):
         for selected, allowed in (([0, 4], True), ([2, 4], True), ([3, 4], False),
-                                  ([0], False), ([], False)):
+                                  ([0], True), ([], False)):
             with self.subTest(selected=selected):
                 self.pipeline.availability_logs.clear()
                 self.api.player_logs["3"] = logs([PAST[i] for i in selected])
@@ -109,6 +128,21 @@ class AvailabilityTest(unittest.TestCase):
         self.assertIn("unverified", self.pipeline._participation_reason(3, "TOR", TARGET, GAME))
         self.assertTrue(any(kwargs.get("fresh") for path, kwargs in self.api.calls
                             if path.startswith("club-schedule-season/")))
+        self.pipeline.availability_logs.clear()
+        self.api.player_logs["3"] = [{**log, "toi": "00:00"} for log in logs(PAST)]
+        self.assertIn("0/3", self.pipeline._participation_reason(3, "TOR", TARGET, GAME))
+
+    def test_context_requires_fresh_timestamp_and_selected_slate(self):
+        for change in ({"updated_at": "2000-01-01T00:00:00Z"},
+                       {"updated_at": "2099-01-01T00:00:00Z"},
+                       {"date": "2000-01-01"}, {"teams": []},
+                       {"players": {"3": []}}):
+            original = self.api.payload
+            self.api.payload = {**original, **change}
+            self.pipeline._load_live_context(TARGET)
+            self.assertEqual(self.pipeline.live_context, {})
+            self.assertTrue(self.pipeline.warnings)
+            self.api.payload = original
 
     def test_team_window_spans_seasons_and_game_types(self):
         target = date(2026, 10, 10)
@@ -137,12 +171,12 @@ class AvailabilityTest(unittest.TestCase):
             self.assertEqual(self.pipeline._participation_reason(3, "TOR", target, game), "")
             window, error = self.pipeline._recent_team_games("TOR", target, game)
         self.assertEqual(error, "")
-        self.assertEqual([g["id"] for g in window], [current[0]["id"]] + [g["id"] for g in previous])
+        self.assertEqual([g["id"] for g in window], [current[0]["id"]] + [g["id"] for g in previous[:2]])
 
     def test_schedule_and_feed_failures_exclude(self):
-        with patch.object(self.api, "nhl", return_value={"games": PAST[:4]}):
+        with patch.object(self.api, "nhl", return_value={"games": PAST[:2]}):
             reason = self.pipeline._participation_reason(3, "TOR", TARGET, GAME)
-        self.assertIn("fewer than five", reason)
+        self.assertIn("fewer than three", reason)
         self.pipeline.availability_games.clear()
         with patch.object(self.api, "nhl", return_value={"games": PAST + [{"id": 123}]}):
             reason = self.pipeline._participation_reason(3, "TOR", TARGET, GAME)
@@ -172,7 +206,7 @@ class AvailabilityTest(unittest.TestCase):
         self.assertEqual({row["player"] for ticket in result.tickets for row in ticket},
                          {"Active Player", "Second Player"})
         excluded = {item["player"]: item["reason"] for item in result.availability_exclusions}
-        self.assertIn("Day-To-Day", excluded["Injured Player"])
+        self.assertIn("DTD", excluded["Injured Player"])
         self.assertIn("0/3", excluded["Inactive Player"])
         report = Path(self.temp.name) / "results" / "README.md"
         props._write_report(report, TARGET, result, True)
