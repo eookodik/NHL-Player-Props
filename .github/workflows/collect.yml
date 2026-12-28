@@ -50,7 +50,6 @@ jobs:
         if: steps.time.outputs.run == 'true'
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-          NHL_CONTEXT_URL: ${{ vars.NHL_CONTEXT_URL }}
         run: python scripts/nhl_props.py
       - name: Commit updated results
         if: steps.time.outputs.run == 'true'

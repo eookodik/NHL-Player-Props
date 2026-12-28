@@ -51,20 +51,8 @@ HIGH_SCORING_CONTEXT = {
     for team in ("TOR", "MTL")
 }
 
-def clearance(pipeline, player_id=101, game=None):
-    game = game or nhl_game()
+def clearance(pipeline, player_id=101):
     pipeline.participation_counts[player_id] = 3
-    pipeline.live_context = {
-        "players": {str(player_id): {"player": "Alex Forward", "status": "ACTIVE",
-                                    "top6_ev": True, "pp1": True}},
-        "teams": {team: {"shots_against_per_game": 30, "shot_suppression_rank": 20}
-                  for team in ("TOR", "MTL")},
-        "games": {str(game["id"]): {
-            side + "_goalie": {"status": "expected", "save_pct": .898,
-                              "gsax_per_60": -.2, "gsax_rank": 25,
-                              "official_stats_verified": True}
-            for side in ("home", "away")}},
-    }
 
 
 class FakeApi:
@@ -716,7 +704,7 @@ class PipelineTest(unittest.TestCase):
                 for row in rows.values():
                     self.assertNotEqual(row["recommendation"], "gated")
                     self.assertEqual(row["gate_reason"], "")
-                    self.assertEqual(row["pp1_status"], "PP1")
+                    self.assertEqual(row["pp1_status"], "top line")
         for position, toi in (("C", "15:29"), ("D", "16:29")):
             with self.subTest(position=position, toi=toi):
                 self.assertTrue(all("TOI below" in row["gate_reason"]
@@ -726,8 +714,8 @@ class PipelineTest(unittest.TestCase):
             "MTL": {"goalsAgainstPerGame": 3.2, "league_goalsAgainstPerGame": 3.0},
         })
         self.assertIn("projected total", low_team["player_points"]["gate_reason"])
-        low_toi_points = make_rows("C", "16:59")
-        self.assertIn("TOI below 17:00", low_toi_points["player_points"]["gate_reason"])
+        low_toi_points = make_rows("C", "16:29")
+        self.assertIn("TOI below 16:30", low_toi_points["player_points"]["gate_reason"])
         low_points = make_rows("C", "18:30", goals_count=4, assists_count=6)
         self.assertIn("season points hit rate below 65%", low_points["player_points"]["gate_reason"])
         self.assertIn("season points hit rate below 65%", low_points["player_points_alternate"]["gate_reason"])

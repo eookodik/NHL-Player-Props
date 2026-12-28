@@ -75,7 +75,12 @@ MIN_B2B_SEASON_POINTS_PER_GAME = 0.90
 MIN_B2B_TOI = 19.0
 ROAD_B2B_GOALS_TRIM = 0.35
 B2B_PRIOR_GAMES = 5
-MIN_POINT_TOI = 17.0
+MIN_SKATER_TOI = 16.5
+PP1_SIZE = 5
+TOP_LINE_SIZE = {"F": 6, "D": 4}
+INACTIVE_ROSTER_STATUSES = {
+    "IR", "LTIR", "INJURED", "INJURED RESERVE", "OUT", "SCRATCHED", "SUSPENDED", "INACTIVE",
+}
 PARLAY_MIN_TOI = {"F": 16.5, "D": 16.5}
 PARLAY_MIN_RECENT_TOI = {"F": 16.5, "D": 16.5}
 PARLAY_EXCLUDED_PLAYERS = {"beckett sennecke", "jimmy snuggerud"}
@@ -182,11 +187,6 @@ def _row_start(row: Mapping[str, Any]) -> datetime:
 def _concise_reason(value: Any) -> str:
     text = " ".join(str(value).split())
     return text if len(text) <= 180 else text[:177].rsplit(" ", 1)[0] + "..."
-
-
-def _rank(value: Any) -> Optional[int]:
-    number = _finite_number(value)
-    return int(number) if number is not None and number >= 1 and number.is_integer() else None
 
 
 def _american_to_decimal(price: Any) -> Optional[float]:
@@ -489,8 +489,9 @@ def _over_price_allowed(market: str, price: Any, parlay: bool = False) -> bool:
         return False
     if parlay:
         return True
-    floor = -200 if market.endswith("_alternate") else -210
-    return odds > floor if market.endswith("_alternate") else odds >= floor
+    if market.endswith("_alternate") and not market.startswith("player_shots_on_goal"):
+        return odds > -200
+    return odds >= -210
 
 
 def _defense_multiplier(opponent_value: Optional[float], league_value: Optional[float]) -> float:
@@ -667,43 +668,65 @@ class NHLPropsPipeline:
         self.availability_exclusions: dict[tuple[str, str], dict[str, str]] = {}
         self.availability_games: dict[tuple[str, str], tuple[list[dict[str, Any]], str]] = {}
         self.availability_logs: dict[tuple[int, int, int], Optional[set[str]]] = {}
-        self.live_context: dict[str, Any] = {}
         self.participation_counts: dict[int, int] = {}
+        self.club_stats: dict[str, dict[int, Mapping[str, Any]]] = {}
+        self.scratched: set[int] = set()
 
-    def _injury_index(self) -> dict[str, set[str]]:
-        """Use explicit structured statuses; absence is never medical clearance."""
-        index: dict[str, set[str]] = defaultdict(set)
-        for entry in self.live_context.get("players", {}).values():
-            name, status = entry.get("player"), entry.get("status")
-            if name and status and str(status).upper() not in {"ACTIVE", "AVAILABLE"}:
-                index[_clean_team(name)].add(str(status))
-        return dict(index)
+    def _club_stats(self, team: str) -> dict[int, Mapping[str, Any]]:
+        if team not in self.club_stats:
+            skaters: dict[int, Mapping[str, Any]] = {}
+            try:
+                payload = self.api.nhl(f"club-stats/{team}/now", cache_seconds=3600)
+                if not isinstance(payload, Mapping) or not isinstance(payload.get("skaters"), list):
+                    raise PipelineError("club stats have no skaters list")
+                for entry in payload["skaters"]:
+                    if isinstance(entry, Mapping) and _as_int(entry.get("playerId")) is not None:
+                        skaters[_as_int(entry["playerId"])] = entry
+            except PipelineError as exc:
+                self._warn(f"Club stats unavailable for {team}; using game logs", exc)
+            self.club_stats[team] = skaters
+        return self.club_stats[team]
 
-    def _load_live_context(self, target: date) -> None:
-        self.live_context = {}
-        url = os.environ.get("NHL_CONTEXT_URL", "").strip()
-        if not url:
-            self._warn("Structured morning-skate context unavailable",
-                       PipelineError("NHL_CONTEXT_URL unset; injury clearance, EV/PP1 and starter/GSAx cannot be inferred from NHL rosters"))
-            return
-        if urlparse(url).scheme != "https":
-            raise PipelineError("NHL_CONTEXT_URL must use HTTPS")
+    def _load_scratches(self, game_id: Any) -> None:
         try:
-            payload = self.api.get_json(url, fresh=True)
-            if not isinstance(payload, Mapping) or payload.get("date") != target.isoformat():
-                raise PipelineError("context must identify the selected slate date")
-            updated = _parse_utc(payload.get("updated_at"))
-            age = (datetime.now(timezone.utc) - updated).total_seconds() if updated else math.inf
-            if not 0 <= age <= 21600:
-                raise PipelineError("context timestamp missing, future, or older than six hours")
-            if not all(isinstance(payload.get(key), dict) for key in ("players", "teams", "games")):
-                raise PipelineError("context requires players, teams and games objects")
-            if not all(isinstance(row, Mapping) for key in ("players", "teams", "games")
-                       for row in payload[key].values()):
-                raise PipelineError("context contains malformed rows")
-            self.live_context = dict(payload)
+            payload = self.api.nhl(f"gamecenter/{game_id}/right-rail", fresh=True)
         except PipelineError as exc:
-            self._warn("Structured morning-skate context unavailable; affected props PASS", exc)
+            self._warn(f"Official scratch list unavailable for {game_id}", exc)
+            return
+        info = payload.get("gameInfo") if isinstance(payload, Mapping) else None
+        for side in ("homeTeam", "awayTeam"):
+            team = info.get(side) if isinstance(info, Mapping) else None
+            for entry in (team.get("scratches") or [] if isinstance(team, Mapping) else []):
+                if isinstance(entry, Mapping) and _as_int(entry.get("id")) is not None:
+                    self.scratched.add(_as_int(entry["id"]))
+
+    def _skater_rates(
+        self, player_id: int, team: str, logs: list[dict[str, Any]],
+    ) -> tuple[Optional[float], Optional[float], Optional[float], int]:
+        """Season SOG/game, SOG/60, average TOI and games, preferring club-stats."""
+        entry = self._club_stats(team).get(player_id, {})
+        games = _as_int(entry.get("gamesPlayed")) or 0
+        shots = _finite_number(entry.get("shots"))
+        toi = _toi_minutes({"toi": entry.get("avgTimeOnIcePerGame")})
+        if games > 0 and shots is not None and toi:
+            return shots / games, shots * 60 / (toi * games), toi, games
+        sample = [(_stat_value(log, "shots"), _toi_minutes(log)) for log in logs]
+        times = [t for _, t in sample if t]
+        average_toi = toi or (sum(times) / len(times) if times else None)
+        sample = [(s, t) for s, t in sample if s is not None and t]
+        if not sample:
+            return None, None, average_toi, len(times)
+        total_shots = sum(s for s, _ in sample)
+        total_toi = sum(t for _, t in sample)
+        return total_shots / len(sample), total_shots * 60 / total_toi, average_toi, len(sample)
+
+    def _pp_points(self, player_id: int, team: str, logs: list[dict[str, Any]]) -> float:
+        values = [_finite_number(log.get("powerPlayPoints")) for log in logs]
+        if any(v is not None for v in values):
+            return sum(v for v in values if v is not None)
+        entry = self._club_stats(team).get(player_id, {})
+        return (_finite_number(entry.get("powerPlayPoints"))
+                or _finite_number(entry.get("powerPlayGoals")) or 0.0)
 
     def _recent_team_games(
         self, team: str, target: date, game: Mapping[str, Any],
@@ -802,13 +825,12 @@ class NHLPropsPipeline:
         last_three = sum(game_id in played for game_id in recent_ids[:3])
         self.participation_counts[player_id] = last_three
         if last_three < 1:
-            return f"inactive: {last_three}/3 team games skated"
+            return "Inactive / 0 games skated L3"
         return ""
 
     def _eligible_rosters(
         self, target: date, game: Mapping[str, Any], event: Mapping[str, Any],
         rosters: Mapping[str, dict[str, dict[str, Any]]],
-        injuries: Optional[dict[str, set[str]]],
     ) -> dict[str, dict[str, dict[str, Any]]]:
         teams = [_team_info(game.get(side))[1] for side in ("homeTeam", "awayTeam")]
         eligible: dict[str, dict[str, dict[str, Any]]] = {team: {} for team in teams}
@@ -818,19 +840,19 @@ class NHLPropsPipeline:
             matches = [(team, rosters.get(team, {}).get(normalized)) for team in teams]
             matches = [(team, player) for team, player in matches if player is not None]
             team, player = matches[0] if len(matches) == 1 else ("unknown", None)
-            if injuries is None:
-                reason = "injury status unverified: structured feed unavailable or malformed"
-            elif normalized in injuries:
-                reason = "injury status: " + ", ".join(sorted(injuries[normalized]))
-            elif player is None:
+            if player is None:
                 reason = "availability unverified: player not uniquely matched to an NHL roster"
             else:
                 player_id = _as_int(player.get("id") or player.get("playerId"))
-                evidence = self.live_context.get("players", {}).get(str(player_id), {})
-                if str(evidence.get("status") or "").upper() not in {"ACTIVE", "AVAILABLE"}:
-                    reason = "injury status unverified or not active"
+                status = str(player.get("injuryStatus") or player.get("status") or "").upper()
+                if player_id is None:
+                    reason = "player ID unavailable"
+                elif status in INACTIVE_ROSTER_STATUSES:
+                    reason = f"official status {status}"
+                elif player_id in self.scratched:
+                    reason = "official status SCRATCHED"
                 else:
-                    reason = self._participation_reason(player_id, team, target, game) if player_id is not None else "player ID unavailable"
+                    reason = self._participation_reason(player_id, team, target, game)
             if reason:
                 key = (str(game.get("id") or game.get("gameId") or ""), normalized)
                 self.availability_exclusions[key] = {"player": name, "team": team, "reason": reason}
@@ -1129,24 +1151,12 @@ class NHLPropsPipeline:
                     self._warn(f"Player log unavailable for {player_id}", exc)
                     logs = []
                 logs_by_player[player_id] = logs
-            recent_dates = [str(log.get("gameDate") or "")[:10] for log in logs]
             valid_recent = [
                 log for log in logs
                 if _stat_value(log, MARKETS[canonical_market]) is not None
                 and log.get("gameDate")
                 and 0 <= (target - date.fromisoformat(str(log["gameDate"])[:10])).days <= 365
             ]
-            if not recent_dates or not recent_dates[0]:
-                continue
-            try:
-                last_played = date.fromisoformat(recent_dates[0])
-            except ValueError:
-                continue
-            if (target - last_played).days > 14:
-                # Keep the quote in the archive, but it cannot be selected.
-                stale_participation = True
-            else:
-                stale_participation = False
             values = [_stat_value(log, MARKETS[canonical_market]) for log in valid_recent]
             values = [value for value in values if value is not None]
             if len(values) < self.minimum_sample:
@@ -1252,9 +1262,9 @@ class NHLPropsPipeline:
                         gate_reasons.append(
                             f"B2B player points/game unavailable or below {MIN_B2B_POINTS_PER_GAME:.2f}"
                         )
-                if stale_participation:
-                    gate_reasons.append("no appearance in last 14 days")
-                if not _cushion_passes(market, cushion):
+                # SOG Overs qualify on volume, rank and hit rate in _discipline.
+                is_sog = canonical_market == "player_shots_on_goal"
+                if not is_sog and not _cushion_passes(market, cushion):
                     gate_reasons.append(f"projection cushion below {minimum_cushion:g}")
                 minimum_projection = MIN_PROJECTIONS.get(canonical_market)
                 if minimum_projection is not None and adjusted_projection < minimum_projection:
@@ -1274,9 +1284,11 @@ class NHLPropsPipeline:
                 ):
                     gate_reasons.append(f"season average below {minimum_season_average:g}")
                 label = _cushion_label(market, cushion)
-                if not label:
+                if is_sog:
+                    label = label or "STRONG LEAN"
+                elif not label:
                     gate_reasons.append(f"projection cushion below {minimum_cushion:g}")
-                if edge <= 0:
+                if not is_sog and edge <= 0:
                     gate_reasons.append("no positive raw projection edge")
                 rows.append({
                     "date": target.isoformat(),
@@ -1358,46 +1370,47 @@ class NHLPropsPipeline:
         season_hit = (sum(v > row["point"] for v in season if v is not None) / len(season)
                       if season and all(v is not None for v in season) else None)
         row.update(l10_hit_rate=l10, l10_hits=hits, season_hit_rate=season_hit)
-        evidence = self.live_context.get("players", {}).get(row["player_id"], {})
-        status = str(evidence.get("status") or "").upper()
-        roster_player = rosters.get(row["team"], {}).get(_clean_team(row["player"]), {})
+        player_id = int(row["player_id"])
+        team = row["team"]
+        roster_player = rosters.get(team, {}).get(_clean_team(row["player"]), {})
         official_status = str(roster_player.get("injuryStatus") or roster_player.get("status") or "").upper()
         reasons = []
         exclusion = self.availability_exclusions.get((row["game_id"], _clean_team(row["player"])))
         if exclusion:
             reasons.append(exclusion["reason"])
-        if official_status and official_status not in {"ACTIVE", "AVAILABLE"}:
+        elif official_status in INACTIVE_ROSTER_STATUSES:
             reasons.append(f"official status {official_status}")
-        if status not in {"ACTIVE", "AVAILABLE"}:
-            reasons.append(f"injury status {status or 'unverified'}")
-        count = self.participation_counts.get(int(row["player_id"]))
-        if count is None or count < 1:
-            reasons.append(f"active skating unverified ({count or 0}/3 L3)")
+        elif player_id in self.scratched:
+            reasons.append("official status SCRATCHED")
+        count = self.participation_counts.get(player_id)
+        if not exclusion and (count is None or count < 1):
+            reasons.append("Inactive / 0 games skated L3" if count == 0 else "participation unverified")
         toi_values = [_toi_minutes(log) for log in logs[:10]]
         toi = (sum(v for v in toi_values if v is not None) / len(toi_values)
                if toi_values and all(v is not None for v in toi_values) else None)
-        floor = MIN_POINT_TOI if market == "player_points" else 16.5
-        if toi is None or toi < floor:
-            reasons.append(f"TOI below {int(floor):02d}:{int(floor % 1 * 60):02d} or unverified")
-        if evidence.get("top6_ev") is not True or evidence.get("pp1") is not True:
-            reasons.append("Top-6 EV + PP1 unverified")
-        goalie = self.live_context.get("games", {}).get(row["game_id"], {}).get(
-            f"{'away' if row['team'] == row['home_team'] else 'home'}_goalie", {})
-        if not isinstance(goalie, Mapping):
-            goalie = {}
-        sv = _finite_number(goalie.get("save_pct"))
-        gsax_rank = _rank(goalie.get("gsax_rank"))
-        gsax = _finite_number(goalie.get("gsax_per_60"))
-        if (goalie.get("status") not in {"confirmed", "expected"}
-                or goalie.get("official_stats_verified") is not True
-                or sv is None or not 0 <= sv <= 1):
-            reasons.append("opposing starter/SV% unverified")
-        elif sv >= .920:
-            reasons.append(f"elite opposing goalie ({sv:.3f} SV%)")
-        if gsax is None or gsax_rank is None or gsax_rank < 1:
-            reasons.append("opposing goalie GSAx/60 rank unverified")
-        elif gsax_rank <= 10:
-            reasons.append("opposing goalie top-10 GSAx/60")
+        if toi is None or toi < MIN_SKATER_TOI:
+            reasons.append("TOI below 16:30 or unverified")
+
+        # The public API has no line charts, so usage is inferred from team ranks.
+        position = _position_group(roster_player.get("positionCode"))
+        skaters = {}
+        for teammate in rosters.get(team, {}).values():
+            pid = _as_int(teammate.get("id") or teammate.get("playerId"))
+            group = _position_group(teammate.get("positionCode"))
+            if pid is not None and group is not None:
+                skaters[pid] = (group, logs_by_player.get(pid, []))
+        skater_rates = {pid: self._skater_rates(pid, team, history) for pid, (_, history) in skaters.items()}
+        pp_points = {pid: self._pp_points(pid, team, history) for pid, (_, history) in skaters.items()}
+        own = skater_rates.get(player_id, (None, None, None, 0))
+        pp1 = (pp_points.get(player_id, 0) > 0
+               and sum(v > pp_points[player_id] for v in pp_points.values()) < PP1_SIZE)
+        top_line = bool(position and own[2] is not None and sum(
+            skater_rates[pid][2] is not None and skater_rates[pid][2] > own[2]
+            for pid, (group, _) in skaters.items() if group == position
+        ) < TOP_LINE_SIZE[position])
+        usage = "PP1" if pp1 else "top line" if top_line else "depth"
+        if market == "player_points" and not (pp1 or top_line):
+            reasons.append("no inferred PP1 or top-line usage")
         home = team_context.get(row["home_team"], {})
         away = team_context.get(row["away_team"], {})
         rates = [home.get("goalsForPerGame"), away.get("goalsAgainstPerGame"),
@@ -1416,46 +1429,34 @@ class NHLPropsPipeline:
             shot_rate = sum(shots) / 10 if len(shots) == 10 and all(v is not None for v in shots) else None
             shot60 = (sum(shots) * 60 / sum(toi_values)
                       if shot_rate is not None and toi is not None and toi > 0 else None)
-            team_rates = {}
-            for teammate in rosters.get(row["team"], {}).values():
-                pid = _as_int(teammate.get("id") or teammate.get("playerId"))
-                sample = logs_by_player.get(pid, [])[:10]
-                numbers = [_stat_value(log, "shots") for log in sample]
-                if len(numbers) == 10 and all(v is not None for v in numbers):
-                    team_rates[pid] = sum(numbers) / 10
-            complete_team = all(
-                _as_int(p.get("id") or p.get("playerId")) in team_rates
-                for p in rosters.get(row["team"], {}).values()
-                if _position_group(p.get("positionCode")) is not None
-            )
-            shot_rank = (1 + sum(rate > shot_rate for rate in team_rates.values())
-                         if shot_rate is not None and complete_team else None)
-            icf_rank = _rank(evidence.get("icf60_team_rank"))
-            primary = (shot_rank is not None and shot_rank <= 2) or (icf_rank is not None and icf_rank <= 2)
+            # Ignore tiny teammate samples so a one-game call-up cannot outrank regulars.
+            peers = [value for pid, value in skater_rates.items() if pid != player_id and value[3] >= 3]
+            ranks = [
+                1 + sum(peer[index] > own[index] for peer in peers)
+                for index in (0, 1) if own[index] is not None
+            ]
+            shot_rank = min(ranks) if ranks else None
             row.update(sog_per_game=shot_rate, sog_per_60=shot60, team_shot_rank=shot_rank)
-            if not primary or shot_rate is None or shot_rate < 3.2 or shot60 is None or shot60 < 9.5:
-                volume = f"{shot_rate:.1f}" if shot_rate is not None else "?"
-                per60 = f"{shot60:.1f}" if shot60 is not None else "?"
-                rank = str(shot_rank) if shot_rank is not None else "?"
-                reasons.insert(0, f"Pass-first/low volume ({volume} SOG/g, {per60} SOG/60, #{rank} on team); below 3.2/9.5 or Top-2 unverified")
+            if (shot_rank is None or shot_rank > 2 or shot_rate is None or shot_rate < 3.2
+                    or shot60 is None or shot60 < 9.5):
+                volume = (f"{shot_rate:.1f} SOG/g, {shot60:.1f} SOG/60"
+                          if shot_rate is not None and shot60 is not None else "shot data incomplete")
+                rank = f", #{shot_rank} on team" if shot_rank is not None else ""
+                reasons.insert(0, f"Pass-first/low volume ({volume}{rank}); needs 3.2/9.5 and Top-2")
                 row["block_code"] = "BLOCKED_PASS_FIRST_OR_LOW_VOLUME"
-            defense = self.live_context.get("teams", {}).get(row["opponent"], {})
-            allowed = _finite_number(defense.get("shots_against_per_game"))
-            defense_rank = _rank(defense.get("shot_suppression_rank"))
-            if allowed is None or allowed < 0 or defense_rank is None or defense_rank > 32:
-                reasons.append("opponent shot suppression unverified")
-            elif allowed <= 25.5 and defense_rank <= 5:
-                reasons.insert(0, "Shot suppression: top-5 defense allows <=25.5 SOG/g")
-                row["block_code"] = "BLOCKED_SHOT_SUPPRESSION"
+            if l10 is None or l10 < .6:
+                reasons.append(f"SOG L10 {hits}/10 below 6/10 or incomplete")
             if row["point"] not in (1.5, 2.5, 3.5, 4.5):
                 reasons.append("unsupported SOG line")
         odds = row["american_odds"]
-        parlay_only = (row["market"].endswith("_alternate") and odds <= -200) or odds < -210
+        parlay_only = odds < -210 or (
+            market != "player_shots_on_goal" and row["market"].endswith("_alternate") and odds <= -200)
         if odds < -275:
             reasons.insert(0, "odds worse than -275")
-        if market == "player_points" and row["point"] == .5 and odds < -210:
+        if odds < -210 and (market == "player_shots_on_goal"
+                            or (market == "player_points" and row["point"] == .5)):
             if odds > -215 or l10 is None or l10 < .8:
-                reasons.append("heavy-favorite points require -215..-275 and >=8/10 L10")
+                reasons.append("heavy favorite requires -215..-275 and >=8/10 L10")
         previous = str(row.get("gate_reason") or "")
         if previous:
             reasons.append(previous)
@@ -1463,48 +1464,18 @@ class NHLPropsPipeline:
         row["decision"] = "PASS" if reasons else "PLAY"
         row["tier"] = "PASS" if reasons else ("PARLAY_ONLY" if parlay_only else row["recommendation"])
         row["recommendation"] = "gated" if reasons else row["tier"]
-        row["availability_status"] = status or "unverified"
-        row["pp1_status"] = "PP1" if evidence.get("pp1") is True else "unverified"
+        row["availability_status"] = "ACTIVE" if not exclusion and count else "unverified"
+        row["pp1_status"] = usage
         if reasons:
             row["reason"] = "Blocked: " + reasons[0]
         else:
             minutes, seconds = divmod(round(toi * 60), 60)
-            row["reason"] = (f"Active ({count}/3 L3, {minutes}:{seconds:02d} TOI, PP1) vs "
-                             f"{row['opponent']} ({sv:.3f} SV%) / Play: {hits}/10 L10, {row['edge']:+.1%} edge.")
+            rank = f", #{row['team_shot_rank']} shots" if market == "player_shots_on_goal" else ""
+            row["reason"] = (f"Active ({count}/3 L3, {minutes}:{seconds:02d} TOI, {usage}{rank}) vs "
+                             f"{row['opponent']} / Play: {hits}/10 L10, {row['edge']:+.1%} edge.")
         if row.get("is_b2b") is True:
             row["reason"] += " B2B caution."
         row["reason"] = _concise_reason(row["reason"])
-
-    def _official_goalies(
-        self, game: Mapping[str, Any], target: date,
-        rosters: Mapping[str, dict[str, dict[str, Any]]],
-    ) -> None:
-        context = self.live_context.get("games", {}).get(str(game["id"]), {})
-        for side in ("home", "away"):
-            goalie = context.get(side + "_goalie")
-            if not isinstance(goalie, dict):
-                continue
-            goalie["official_stats_verified"] = False
-            pid = _as_int(goalie.get("player_id"))
-            team = _team_info(game[side + "Team"])[1]
-            if pid is None or not any(
-                _as_int(p.get("id") or p.get("playerId")) == pid
-                and p.get("positionCode") == "G" for p in rosters.get(team, {}).values()
-            ):
-                self._warn(f"Opposing starter identity unverified for {team}",
-                           PipelineError("expected/confirmed goalie must match the official goalie roster"))
-                continue
-            try:
-                logs = self._get_player_logs(pid, target, _game_type(game["id"]))
-                shots = [_finite_number(log.get("shotsAgainst")) for log in logs]
-                goals = [_finite_number(log.get("goalsAgainst")) for log in logs]
-                if (not shots or any(s is None or g is None or s < 0 or not 0 <= g <= s
-                                     for s, g in zip(shots, goals)) or sum(shots) <= 0):
-                    raise PipelineError("official goalie game logs lack usable shots/goals against")
-                goalie["save_pct"] = 1 - sum(goals) / sum(shots)
-                goalie["official_stats_verified"] = True
-            except PipelineError as exc:
-                self._warn(f"Official goalie statistics unavailable for {pid}", exc)
 
     def _load_log(self) -> list[dict[str, str]]:
         try:
@@ -1631,6 +1602,8 @@ class NHLPropsPipeline:
         self.availability_games.clear()
         self.availability_logs.clear()
         self.participation_counts.clear()
+        self.club_stats.clear()
+        self.scratched.clear()
         games = self.get_schedule(target)
         existing = self._load_log()
         graded = self._grade_archives(existing, target)
@@ -1640,12 +1613,6 @@ class NHLPropsPipeline:
         if not self.odds_api_key:
             self._warn("ODDS_API_KEY is unset; odds and current prop candidates were not fetched", PipelineError("configuration unavailable"))
         elif any(_is_unstarted(game) for game in games):
-            self._load_live_context(target)
-            try:
-                injuries = self._injury_index()
-            except PipelineError as exc:
-                self._warn("Structured injury feed unavailable; all candidates excluded", exc)
-                injuries = None
             try:
                 events = self._event_list(target)
             except PipelineError as exc:
@@ -1698,18 +1665,8 @@ class NHLPropsPipeline:
                     self._warn(f"Odds response did not match official game {game.get('id', '')}", PipelineError("fixture mismatch"))
                     continue
                 matched_events += 1
-                try:
-                    landing = self.api.nhl(f"gamecenter/{game['id']}/landing", fresh=True)
-                    if not isinstance(landing, Mapping) or str(landing.get("id")) != str(game["id"]):
-                        raise PipelineError("game-center response does not identify the fixture")
-                except PipelineError as exc:
-                    self._warn(f"Official game-center unavailable for {game['id']}", exc)
-                    # Never allow supplemental context to override a failed official fixture check.
-                    self.live_context.get("games", {}).pop(str(game["id"]), None)
-                self._eligible_rosters(
-                    target, game, event, roster_by_team, injuries,
-                )
-                self._official_goalies(game, target, roster_by_team)
+                self._load_scratches(game["id"])
+                self._eligible_rosters(target, game, event, roster_by_team)
                 for team in (_team_info(game["homeTeam"])[1], _team_info(game["awayTeam"])[1]):
                     for player in roster_by_team.get(team, {}).values():
                         pid = _as_int(player.get("id") or player.get("playerId"))
@@ -1935,7 +1892,7 @@ def _write_report(path: Path, target: date, result: RunResult, odds_configured: 
                    "|---|---|---|---|---|---|---|"])
         for row in sorted(rows, key=_row_start):
             start = _parse_utc(row.get("puck_drop"))
-            time = start.astimezone(EASTERN).strftime("%H:%M") if start else "N/A"
+            time = start.astimezone(EASTERN).strftime("%I:%M %p").lstrip("0") if start else "N/A"
             team = f"{row.get('team') or 'UNKNOWN'} ({row.get('away_team') or '?'} @ {row.get('home_team') or '?'})"
             prefix = [time, team, row["player"]]
             odds = f"{row['american_odds']:+}"
@@ -2016,10 +1973,10 @@ def _write_report(path: Path, target: date, result: RunResult, odds_configured: 
         lines.append("  - None recorded.")
     lines.extend([
         "- Structured JSON only: official NHL schedules, rosters, game-center and player game logs; no HTML scraping or ESPN injury dependency.",
-        "- Missing injury clearance, Top-6 EV/PP1, recent skating, opposing starter/GSAx or shot-defense evidence means PASS. See NHL_PROPS_INSTRUCTIONS.md for the morning-skate JSON contract and feed limitations.",
-        "- Points O0.5: >=7/10 L10 and >=65% season hits, >=17:00 TOI. SOG: Top-2 team shots/iCF rank, >=3.2 L10 SOG/g, >=9.5 SOG/60, >=16:30 TOI.",
-        "- Projected game total must reach 5.65. Elite goalies and top-5 shot-suppressing defenses are blocked. Existing projection cushion, B2B and experience safeguards remain.",
-        "- Alternates -200 through -275 are PARLAY_ONLY; all odds worse than -275 are PASS. Points shorter than -210 require -215..-275 and >=8/10 L10, parlay only.",
+        "- Availability: official active roster/scratches, >=1 of the team's last 3 games skated, and an active Odds API prop. PP1/top-line usage is inferred, not confirmed. Starting goalies are not evaluated.",
+        "- Points O0.5: >=7/10 L10, >=65% season hits, >=16:30 TOI, inferred PP1 or top line. SOG: Top-2 team SOG/game or SOG/60, >=3.2 L10 SOG/g, >=9.5 SOG/60, >=6/10 L10, >=16:30 TOI.",
+        "- Projected game total must reach 5.65. B2B and parlay experience safeguards remain; the projection cushion applies to points and assists only.",
+        "- Points alternates -200 through -275 are PARLAY_ONLY; all odds worse than -275 are PASS. Points O0.5 and SOG shorter than -210 require -215..-275 and >=8/10 L10, parlay only.",
         "- Tables use Eastern start order. Unknown identities remain PASS with UNKNOWN team, never an inferred affiliation.",
         "- daily_slate.json includes every evaluated Over quote, including blocked and unmodeled players. Quotes remain archived for official final-game grading.",
         "- GitHub Markdown controls table layout: seven compact columns reduce width but cannot guarantee no horizontal scrolling or two rendered lines on every mobile viewport.",
