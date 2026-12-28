@@ -1,12 +1,19 @@
-# NHL Player Props — 2026-12-27
+# NHL Player Props — 2026-12-28
 
-Conservative research output only; not a betting instruction. Official NHL games: 7; locked games: 7; exact Odds API fixtures: 0; archived quote snapshots added: 0; final grades recorded: 449.
+Conservative research output only; not a betting instruction. Official NHL games: 7; locked games: 0; exact Odds API fixtures: 7; archived quote snapshots added: 449; final grades recorded: 719.
 
 ## Zero-Overlap NHL Player Prop Parlays
 
 ### 4-Leg Core
 
-Not available: insufficient eligible, non-overlapping players.
+Listed combined decimal odds: 5.46; illustrative independent-leg hit estimate: 36.1%.
+
+| Start ET | Matchup | Player | Prop | Odds | Player Proj | Team Proj Goals | Edge | Hit Estimate | Tier |
+|---|---|---|---|---:|---:|---:|---:|---:|---|
+| 2026-12-28 14:00 EST | VGK @ MIN | Quinn Hughes (MIN) | 1+ Points | -265 | 1.14 | 3.23 | 128.2% | 86.1% | TOP PRIORITY |
+| 2026-12-28 14:00 EST | VGK @ MIN | Brock Faber (MIN) | 2+ Shots on Goal | -120 | 3.03 | 3.23 | 102.2% | 71.4% | TOP PRIORITY |
+| 2026-12-28 19:00 EST | EDM @ WSH | Evan Bouchard (EDM) **B2B caution** | 1+ Points | -210 | 1.33 | 3.28 | 166.6% | 85.7% | TOP PRIORITY |
+| 2026-12-28 19:00 EST | DET @ BUF | Zach Benson (BUF) | 1+ Points | -215 | 1.31 | 3.21 | 161.8% | 68.4% | TOP PRIORITY |
 
 ### 5-Leg Matchup
 
@@ -20,7 +27,11 @@ Each player appears on at most one ticket; each ticket has at most two players p
 
 ## Top Individual NHL Player Prop Plays
 
-No qualifying individual plays for this run.
+| Start ET | Matchup | Player | Prop | Odds | Player Proj | Team Proj Goals | Edge | Hit Estimate | Tier |
+|---|---|---|---|---:|---:|---:|---:|---:|---|
+| 2026-12-28 19:00 EST | NSH @ FLA | Seth Jones (FLA) | 1+ Points | -128 | 0.94 | 3.16 | 88.8% | 67.5% | STRONG LEAN |
+| 2026-12-28 19:00 EST | EDM @ WSH | Connor McDavid (EDM) **B2B caution** | 2+ Points | +112 | 2.17 | 3.28 | 44.4% | 61.9% | TOP PRIORITY |
+| 2026-12-28 19:00 EST | EDM @ WSH | Leon Draisaitl (EDM) **B2B caution** | 2+ Points | +128 | 1.90 | 3.28 | 26.3% | 57.1% | STRONG LEAN |
 
 ## Live Odds & API Credit Audit
 
@@ -29,9 +40,9 @@ No qualifying individual plays for this run.
 - Over-only alternate lines are eligible; without an Under quote, no-vig market probability is unavailable rather than a reason to drop the Over.
 - Automatic slate selection prioritizes any games today, including already-started games; otherwise it searches official schedule weeks up to 400 days and fails without overwriting outputs if no slate is found.
 - Latest Odds API response headers:
-  - `x-requests-remaining`: `not returned`
-  - `x-requests-used`: `not returned`
-  - `x-requests-last`: `not returned`
+  - `x-requests-remaining`: `14365`
+  - `x-requests-used`: `5635`
+  - `x-requests-last`: `3`
 - Availability exclusions (offered players; injury, inactivity, or unverifiable data):
   - None recorded.
 - ESPN injury data and NHL team schedules/player game logs are fetched fresh. Players listed with an uncleared injury status or without ≥1 appearance in the last 3 and ≥2 in the last 5 completed team games are excluded from all plays and parlays. Missing or malformed availability data excludes affected candidates.
