@@ -1,5 +1,4 @@
 import sys
-import os
 import tempfile
 import unittest
 from datetime import date, datetime, timedelta, timezone
@@ -39,32 +38,14 @@ def logs(games):
 
 class AvailabilityApi:
     def __init__(self):
-        self.payload = {
-            "date": TARGET.isoformat(), "updated_at": datetime.now(timezone.utc).isoformat(),
-            "players": {str(i): {"player": f"{name} Player", "status": "DTD" if i == 1 else "ACTIVE",
-                                "top6_ev": True, "pp1": True}
-                        for i, name in enumerate(("Injured", "Inactive", "Active", "Second"), 1)},
-            "teams": {},
-            "games": {str(GAME["id"]): {
-                side + "_goalie": {"status": "expected", "save_pct": .898,
-                                  "gsax_per_60": -.2, "gsax_rank": 25,
-                                  "player_id": 90 if side == "home" else 91}
-                for side in ("home", "away")}},
-        }
         self.players = [player("Injured Player", 1), player("Inactive Player", 2),
                         player("Active Player", 3), player("Second Player", 4)]
+        self.players[0]["injuryStatus"] = "IR"
         self.player_logs = {"1": logs(PAST), "2": logs(PAST[3:]),
                             "3": logs(PAST), "4": logs(PAST),
-                            "90": [{**log, "shotsAgainst": 100, "goalsAgainst": 10} for log in logs(PAST)],
-                            "91": [{**log, "shotsAgainst": 100, "goalsAgainst": 10} for log in logs(PAST)]}
+                            "90": logs(PAST), "91": logs(PAST)}
         self.calls = []
         self.usage_metrics = {}
-
-    def get_json(self, url, **kwargs):
-        self.calls.append((url, kwargs))
-        if isinstance(self.payload, Exception):
-            raise self.payload
-        return self.payload
 
     def nhl(self, path, **kwargs):
         self.calls.append((path, kwargs))
@@ -92,27 +73,18 @@ class AvailabilityTest(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.api = AvailabilityApi()
         self.pipeline = props.NHLPropsPipeline(Path(self.temp.name), self.api, "key")
-        self.env = patch.dict(os.environ, {"NHL_CONTEXT_URL": "https://example.test/context"})
-        self.env.start()
-        self.addCleanup(self.env.stop)
 
-    def test_injury_statuses_and_invalid_feed(self):
-        for status in ("Out", "IR", "LTIR", "Injured Reserve", "Day-To-Day",
-                       "Scratched", "Questionable"):
-            with self.subTest(status=status):
-                self.api.payload["players"]["1"]["status"] = status
-                self.pipeline._load_live_context(TARGET)
-                self.assertIn("injured player", self.pipeline._injury_index())
-        self.api.payload["players"]["1"]["status"] = "Active"
-        self.pipeline._load_live_context(TARGET)
-        self.assertNotIn("injured player", self.pipeline._injury_index())
-        self.assertTrue(all(call[1]["fresh"] for call in self.api.calls))
-        for payload in ({}, {"injuries": [{}]}, {"injuries": [{"injuries": [
-            {"athlete": {"displayName": "Player"}}
-        ]}]}):
-            self.api.payload = payload
-            self.pipeline._load_live_context(TARGET)
-            self.assertEqual(self.pipeline.live_context, {})
+    def test_right_rail_scratches_block(self):
+        payload = {"gameInfo": {"homeTeam": {"scratches": [{"id": 3}]}, "awayTeam": {}}}
+        with patch.object(self.api, "nhl", return_value=payload):
+            self.pipeline._load_scratches(GAME["id"])
+        event = {"bookmakers": [{"key": "fanduel", "markets": [{
+            "key": "player_points", "outcomes": [{
+                "name": "Over", "description": "Active Player", "point": 0.5, "price": -120}]}]}]}
+        rosters = {"TOR": self.pipeline._roster_index(self.api.players), "MTL": {}}
+        self.assertEqual(self.pipeline._eligible_rosters(TARGET, GAME, event, rosters)["TOR"], {})
+        self.assertEqual([e["reason"] for e in self.pipeline.availability_exclusions.values()],
+                         ["official status SCRATCHED"])
 
     def test_recency_thresholds_and_missing_data_fail_closed(self):
         for selected, allowed in (([0, 4], True), ([2, 4], True), ([3, 4], False),
@@ -130,19 +102,7 @@ class AvailabilityTest(unittest.TestCase):
                             if path.startswith("club-schedule-season/")))
         self.pipeline.availability_logs.clear()
         self.api.player_logs["3"] = [{**log, "toi": "00:00"} for log in logs(PAST)]
-        self.assertIn("0/3", self.pipeline._participation_reason(3, "TOR", TARGET, GAME))
-
-    def test_context_requires_fresh_timestamp_and_selected_slate(self):
-        for change in ({"updated_at": "2000-01-01T00:00:00Z"},
-                       {"updated_at": "2099-01-01T00:00:00Z"},
-                       {"date": "2000-01-01"}, {"teams": []},
-                       {"players": {"3": []}}):
-            original = self.api.payload
-            self.api.payload = {**original, **change}
-            self.pipeline._load_live_context(TARGET)
-            self.assertEqual(self.pipeline.live_context, {})
-            self.assertTrue(self.pipeline.warnings)
-            self.api.payload = original
+        self.assertIn("0 games skated", self.pipeline._participation_reason(3, "TOR", TARGET, GAME))
 
     def test_team_window_spans_seasons_and_game_types(self):
         target = date(2026, 10, 10)
@@ -206,24 +166,13 @@ class AvailabilityTest(unittest.TestCase):
         self.assertEqual({row["player"] for ticket in result.tickets for row in ticket},
                          {"Active Player", "Second Player"})
         excluded = {item["player"]: item["reason"] for item in result.availability_exclusions}
-        self.assertIn("DTD", excluded["Injured Player"])
-        self.assertIn("0/3", excluded["Inactive Player"])
+        self.assertIn("IR", excluded["Injured Player"])
+        self.assertIn("0 games skated", excluded["Inactive Player"])
         report = Path(self.temp.name) / "results" / "README.md"
         props._write_report(report, TARGET, result, True)
         audit = report.read_text().split("## Live Odds & API Credit Audit")[1]
         self.assertIn("Injured Player", audit)
         self.assertIn("Inactive Player", audit)
-
-        self.api.payload = props.PipelineError("offline")
-        with patch.object(self.pipeline, "_event_list", return_value=[event]), \
-             patch.object(self.pipeline, "_event_odds", return_value=event), \
-             patch.object(self.pipeline, "_get_team_context", return_value=context), \
-             patch("nhl_props._is_unstarted", return_value=True):
-            failed = self.pipeline.run(TARGET)
-        self.assertEqual(failed.recommendations, [])
-        self.assertFalse(any(failed.tickets))
-        self.assertEqual(len(failed.availability_exclusions), 4)
-        self.assertTrue(all("unverified" in entry["reason"] for entry in failed.availability_exclusions))
 
 
 if __name__ == "__main__":

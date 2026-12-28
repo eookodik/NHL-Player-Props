@@ -3,7 +3,6 @@ import tempfile
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
-from unittest.mock import patch
 
 from test_nhl_props import FakeApi, HIGH_SCORING_CONTEXT, clearance, nhl_game, odds_event, props
 
@@ -56,33 +55,20 @@ class DisciplineTest(unittest.TestCase):
         self.assertEqual(self.evaluate(points=[1] * 12 + [0] * 8)["decision"], "PASS")
         self.assertEqual(self.evaluate(points=[1] * 9)["decision"], "PASS")
 
-    def test_availability_role_and_toi_are_mandatory(self):
-        for status in ("IR", "OUT", "DTD", "QUESTIONABLE", ""):
-            self.pipeline.live_context["players"]["101"]["status"] = status
-            self.assertEqual(self.evaluate()["decision"], "PASS")
-        self.pipeline.live_context["players"]["101"]["status"] = "ACTIVE"
-        self.assertEqual(self.evaluate(toi="17:00")["decision"], "PLAY")
-        self.assertEqual(self.evaluate(toi="16:59")["decision"], "PASS")
+    def test_availability_usage_and_toi_are_mandatory(self):
+        self.assertEqual(self.evaluate()["decision"], "PLAY")
+        self.assertEqual(self.evaluate(toi="16:30")["decision"], "PLAY")
+        self.assertEqual(self.evaluate(toi="16:29")["decision"], "PASS")
         self.pipeline.participation_counts[101] = 0
-        self.assertEqual(self.evaluate()["decision"], "PASS")
+        self.assertEqual(self.evaluate()["reason"], "Blocked: Inactive / 0 games skated L3")
         self.pipeline.participation_counts[101] = 1
-        for key in ("top6_ev", "pp1"):
-            self.pipeline.live_context["players"]["101"][key] = False
-            self.assertEqual(self.evaluate()["decision"], "PASS")
-            self.pipeline.live_context["players"]["101"][key] = True
-        self.player["injuryStatus"] = "OUT"
+        self.pipeline.scratched.add(101)
+        self.assertEqual(self.evaluate()["decision"], "PASS")
+        self.pipeline.scratched.clear()
+        self.player["injuryStatus"] = "IR"
         self.assertEqual(self.evaluate()["decision"], "PASS")
 
-    def test_goalie_environment_and_alternate_price_discipline(self):
-        goalie = self.pipeline.live_context["games"][str(nhl_game()["id"])]["away_goalie"]
-        goalie["save_pct"] = .91999
-        self.assertEqual(self.evaluate()["decision"], "PLAY")
-        for key, value in (("save_pct", .920), ("gsax_rank", 10), ("status", "unknown"),
-                           ("gsax_per_60", None), ("official_stats_verified", False)):
-            original = goalie[key]
-            goalie[key] = value
-            self.assertEqual(self.evaluate()["decision"], "PASS")
-            goalie[key] = original
+    def test_environment_and_alternate_price_discipline(self):
         for total, expected in ((5.65, "PLAY"), (5.6499, "PASS")):
             context = {team: {"goalsForPerGame": total / 2, "goalsAgainstPerGame": total / 2,
                               "league_goalsAgainstPerGame": total / 2}
@@ -92,38 +78,46 @@ class DisciplineTest(unittest.TestCase):
                            (-275, "PARLAY_ONLY"), (-276, "PASS")):
             self.assertEqual(self.evaluate(market="player_points_alternate", odds=odds)["tier"], tier)
 
-    def test_sog_volume_rank_and_defense(self):
-        self.assertEqual(self.evaluate(market="player_shots_on_goal", point=2.5,
-                                      toi="16:30")["decision"], "PLAY")
-        self.assertEqual(self.evaluate(market="player_shots_on_goal", point=2.5,
-                                      toi="16:29")["decision"], "PASS")
-        row = self.evaluate(market="player_shots_on_goal", point=2.5,
-                            shots=[4] * 2 + [3] * 18, toi="20:12")
+    def sog(self, **kwargs):
+        return self.evaluate(market=kwargs.pop("market", "player_shots_on_goal"),
+                             point=kwargs.pop("point", 2.5), **kwargs)
+
+    def test_sog_volume_rank_hit_rate_and_odds(self):
+        self.assertEqual(self.sog(toi="16:30")["decision"], "PLAY")
+        self.assertEqual(self.sog(toi="16:29")["decision"], "PASS")
+        # 3.3 SOG/g has no projection cushion over 3.5 but clears 6/10.
+        row = self.sog(point=3.5, shots=[4] * 6 + [2] + [4] + [1] + [3] + [4] * 6 + [3] * 4)
         self.assertEqual(row["decision"], "PLAY")
-        self.assertEqual(row["sog_per_game"], 3.2)
-        self.assertEqual(self.evaluate(market="player_shots_on_goal", point=2.5,
-                                      shots=[4] * 2 + [3] * 18, toi="20:13")["decision"], "PASS")
-        row = self.evaluate(market="player_shots_on_goal", point=2.5, shots=[2] * 20)
+        self.assertEqual(self.sog(point=3.5, shots=([4] * 5 + [3] * 5) * 2)["decision"], "PASS")
+        row = self.sog(shots=[2] * 20)
         self.assertEqual(row["block_code"], "BLOCKED_PASS_FIRST_OR_LOW_VOLUME")
-        self.assertIn("Pass-first/low volume", row["reason"])
-        self.assertIn("6.0 SOG/60", row["reason"])
-        self.assertIn("#1 on team", row["reason"])
-        teammates = [(dict(self.player, id=i, firstName={"default": str(i)}),
-                      [{"shots": 5}] * 10) for i in (102, 103)]
-        row = self.evaluate(market="player_shots_on_goal", point=2.5, teammates=teammates)
-        self.assertEqual(row["decision"], "PASS")
+        self.assertIn("6.0 SOG/60, #1 on team", row["reason"])
+        for market in ("player_shots_on_goal", "player_shots_on_goal_alternate"):
+            row = self.sog(market=market, odds=-210)
+            self.assertEqual((row["decision"], row["tier"] == "PARLAY_ONLY"), ("PLAY", False))
+            self.assertEqual(self.pipeline._qualifying_plays([row]), [row])
+            self.assertEqual(self.sog(market=market, odds=-215)["tier"], "PARLAY_ONLY")
+            for odds in (-211, -276):
+                self.assertEqual(self.sog(market=market, odds=odds)["decision"], "PASS")
+        self.assertEqual(self.sog(odds=-215, shots=[4] * 7 + [2] * 3 + [4] * 10)["decision"], "PASS")
+
+    def test_club_stats_rank_is_top_two_in_either_rate(self):
+        teammates = [(dict(self.player, id=i, firstName={"default": str(i)}), []) for i in (102, 103)]
+
+        def club(own_toi, others):
+            self.pipeline.club_stats["TOR"] = {
+                101: {"gamesPlayed": 10, "shots": 40, "avgTimeOnIcePerGame": own_toi},
+                **{pid: {"gamesPlayed": 10, "shots": shots, "avgTimeOnIcePerGame": toi}
+                   for pid, (shots, toi) in zip((102, 103), others)},
+            }
+            return self.sog(teammates=teammates)
+
+        row = club(1200, [(50, 1200), (50, 1200)])
+        self.assertEqual((row["team_shot_rank"], row["decision"]), (3, "PASS"))
         self.assertIn("#3 on team", row["reason"])
-        self.pipeline.live_context["players"]["101"]["icf60_team_rank"] = 2
-        self.assertEqual(self.evaluate(market="player_shots_on_goal", point=2.5,
-                                      teammates=teammates)["decision"], "PLAY")
-        defense = self.pipeline.live_context["teams"]["MTL"]
-        defense.update(shots_against_per_game=25.5, shot_suppression_rank=5)
-        self.assertEqual("BLOCKED_SHOT_SUPPRESSION", self.evaluate(
-            market="player_shots_on_goal", point=2.5)["block_code"])
-        defense["shots_against_per_game"] = 25.5001
-        self.assertEqual(self.evaluate(market="player_shots_on_goal", point=2.5)["decision"], "PLAY")
-        defense.update(shots_against_per_game=25.5, shot_suppression_rank=6)
-        self.assertEqual(self.evaluate(market="player_shots_on_goal", point=2.5)["decision"], "PLAY")
+        # Third in SOG/game but first in SOG/60.
+        row = club(1100, [(50, 1800), (50, 1800)])
+        self.assertEqual((row["team_shot_rank"], row["decision"]), (1, "PLAY"))
 
     def test_invalid_game_logs_fail_closed_without_nonfinite_json(self):
         for shots, toi in (([float("nan")] * 20, "20:00"),
@@ -158,21 +152,7 @@ class DisciplineTest(unittest.TestCase):
         self.assertIn("TOR (MTL @ TOR)", path.read_text())
         self.assertIn("Blocked &#124; Player", path.read_text())
         self.assertTrue(all(len(row["reason"]) <= 180 and "\n" not in row["reason"] for row in export))
-
-    def test_official_goalie_stats_override_supplemental_claim(self):
-        game = nhl_game()
-        context = self.pipeline.live_context["games"][str(game["id"])]
-        context.pop("home_goalie")
-        context["away_goalie"].update(player_id=90, save_pct=.800)
-        goalie = dict(self.player, id=90, positionCode="G")
-        with patch.object(self.pipeline, "_get_player_logs", return_value=[
-            {"shotsAgainst": 100, "goalsAgainst": 8}]):
-            self.pipeline._official_goalies(game, self.target, {"MTL": {"goalie": goalie}})
-        self.assertAlmostEqual(context["away_goalie"]["save_pct"], .920)
-        self.assertEqual(self.evaluate()["decision"], "PASS")
-        with patch.object(self.pipeline, "_get_player_logs", return_value=[]):
-            self.pipeline._official_goalies(game, self.target, {"MTL": {"goalie": goalie}})
-        self.assertFalse(context["away_goalie"]["official_stats_verified"])
+        self.assertIn("| 10:30 PM |", path.read_text())
 
 
 if __name__ == "__main__":

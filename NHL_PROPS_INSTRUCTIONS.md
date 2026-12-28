@@ -12,76 +12,30 @@ slate search leaves existing outputs intact.
 The pipeline requests JSON directly from `https://api-web.nhle.com/v1/`:
 
 - `schedule/{date}` for daily fixtures;
-- `roster/{team}/current` for current player and goalie identity;
-- `gamecenter/{game_id}/landing` to cross-check the official fixture;
+- `roster/{team}/current` for active roster identity;
+- `gamecenter/{game_id}/right-rail` for posted scratches;
+- `club-stats/{team}/now` for teammate shots, games and average TOI;
 - `club-schedule-season/{team}/{season}` for completed team games and B2Bs;
-- `player/{id}/game-log/{season}/{game_type}` for skater and goalie statistics;
+- `player/{id}/game-log/{season}/{game_type}` for skater statistics;
 - `standings/now` for scoring-environment projections.
 
-No HTML scraping or ESPN dependency is used. Schedules, rosters, game-center
-and player game logs bypass cache during collection. Historical grading and
-standings can use cache.
+No HTML scraping, ESPN dependency or external context feed is used.
 
-**Official API limitation:** a roster is not injury clearance or a verified
-Top-6/PP1 assignment. The public NHL web feeds do not provide a universal
-current IR/OUT/DTD list, morning-skate expected starter, GSAx/60 leaderboard or
-team shot-suppression leaderboard. Do not invent these fields or infer them
-from TOI, roster membership or the first goalie in a comparison.
+## Availability and usage
 
-Set `NHL_CONTEXT_URL` to a trusted, structured morning-skate JSON provider
-under your control. The endpoint must use HTTPS, match the requested date,
-and have a UTC `updated_at` no more than six hours old (not in the future).
-The application fetches it fresh, never scrapes a website. Missing, malformed
-or stale evidence means **PASS**, not an assumed healthy player.
+A skater is available when matched to the official current roster, not marked
+IR/out or listed as a scratch, has positive TOI in at least one of the team's
+last three completed games, and has an active FanDuel prop. A skater with none
+is `Blocked: Inactive / 0 games skated L3`. Windows can cross seasons and game
+types; postponed, cancelled, unfinished and future games do not count. If the
+API cannot supply three completed games or the player log, participation stays
+unverified and the prop is PASS.
 
-The normalized provider contract is:
-
-```json
-{
-  "date": "2026-12-28",
-  "updated_at": "2026-12-28T20:00:00Z",
-  "players": {
-    "8478402": {
-      "player": "Connor McDavid",
-      "status": "ACTIVE",
-      "top6_ev": true,
-      "pp1": true,
-      "icf60_team_rank": 1
-    }
-  },
-  "teams": {
-    "WSH": {
-      "shots_against_per_game": 28.4,
-      "shot_suppression_rank": 18
-    }
-  },
-  "games": {
-    "2026020001": {
-      "home_goalie": {
-        "player_id": 8475831,
-        "status": "expected",
-        "gsax_per_60": -0.12,
-        "gsax_rank": 24
-      }
-    }
-  }
-}
-```
-
-Numbers above illustrate the contract, not live observations. Key players and
-games by NHL IDs; `home_goalie`/`away_goalie` identify fixture sides, not the
-prop's team. Goalie status must be `expected` or `confirmed`. Rankings are
-one-based: GSAx rank 1 is best; shot-suppression rank 1 allows the fewest SOG.
-`icf60_team_rank` is optional when complete teammate L10 SOG logs prove a
-Top-2 shot rank. Only literal boolean `true` verifies deployment.
-
-The expected starter must match the opposing official goalie roster. The
-application computes season SV% from official goalie game-log shots/goals
-against, overriding any supplemental SV% claim. GSAx/60 and its league rank
-come from the provider. Official or supplemental injury statuses other than
-explicit `ACTIVE`/`AVAILABLE` block selection, including IR, OUT and DTD.
-Provider failures appear in the audit. An official game-center fixture failure
-invalidates that game's supplemental goalie evidence.
+The public API has no line charts, so usage is **inferred**: `PP1` is a top-five
+team rank in power-play points (game logs, falling back to `club-stats`);
+`top line` is top six forwards or top four defensemen by average TOI. Neither
+is a confirmed deployment. Scratch lists may not be posted before collection.
+Opposing starting goalies, GSAx and shot suppression are not evaluated.
 
 ## Qualification and market discipline
 
@@ -89,47 +43,39 @@ Every offered Over remains in the evaluated output, even when player identity,
 logs, availability or price fails. Unknown identities use `UNKNOWN` team with
 the full official matchup and cannot qualify. No fuzzy name matching.
 
-A player must have positive recorded TOI in at least one of their team's last
-three completed regular-season/playoff games. Windows can cross seasons and
-game types. Postponed, cancelled, unfinished and future games do not count;
-three verifiable completed team games are required. Last-ten average TOI must
-reach 17:00 for points or 16:30 for SOG. Top-6 EV and PP1 are mandatory.
+All props require average TOI >=16:30 over the last ten games and a projected
+game total >=5.65.
 
-For **O0.5 points**, all of these are required:
+For **O0.5 points**:
 
+- Inferred PP1 or top-line usage.
 - Actual (unsmoothed) L10 hit rate >=7/10 and season hit rate >=65%.
-- Confirmed/expected opposing starter with verified official SV% below .920
-  and GSAx/60 outside the top 10.
-- Projected game total >=5.65, before rounding.
 - Odds -210 or better for straights. Prices -215 through -275 require >=8/10
   L10 and are `PARLAY_ONLY`. The gap -211 through -214 is blocked.
 
-For **O2.5/O3.5/O4.5 SOG**, require Top-2 team L10 SOG/game or verified team
-iCF/60 rank, >=3.2 actual L10 SOG/game, >=9.5 L10 SOG/60, and the deployment/
-TOI checks above. SOG/60 is total L10 shots divided by total L10 TOI times 60.
-Incomplete teammate logs cannot prove a SOG rank. Pass-first/low-volume
-players receive `BLOCKED_PASS_FIRST_OR_LOW_VOLUME` and actual volume/rank in
-Reason. A top-5 defense allowing <=25.5 SOG/game receives
-`BLOCKED_SHOT_SUPPRESSION`. Missing defense evidence also blocks SOG.
-Lower SOG lines are never promoted to bypass these guards.
+For **SOG Overs** (O2.5/O3.5/O4.5):
 
-Alternate quotes -200 through -275 are strictly `PARLAY_ONLY`, regardless of
-projection tier. Every quote worse than -275 is `PASS`, not discarded.
-All markets must pass availability, deployment and goalie/environment checks.
+- Top two on the team in season SOG/game **or** SOG/60. Ranks come from
+  `club-stats`, falling back to game logs; teammates need three games.
+- >=3.2 L10 SOG/game, >=9.5 L10 SOG/60 and >=6/10 L10 hits.
+- Odds -210 or better; -215 through -275 require >=8/10 L10 and are
+  `PARLAY_ONLY`. The gap -211 through -214 is blocked.
+- No projection-cushion or positive-edge requirement.
 
-The model still blends season and last-seven averages 60/40. Points/assists
-use a standings goals-against defensive multiplier capped at +/-15%; shots
-use a neutral multiplier. Home/away factors remain 1.03/0.97. The projected
-game total is the sum of both teams' goals-for/opponent-goals-against means,
-not a sportsbook total. SOG cushion is >=0.75 (>=1.15 TOP); points/assists
-cushion is >=0.35 (>=0.50 TOP). Assists still require >=0.60 season assists/game.
-The old 4.10 season-SOG screen and points TOI-as-PP1 proxy are superseded.
+Every quote worse than -275 is `PASS`, not discarded. Points alternate quotes
+-200 through -275 are `PARLAY_ONLY`.
 
-Existing B2B safeguards remain: team scoring is blended with completed B2B
-scoring at weight N/(N+5), with a 0.35 road trim. Confirmed B2Bs require team
-projection >=3.15, season points/game >=0.90, season TOI >=19:00 and personal
-B2B points/game >=0.75. Missing splits block confirmed B2Bs; undetermined B2B
-status retains the previous warned non-B2B behavior.
+The model blends season and last-seven averages 60/40. Points/assists use a
+standings goals-against defensive multiplier capped at +/-15%; shots use a
+neutral multiplier. Home/away factors are 1.03/0.97. The projected game total
+is the sum of both teams' goals-for/opponent-goals-against means, not a
+sportsbook total. Points/assists cushion is >=0.35 (>=0.50 TOP). Assists still
+require >=0.60 season assists/game.
+
+B2B safeguards remain: team scoring is blended with completed B2B scoring at
+weight N/(N+5), with a 0.35 road trim. Confirmed B2Bs require team projection
+>=3.15, season points/game >=0.90, season TOI >=19:00 and personal B2B
+points/game >=0.75. Missing splits block confirmed B2Bs.
 
 ## Outputs and parlays
 
@@ -137,9 +83,9 @@ status retains the previous warned non-B2B behavior.
 
 `Start ET | Team (Matchup) | Player | Pick / Odds | Proj / L10 | Decision | Reason`
 
-Examples: `EDM (EDM @ WSH)`, `O0.5 Pts (-145)`, `1.38 | 8/10 L10`.
+Examples: `7:00 PM`, `EDM (EDM @ WSH)`, `O0.5 Pts (-145)`, `1.38 | 8/10 L10`.
 All tables sort by actual start timestamp, not formatted time or ranking.
-Reasons state the first decisive block or active deployment, L10 and edge.
+Reasons state the first decisive block or active usage, L10 and edge.
 They use one logical text line capped at 180 characters; GitHub controls wrapping. **Seven columns
 cannot guarantee zero horizontal scrolling or at most two rendered lines
 on every phone in GitHub Markdown.**
@@ -164,7 +110,7 @@ excluded. Ranking includes the existing capped scoring-environment adjustment;
 combined hit estimates assume independence and are illustrative.
 
 The workflow runs at 11:13 AM, 5:13 PM and 8:15 PM Eastern with DST guards.
-Set repository secret `ODDS_API_KEY` and repository variable `NHL_CONTEXT_URL`.
+Set repository secret `ODDS_API_KEY`.
 It commits Markdown, JSON and CSV, then dispatches `model-updated` to
 `eookodik/Cross-Sport-Parlay-Builder`. Configure `GH_PAT` with access to that
 repository; configured-token failures fail the workflow, while an unusable
