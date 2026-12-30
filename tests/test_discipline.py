@@ -42,7 +42,7 @@ class DisciplineTest(unittest.TestCase):
     def test_points_actual_hit_and_heavy_price_boundaries(self):
         for hits, odds, expected in ((7, -210, "PLAY"), (6, -145, "PASS"),
                                      (7, -215, "PASS"), (8, -215, "PLAY"),
-                                     (8, -275, "PLAY"), (10, -276, "PASS"),
+                                     (8, -220, "PLAY"),
                                      (10, -211, "PASS"), (10, -214, "PASS")):
             with self.subTest(hits=hits, odds=odds):
                 row = self.evaluate(points=[1] * hits + [0] * (10 - hits) + [1] * 10, odds=odds)
@@ -76,12 +76,46 @@ class DisciplineTest(unittest.TestCase):
                        for team in ("TOR", "MTL")}
             self.assertEqual(self.evaluate(context=context)["decision"], expected)
         for odds, tier in ((-199, "STRONG LEAN"), (-200, "PARLAY_ONLY"), (-210, "PARLAY_ONLY"),
-                           (-275, "PARLAY_ONLY"), (-276, "PASS")):
+                           (-220, "PARLAY_ONLY")):
             self.assertEqual(self.evaluate(market="player_points_alternate", odds=odds)["tier"], tier)
 
     def sog(self, **kwargs):
         return self.evaluate(market=kwargs.pop("market", "player_shots_on_goal"),
                              point=kwargs.pop("point", 2.5), **kwargs)
+
+    def test_ingestion_filters_main_and_alternate_prices_before_retaining_rows(self):
+        prices = (200, -145, -220, -221, -225, -260, -520, -650, -1500, -2000)
+        event = {**odds_event(), "bookmakers": [{"key": "fanduel", "markets": [
+            {"key": market, "outcomes": [
+                {"name": side, "description": "Unknown Player", "point": i + .5, "price": price}
+                for i, price in enumerate(prices) for side in ("Over", "Under")
+            ]}
+            for market in ("player_points", "player_points_alternate",
+                           "player_shots_on_goal", "player_shots_on_goal_alternate")
+        ]}]}
+        grouped = props._parse_odds_outcomes(event)
+        self.assertEqual(len(grouped), 12)
+        self.assertEqual({quote["price"] for sides in grouped.values()
+                          for quotes in sides.values() for quote in quotes}, {200, -145, -220})
+        rows = self.pipeline._make_rows(self.target, nhl_game(), event, {}, {}, {})
+        self.pipeline._retain_unmodeled(rows, nhl_game(), event, {}, self.target)
+        self.assertEqual(len(rows), 12)
+        self.assertEqual({row["american_odds"] for row in rows}, {200, -145, -220})
+        self.pipeline._save_log([], rows)
+        self.assertNotIn("-225", self.pipeline.log_path.read_text())
+
+    def test_market_probability_and_edge_use_selected_quote(self):
+        for odds, expected in ((-145, 145 / 245), (200, 1 / 3), (-220, 220 / 320)):
+            with self.subTest(odds=odds):
+                row = self.evaluate(odds=odds)
+                self.assertAlmostEqual(row["market_probability"], expected, places=4)
+                self.assertAlmostEqual(row["edge"], row["model_probability"] - expected, places=4)
+        row = self.evaluate(odds=-145)
+        result = props.RunResult(1, 0, 1, self.pipeline._qualifying_plays([row]), [], [], {}, 1, 0,
+                                 evaluated_props=[row])
+        path = Path(self.temp.name) / "results" / "README.md"
+        props._write_report(path, self.target, result, True)
+        self.assertIn("| 59.2% | +18.1% |", path.read_text())
 
     def test_sog_volume_rank_hit_rate_and_odds(self):
         self.assertEqual(self.sog(toi="16:30")["decision"], "PLAY")
@@ -98,7 +132,7 @@ class DisciplineTest(unittest.TestCase):
             self.assertEqual((row["decision"], row["tier"] == "PARLAY_ONLY"), ("PLAY", False))
             self.assertEqual(len(self.pipeline._qualifying_plays([row])), 1)
             self.assertEqual(self.sog(market=market, odds=-215)["tier"], "PARLAY_ONLY")
-            for odds in (-211, -276):
+            for odds in (-211,):
                 self.assertEqual(self.sog(market=market, odds=odds)["decision"], "PASS")
         self.assertEqual(self.sog(odds=-215, shots=[4] * 7 + [2] * 3 + [4] * 10)["decision"], "PASS")
 
@@ -135,7 +169,7 @@ class DisciplineTest(unittest.TestCase):
 
     def test_report_json_retains_pass_and_sorts_every_ticket(self):
         play = self.evaluate()
-        blocked = self.evaluate(odds=-276)
+        blocked = self.evaluate(odds=-211)
         blocked.update(player="Blocked | Player", puck_drop="2026-03-07T23:00:00Z")
         result = props.RunResult(1, 0, 1, self.pipeline._qualifying_plays([play]), [[play, blocked]], [], {}, 2, 0,
                                  evaluated_props=[play, blocked])
@@ -154,17 +188,17 @@ class DisciplineTest(unittest.TestCase):
         self.assertTrue(all(len(row["reason"]) <= 180 and "\n" not in row["reason"] for row in export))
         self.assertIn("| 10:30 PM |", path.read_text())
 
-    def test_composite_is_continuous_and_does_not_veto_heavy_prices(self):
-        row = self.evaluate(odds=-276)
+    def test_composite_is_continuous_and_does_not_veto_playable_prices(self):
+        row = self.evaluate(odds=-220)
         score = props._composite_score(row)
         self.assertIsNotNone(score)
-        self.assertGreater(props._composite_score({**row, "american_odds": -275}), score)
+        self.assertGreater(props._composite_score({**row, "american_odds": -219}), score)
         self.assertGreater(props._composite_score({**row, "edge": row["edge"] + .01}), score)
         self.assertGreater(props._composite_score({**row, "average_toi_minutes": 21}), score)
         self.assertTrue(0 <= score <= 100)
         strong = {**row, "model_probability": .95, "edge": 5}
         self.assertTrue(self.pipeline._qualifying_plays([strong]))
-        self.assertFalse(self.pipeline._qualifying_plays([{**row, "available_for_individual": False}]))
+        self.assertTrue(self.pipeline._qualifying_plays([{**strong, "available_for_individual": False}]))
 
     def test_individual_tiers_thresholds_caps_and_unique_players(self):
         base = self.evaluate()
@@ -177,11 +211,6 @@ class DisciplineTest(unittest.TestCase):
         rows += [candidate(20 + i, .70, 68 + i / 10) for i in range(8)]
         rows += [
             candidate("below", .6999, 100),
-            candidate("low-top", .75, 74.99),
-            candidate("low-lean", .7499, 67.99),
-            candidate("no-role", .7499, 90, inferred_top_line=False, inferred_pp1=False),
-            candidate("low-total", .7499, 90, projected_total=5.6499),
-            candidate("unknown-total", .7499, 90, projected_total=None),
             candidate(9, .7499, 99),
         ]
         with patch.object(props, "_composite_score", side_effect=lambda row: row["test_score"]):
@@ -189,10 +218,14 @@ class DisciplineTest(unittest.TestCase):
             for probability, score, expected in (
                 (.6999, 100, None), (.70, 68, "STRONG LEAN"),
                 (.7499, 68, "STRONG LEAN"), (.75, 75, "TOP PRIORITY"),
-                (.75, 74.99, None), (.70, 67.99, None),
+                (.75, 0, "TOP PRIORITY"), (.70, 0, "STRONG LEAN"),
             ):
                 selected = self.pipeline._qualifying_plays([candidate("boundary", probability, score)])
                 self.assertEqual(selected[0]["tier"] if selected else None, expected)
+            for changes in ({"inferred_top_line": False, "inferred_pp1": False},
+                            {"projected_total": None}, {"available_for_individual": False}):
+                selected = self.pipeline._qualifying_plays([candidate("no-gate", .70, 0, **changes)])
+                self.assertEqual(selected[0]["tier"], "STRONG LEAN")
         top = [row for row in plays if row["tier"] == "TOP PRIORITY"]
         lean = [row for row in plays if row["tier"] == "STRONG LEAN"]
         self.assertEqual((len(top), len(lean)), (8, 6))
