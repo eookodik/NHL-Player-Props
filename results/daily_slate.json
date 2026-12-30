@@ -4,51 +4,17 @@
     "start_et": "2026-12-30 19:00 EST",
     "team": "FLA",
     "matchup": "BUF @ FLA",
-    "player": "Matthew Tkachuk",
-    "market": "player_points_alternate",
-    "line": 0.5,
-    "projection": 1.42,
-    "l10_hit_rate": 0.6,
-    "edge": 1.8403,
-    "odds": -230,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: points L10 6/10 below 7/10 or incomplete",
-    "updated_at": "2026-12-30T21:05:58+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:00 EST",
-    "team": "BUF",
-    "matchup": "BUF @ FLA",
-    "player": "Tage Thompson",
-    "market": "player_points_alternate",
-    "line": 0.5,
-    "projection": 1.109,
-    "l10_hit_rate": 0.7,
-    "edge": 1.2179,
-    "odds": -225,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: heavy favorite requires -215..-275 and >=8/10 L10",
-    "updated_at": "2026-12-30T21:05:58+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:00 EST",
-    "team": "FLA",
-    "matchup": "BUF @ FLA",
     "player": "Brady Tkachuk",
     "market": "player_points_alternate",
     "line": 0.5,
     "projection": 0.971,
     "l10_hit_rate": 0.6,
-    "edge": 0.9426,
+    "edge": -0.1216,
     "odds": -215,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 6/10 below 7/10 or incomplete",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -60,12 +26,12 @@
     "line": 0.5,
     "projection": 1.032,
     "l10_hit_rate": 0.8,
-    "edge": 1.0643,
+    "edge": -0.0677,
     "odds": -210,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: season points hit rate below 65% or unverified",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -77,12 +43,12 @@
     "line": 0.5,
     "projection": 0.99,
     "l10_hit_rate": 1.0,
-    "edge": 0.9795,
+    "edge": 0.0121,
     "odds": -205,
     "decision": "PLAY",
     "tier": "PARLAY_ONLY",
-    "reason": "Active (3/3 L3, 20:34 TOI, top line) vs BUF / Play: 10/10 L10, +98.0% edge.",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "reason": "Active (3/3 L3, 20:34 TOI, top line) vs BUF / Play: 10/10 L10, +1.2% edge.",
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -94,12 +60,12 @@
     "line": 0.5,
     "projection": 1.049,
     "l10_hit_rate": 0.8,
-    "edge": 1.0977,
+    "edge": 0.0255,
     "odds": -172,
     "decision": "PLAY",
     "tier": "TOP PRIORITY",
-    "reason": "Active (3/3 L3, 25:24 TOI, PP1) vs FLA / Play: 8/10 L10, +109.8% edge.",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "reason": "Active (3/3 L3, 25:24 TOI, PP1) vs FLA / Play: 8/10 L10, +2.5% edge.",
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -111,12 +77,12 @@
     "line": 0.5,
     "projection": 1.049,
     "l10_hit_rate": 0.9,
-    "edge": 1.097,
+    "edge": 0.0675,
     "odds": -160,
     "decision": "PLAY",
     "tier": "TOP PRIORITY",
-    "reason": "Active (3/3 L3, 24:50 TOI, PP1) vs BUF / Play: 9/10 L10, +109.7% edge.",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "reason": "Active (3/3 L3, 24:50 TOI, PP1) vs BUF / Play: 9/10 L10, +6.8% edge.",
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -128,12 +94,12 @@
     "line": 0.5,
     "projection": 0.721,
     "l10_hit_rate": 0.6,
-    "edge": 0.4426,
+    "edge": -0.1789,
     "odds": -146,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 6/10 below 7/10 or incomplete",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -145,12 +111,12 @@
     "line": 0.5,
     "projection": 1.135,
     "l10_hit_rate": 0.8,
-    "edge": 1.27,
+    "edge": 0.1055,
     "odds": -142,
     "decision": "PLAY",
     "tier": "TOP PRIORITY",
-    "reason": "Active (3/3 L3, 22:06 TOI, PP1) vs FLA / Play: 8/10 L10, +127.0% edge.",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "reason": "Active (3/3 L3, 22:06 TOI, PP1) vs FLA / Play: 8/10 L10, +10.5% edge.",
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -162,12 +128,12 @@
     "line": 0.5,
     "projection": 0.906,
     "l10_hit_rate": 0.7,
-    "edge": 0.8115,
+    "edge": 0.0408,
     "odds": -132,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: season points hit rate below 65% or unverified",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -179,12 +145,12 @@
     "line": 0.5,
     "projection": 0.747,
     "l10_hit_rate": 0.4,
-    "edge": 0.4932,
+    "edge": -0.0535,
     "odds": -118,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 4/10 below 7/10 or incomplete",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -196,12 +162,12 @@
     "line": 0.5,
     "projection": 0.755,
     "l10_hit_rate": 0.5,
-    "edge": 0.5105,
+    "edge": 0.0263,
     "odds": 100,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: TOI below 16:30 or unverified",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -213,12 +179,12 @@
     "line": 1.5,
     "projection": 1.109,
     "l10_hit_rate": 0.3,
-    "edge": -0.2607,
+    "edge": -0.0055,
     "odds": 210,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -230,12 +196,12 @@
     "line": 1.5,
     "projection": 1.42,
     "l10_hit_rate": 0.4,
-    "edge": -0.0532,
+    "edge": -0.0354,
     "odds": 215,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -247,12 +213,12 @@
     "line": 1.5,
     "projection": 0.971,
     "l10_hit_rate": 0.2,
-    "edge": -0.3525,
+    "edge": -0.0258,
     "odds": 240,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -264,12 +230,12 @@
     "line": 1.5,
     "projection": 1.032,
     "l10_hit_rate": 0.2,
-    "edge": -0.3119,
+    "edge": -0.0502,
     "odds": 240,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -281,12 +247,12 @@
     "line": 1.5,
     "projection": 0.99,
     "l10_hit_rate": 0.2,
-    "edge": -0.3402,
+    "edge": -0.0752,
     "odds": 250,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -298,12 +264,12 @@
     "line": 1.5,
     "projection": 1.049,
     "l10_hit_rate": 0.4,
-    "edge": -0.3008,
+    "edge": 0.0132,
     "odds": 300,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -315,12 +281,12 @@
     "line": 1.5,
     "projection": 1.049,
     "l10_hit_rate": 0.1,
-    "edge": -0.301,
+    "edge": -0.043,
     "odds": 320,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -332,12 +298,12 @@
     "line": 1.5,
     "projection": 1.135,
     "l10_hit_rate": 0.3,
-    "edge": -0.2433,
+    "edge": 0.0342,
     "odds": 350,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -349,12 +315,12 @@
     "line": 1.5,
     "projection": 0.721,
     "l10_hit_rate": 0.3,
-    "edge": -0.5191,
+    "edge": -0.1247,
     "odds": 350,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -366,12 +332,12 @@
     "line": 1.5,
     "projection": 0.906,
     "l10_hit_rate": 0.2,
-    "edge": -0.3962,
+    "edge": -0.0049,
     "odds": 400,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -383,12 +349,12 @@
     "line": 1.5,
     "projection": 0.747,
     "l10_hit_rate": 0.1,
-    "edge": -0.5023,
+    "edge": -0.0322,
     "odds": 460,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -400,12 +366,12 @@
     "line": 1.5,
     "projection": 0.755,
     "l10_hit_rate": 0.1,
-    "edge": -0.4965,
+    "edge": 0.0016,
     "odds": 540,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: TOI below 16:30 or unverified",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -417,12 +383,12 @@
     "line": 2.5,
     "projection": 1.109,
     "l10_hit_rate": 0.2,
-    "edge": -0.5564,
+    "edge": -0.0201,
     "odds": 750,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -434,12 +400,12 @@
     "line": 2.5,
     "projection": 1.42,
     "l10_hit_rate": 0.2,
-    "edge": -0.4319,
+    "edge": 0.0684,
     "odds": 800,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -451,12 +417,12 @@
     "line": 2.5,
     "projection": 0.971,
     "l10_hit_rate": 0.1,
-    "edge": -0.6115,
+    "edge": 0.0189,
     "odds": 870,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -468,12 +434,12 @@
     "line": 2.5,
     "projection": 0.99,
     "l10_hit_rate": 0.0,
-    "edge": -0.6041,
+    "edge": -0.0474,
     "odds": 900,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -485,12 +451,12 @@
     "line": 2.5,
     "projection": 1.032,
     "l10_hit_rate": 0.1,
-    "edge": -0.5871,
+    "edge": 0.022,
     "odds": 900,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -502,12 +468,12 @@
     "line": 2.5,
     "projection": 1.049,
     "l10_hit_rate": 0.1,
-    "edge": -0.5805,
+    "edge": -0.0336,
     "odds": 1060,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -519,12 +485,12 @@
     "line": 2.5,
     "projection": 1.049,
     "l10_hit_rate": 0.0,
-    "edge": -0.5806,
+    "edge": 0.0142,
     "odds": 1100,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -536,12 +502,12 @@
     "line": 2.5,
     "projection": 0.721,
     "l10_hit_rate": 0.1,
-    "edge": -0.7115,
+    "edge": -0.0281,
     "odds": 1200,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -553,12 +519,12 @@
     "line": 2.5,
     "projection": 1.135,
     "l10_hit_rate": 0.2,
-    "edge": -0.546,
+    "edge": 0.0824,
     "odds": 1300,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -570,12 +536,12 @@
     "line": 2.5,
     "projection": 0.906,
     "l10_hit_rate": 0.0,
-    "edge": -0.6377,
+    "edge": 0.0065,
     "odds": 1400,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -587,12 +553,12 @@
     "line": 2.5,
     "projection": 0.747,
     "l10_hit_rate": 0.0,
-    "edge": -0.7014,
+    "edge": 0.0107,
     "odds": 1500,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -604,12 +570,12 @@
     "line": 2.5,
     "projection": 0.755,
     "l10_hit_rate": 0.0,
-    "edge": -0.6979,
+    "edge": 0.0526,
     "odds": 1800,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: TOI below 16:30 or unverified",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -621,12 +587,12 @@
     "line": 2.5,
     "projection": 2.815,
     "l10_hit_rate": 0.6,
-    "edge": 0.1259,
+    "edge": -0.0274,
     "odds": -106,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.8 SOG/g, 9.7 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -638,12 +604,12 @@
     "line": 3.5,
     "projection": 3.74,
     "l10_hit_rate": 0.4,
-    "edge": 0.0685,
+    "edge": -0.0756,
     "odds": 104,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 4/10 below 6/10 or incomplete",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -655,12 +621,12 @@
     "line": 2.5,
     "projection": 2.431,
     "l10_hit_rate": 0.4,
-    "edge": -0.0275,
+    "edge": 0.0325,
     "odds": 146,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.3 SOG/g, 8.0 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -672,12 +638,12 @@
     "line": 2.5,
     "projection": 2.877,
     "l10_hit_rate": 0.6,
-    "edge": 0.1509,
+    "edge": 0.0017,
     "odds": -115,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.7 SOG/g, 7.6 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -689,12 +655,12 @@
     "line": 2.5,
     "projection": 2.835,
     "l10_hit_rate": 0.6,
-    "edge": 0.1342,
+    "edge": -0.0933,
     "odds": 130,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.6 SOG/g, 11.3 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -706,12 +672,12 @@
     "line": 3.5,
     "projection": 3.908,
     "l10_hit_rate": 0.4,
-    "edge": 0.1165,
+    "edge": -0.0083,
     "odds": 112,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 4/10 below 6/10 or incomplete",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -723,12 +689,12 @@
     "line": 2.5,
     "projection": 2.326,
     "l10_hit_rate": 0.5,
-    "edge": -0.0697,
+    "edge": 0.0232,
     "odds": 122,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 6.1 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -740,12 +706,12 @@
     "line": 2.5,
     "projection": 2.192,
     "l10_hit_rate": 0.3,
-    "edge": -0.1233,
+    "edge": 0.0227,
     "odds": 142,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.4 SOG/g, 6.5 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -757,12 +723,12 @@
     "line": 2.5,
     "projection": 2.576,
     "l10_hit_rate": 0.6,
-    "edge": 0.0305,
+    "edge": 0.053,
     "odds": 130,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.7 SOG/g, 9.4 SOG/60, #6 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -774,29 +740,12 @@
     "line": 1.5,
     "projection": 2.531,
     "l10_hit_rate": 0.7,
-    "edge": 0.6872,
+    "edge": -0.1381,
     "odds": -198,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.8 SOG/g, 8.2 SOG/60, #8 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:00 EST",
-    "team": "FLA",
-    "matchup": "BUF @ FLA",
-    "player": "Brady Tkachuk",
-    "market": "player_shots_on_goal_alternate",
-    "line": 2.5,
-    "projection": 3.74,
-    "l10_hit_rate": 0.7,
-    "edge": 0.4959,
-    "odds": -245,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: heavy favorite requires -215..-275 and >=8/10 L10",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -808,12 +757,12 @@
     "line": 2.5,
     "projection": 3.908,
     "l10_hit_rate": 0.6,
-    "edge": 0.5631,
+    "edge": -0.0777,
     "odds": -220,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: heavy favorite requires -215..-275 and >=8/10 L10",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -825,12 +774,12 @@
     "line": 2.5,
     "projection": 2.877,
     "l10_hit_rate": 0.6,
-    "edge": 0.1509,
+    "edge": 0.0017,
     "odds": -115,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.7 SOG/g, 7.6 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -842,12 +791,12 @@
     "line": 2.5,
     "projection": 2.815,
     "l10_hit_rate": 0.6,
-    "edge": 0.1259,
+    "edge": -0.0274,
     "odds": -106,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.8 SOG/g, 9.7 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -859,12 +808,12 @@
     "line": 2.5,
     "projection": 2.326,
     "l10_hit_rate": 0.5,
-    "edge": -0.0697,
+    "edge": 0.0232,
     "odds": 122,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 6.1 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -876,12 +825,12 @@
     "line": 2.5,
     "projection": 2.835,
     "l10_hit_rate": 0.6,
-    "edge": 0.1342,
+    "edge": -0.0933,
     "odds": 130,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.6 SOG/g, 11.3 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -893,12 +842,12 @@
     "line": 2.5,
     "projection": 2.576,
     "l10_hit_rate": 0.6,
-    "edge": 0.0305,
+    "edge": 0.053,
     "odds": 130,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.7 SOG/g, 9.4 SOG/60, #6 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -910,12 +859,12 @@
     "line": 2.5,
     "projection": 2.192,
     "l10_hit_rate": 0.3,
-    "edge": -0.1233,
+    "edge": 0.0227,
     "odds": 142,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.4 SOG/g, 6.5 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -927,12 +876,12 @@
     "line": 2.5,
     "projection": 2.431,
     "l10_hit_rate": 0.4,
-    "edge": -0.0275,
+    "edge": 0.0325,
     "odds": 146,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.3 SOG/g, 8.0 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -944,12 +893,12 @@
     "line": 2.5,
     "projection": 2.531,
     "l10_hit_rate": 0.6,
-    "edge": 0.0123,
+    "edge": -0.0316,
     "odds": 150,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.8 SOG/g, 8.2 SOG/60, #8 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -961,12 +910,12 @@
     "line": 2.5,
     "projection": 2.513,
     "l10_hit_rate": 0.6,
-    "edge": 0.0051,
+    "edge": 0.1244,
     "odds": 195,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.7 SOG/g, 6.5 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -978,12 +927,12 @@
     "line": 4.5,
     "projection": 3.74,
     "l10_hit_rate": 0.2,
-    "edge": -0.169,
+    "edge": -0.0835,
     "odds": 230,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 2/10 below 6/10 or incomplete",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -995,12 +944,12 @@
     "line": 4.5,
     "projection": 3.908,
     "l10_hit_rate": 0.3,
-    "edge": -0.1316,
+    "edge": 0.0272,
     "odds": 245,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 3/10 below 6/10 or incomplete",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -1012,12 +961,12 @@
     "line": 4.5,
     "projection": 2.877,
     "l10_hit_rate": 0.1,
-    "edge": -0.3606,
+    "edge": -0.0047,
     "odds": 470,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.7 SOG/g, 7.6 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -1029,12 +978,12 @@
     "line": 4.5,
     "projection": 2.815,
     "l10_hit_rate": 0.1,
-    "edge": -0.3745,
+    "edge": -0.0614,
     "odds": 510,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.8 SOG/g, 9.7 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -1046,148 +995,12 @@
     "line": 4.5,
     "projection": 2.326,
     "l10_hit_rate": 0.1,
-    "edge": -0.4832,
+    "edge": -0.0756,
     "odds": 680,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 6.1 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:00 EST",
-    "team": "FLA",
-    "matchup": "BUF @ FLA",
-    "player": "Matthew Tkachuk",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 2.815,
-    "l10_hit_rate": 0.9,
-    "edge": 4.6296,
-    "odds": -2200,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:05:58+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:00 EST",
-    "team": "BUF",
-    "matchup": "BUF @ FLA",
-    "player": "Josh Doan",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 2.835,
-    "l10_hit_rate": 1.0,
-    "edge": 4.6708,
-    "odds": -1500,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:05:58+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:00 EST",
-    "team": "BUF",
-    "matchup": "BUF @ FLA",
-    "player": "Rasmus Dahlin",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 2.326,
-    "l10_hit_rate": 1.0,
-    "edge": 3.6514,
-    "odds": -1500,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:05:58+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:00 EST",
-    "team": "FLA",
-    "matchup": "BUF @ FLA",
-    "player": "Carter Verhaeghe",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 2.576,
-    "l10_hit_rate": 0.9,
-    "edge": 4.1523,
-    "odds": -1500,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:05:58+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:00 EST",
-    "team": "FLA",
-    "matchup": "BUF @ FLA",
-    "player": "Sam Bennett",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 2.431,
-    "l10_hit_rate": 0.8,
-    "edge": 3.8625,
-    "odds": -1300,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:05:58+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:00 EST",
-    "team": "BUF",
-    "matchup": "BUF @ FLA",
-    "player": "Zach Benson",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 2.192,
-    "l10_hit_rate": 1.0,
-    "edge": 3.3834,
-    "odds": -1200,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:05:58+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:00 EST",
-    "team": "FLA",
-    "matchup": "BUF @ FLA",
-    "player": "Aleksander Barkov",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 2.531,
-    "l10_hit_rate": 0.9,
-    "edge": 4.0617,
-    "odds": -1100,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:05:58+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:00 EST",
-    "team": "FLA",
-    "matchup": "BUF @ FLA",
-    "player": "Seth Jones",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 2.513,
-    "l10_hit_rate": 1.0,
-    "edge": 4.0255,
-    "odds": -780,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -1199,12 +1012,12 @@
     "line": 3.5,
     "projection": 3.74,
     "l10_hit_rate": 0.4,
-    "edge": 0.0685,
+    "edge": -0.0756,
     "odds": 104,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 4/10 below 6/10 or incomplete",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -1216,12 +1029,12 @@
     "line": 3.5,
     "projection": 3.908,
     "l10_hit_rate": 0.4,
-    "edge": 0.1165,
+    "edge": -0.0083,
     "odds": 112,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 4/10 below 6/10 or incomplete",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -1233,12 +1046,12 @@
     "line": 3.5,
     "projection": 2.877,
     "l10_hit_rate": 0.3,
-    "edge": -0.1779,
+    "edge": -0.0248,
     "odds": 215,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.7 SOG/g, 7.6 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -1250,12 +1063,12 @@
     "line": 3.5,
     "projection": 2.815,
     "l10_hit_rate": 0.3,
-    "edge": -0.1958,
+    "edge": -0.0633,
     "odds": 240,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.8 SOG/g, 9.7 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -1267,12 +1080,12 @@
     "line": 3.5,
     "projection": 2.326,
     "l10_hit_rate": 0.3,
-    "edge": -0.3355,
+    "edge": 0.0162,
     "odds": 305,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 6.1 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -1284,12 +1097,12 @@
     "line": 3.5,
     "projection": 2.835,
     "l10_hit_rate": 0.5,
-    "edge": -0.1899,
+    "edge": -0.0402,
     "odds": 325,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.6 SOG/g, 11.3 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -1301,12 +1114,12 @@
     "line": 3.5,
     "projection": 2.576,
     "l10_hit_rate": 0.3,
-    "edge": -0.264,
+    "edge": 0.0058,
     "odds": 320,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.7 SOG/g, 9.4 SOG/60, #6 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -1318,12 +1131,12 @@
     "line": 3.5,
     "projection": 2.192,
     "l10_hit_rate": 0.2,
-    "edge": -0.3738,
+    "edge": 0.0035,
     "odds": 340,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.4 SOG/g, 6.5 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -1335,12 +1148,12 @@
     "line": 3.5,
     "projection": 2.531,
     "l10_hit_rate": 0.3,
-    "edge": -0.2769,
+    "edge": -0.0045,
     "odds": 365,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.8 SOG/g, 8.2 SOG/60, #8 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -1352,131 +1165,12 @@
     "line": 3.5,
     "projection": 2.431,
     "l10_hit_rate": 0.1,
-    "edge": -0.3054,
+    "edge": 0.0509,
     "odds": 360,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.3 SOG/g, 8.0 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:00 EST",
-    "team": "FLA",
-    "matchup": "BUF @ FLA",
-    "player": "Brady Tkachuk",
-    "market": "player_shots_on_goal_alternate",
-    "line": 1.5,
-    "projection": 3.74,
-    "l10_hit_rate": 0.9,
-    "edge": 1.4931,
-    "odds": -800,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:05:58+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:00 EST",
-    "team": "BUF",
-    "matchup": "BUF @ FLA",
-    "player": "Tage Thompson",
-    "market": "player_shots_on_goal_alternate",
-    "line": 1.5,
-    "projection": 3.908,
-    "l10_hit_rate": 0.9,
-    "edge": 1.6051,
-    "odds": -670,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:05:58+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:00 EST",
-    "team": "FLA",
-    "matchup": "BUF @ FLA",
-    "player": "Sam Reinhart",
-    "market": "player_shots_on_goal_alternate",
-    "line": 1.5,
-    "projection": 2.877,
-    "l10_hit_rate": 0.7,
-    "edge": 0.9181,
-    "odds": -370,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:05:58+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:00 EST",
-    "team": "FLA",
-    "matchup": "BUF @ FLA",
-    "player": "Matthew Tkachuk",
-    "market": "player_shots_on_goal_alternate",
-    "line": 1.5,
-    "projection": 2.815,
-    "l10_hit_rate": 0.9,
-    "edge": 0.8765,
-    "odds": -320,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:05:58+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:00 EST",
-    "team": "BUF",
-    "matchup": "BUF @ FLA",
-    "player": "Josh Doan",
-    "market": "player_shots_on_goal_alternate",
-    "line": 1.5,
-    "projection": 2.835,
-    "l10_hit_rate": 0.9,
-    "edge": 0.8903,
-    "odds": -245,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (3.6 SOG/g, 11.3 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:00 EST",
-    "team": "BUF",
-    "matchup": "BUF @ FLA",
-    "player": "Rasmus Dahlin",
-    "market": "player_shots_on_goal_alternate",
-    "line": 1.5,
-    "projection": 2.326,
-    "l10_hit_rate": 0.7,
-    "edge": 0.5505,
-    "odds": -250,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 6.1 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:00 EST",
-    "team": "FLA",
-    "matchup": "BUF @ FLA",
-    "player": "Carter Verhaeghe",
-    "market": "player_shots_on_goal_alternate",
-    "line": 1.5,
-    "projection": 2.576,
-    "l10_hit_rate": 0.7,
-    "edge": 0.7174,
-    "odds": -240,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.7 SOG/g, 9.4 SOG/60, #6 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -1488,12 +1182,12 @@
     "line": 1.5,
     "projection": 2.431,
     "l10_hit_rate": 0.8,
-    "edge": 0.6208,
+    "edge": -0.024,
     "odds": -215,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.3 SOG/g, 8.0 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -1505,12 +1199,12 @@
     "line": 1.5,
     "projection": 2.192,
     "l10_hit_rate": 0.6,
-    "edge": 0.4611,
+    "edge": 0.0149,
     "odds": -210,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.4 SOG/g, 6.5 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -1522,12 +1216,12 @@
     "line": 1.5,
     "projection": 2.531,
     "l10_hit_rate": 0.7,
-    "edge": 0.6872,
+    "edge": -0.1381,
     "odds": -198,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.8 SOG/g, 8.2 SOG/60, #8 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -1539,12 +1233,12 @@
     "line": 1.5,
     "projection": 2.513,
     "l10_hit_rate": 0.9,
-    "edge": 0.6752,
+    "edge": 0.0278,
     "odds": -154,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.7 SOG/g, 6.5 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -1556,12 +1250,12 @@
     "line": 5.5,
     "projection": 3.74,
     "l10_hit_rate": 0.2,
-    "edge": -0.3201,
+    "edge": 0.0197,
     "odds": 470,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 2/10 below 6/10 or incomplete",
-    "updated_at": "2026-12-30T21:05:58+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -1573,80 +1267,12 @@
     "line": 5.5,
     "projection": 3.908,
     "l10_hit_rate": 0.2,
-    "edge": -0.2895,
+    "edge": 0.0744,
     "odds": 490,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 2/10 below 6/10 or incomplete",
-    "updated_at": "2026-12-30T21:05:58+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:30 EST",
-    "team": "EDM",
-    "matchup": "EDM @ BOS",
-    "player": "Connor McDavid",
-    "market": "player_points_alternate",
-    "line": 0.5,
-    "projection": 1.982,
-    "l10_hit_rate": 1.0,
-    "edge": 2.9633,
-    "odds": -650,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:06:22+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:30 EST",
-    "team": "EDM",
-    "matchup": "EDM @ BOS",
-    "player": "Leon Draisaitl",
-    "market": "player_points_alternate",
-    "line": 0.5,
-    "projection": 1.786,
-    "l10_hit_rate": 0.9,
-    "edge": 2.5716,
-    "odds": -520,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:06:22+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:30 EST",
-    "team": "BOS",
-    "matchup": "EDM @ BOS",
-    "player": "David Pastrnak",
-    "market": "player_points_alternate",
-    "line": 0.5,
-    "projection": 0.932,
-    "l10_hit_rate": 0.7,
-    "edge": 0.8648,
-    "odds": -280,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:06:22+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:30 EST",
-    "team": "EDM",
-    "matchup": "EDM @ BOS",
-    "player": "Evan Bouchard",
-    "market": "player_points_alternate",
-    "line": 0.5,
-    "projection": 1.317,
-    "l10_hit_rate": 0.9,
-    "edge": 1.6338,
-    "odds": -260,
-    "decision": "PLAY",
-    "tier": "PARLAY_ONLY",
-    "reason": "Active (3/3 L3, 25:18 TOI, PP1) vs BOS / Play: 9/10 L10, +163.4% edge.",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:30+00:00"
   },
   {
     "sport": "NHL",
@@ -1658,12 +1284,12 @@
     "line": 0.5,
     "projection": 0.616,
     "l10_hit_rate": 0.5,
-    "edge": 0.2311,
+    "edge": -0.0573,
     "odds": -162,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 5/10 below 7/10 or incomplete",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -1675,12 +1301,12 @@
     "line": 0.5,
     "projection": 0.71,
     "l10_hit_rate": 0.7,
-    "edge": 0.4195,
+    "edge": -0.0118,
     "odds": -142,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: season points hit rate below 65% or unverified",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -1692,12 +1318,12 @@
     "line": 0.5,
     "projection": 0.449,
     "l10_hit_rate": 0.3,
-    "edge": -0.1018,
+    "edge": -0.1358,
     "odds": -122,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 3/10 below 7/10 or incomplete",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -1709,12 +1335,12 @@
     "line": 0.5,
     "projection": 0.662,
     "l10_hit_rate": 0.7,
-    "edge": 0.3246,
+    "edge": 0.0114,
     "odds": -122,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: season points hit rate below 65% or unverified",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -1726,12 +1352,12 @@
     "line": 0.5,
     "projection": 0.597,
     "l10_hit_rate": 0.3,
-    "edge": 0.195,
+    "edge": 0.0088,
     "odds": -111,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 3/10 below 7/10 or incomplete",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -1743,12 +1369,12 @@
     "line": 0.5,
     "projection": 0.691,
     "l10_hit_rate": 0.7,
-    "edge": 0.3813,
+    "edge": -0.0241,
     "odds": -104,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: season points hit rate below 65% or unverified",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -1760,12 +1386,12 @@
     "line": 0.5,
     "projection": 0.319,
     "l10_hit_rate": 0.3,
-    "edge": -0.3614,
+    "edge": 0.0767,
     "odds": 176,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 3/10 below 7/10 or incomplete",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -1777,12 +1403,12 @@
     "line": 0.5,
     "projection": 0.261,
     "l10_hit_rate": 0.1,
-    "edge": -0.4789,
+    "edge": 0.0052,
     "odds": 190,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: no inferred PP1 or top-line usage",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -1794,12 +1420,12 @@
     "line": 1.5,
     "projection": 1.982,
     "l10_hit_rate": 0.7,
-    "edge": 0.3211,
+    "edge": 0.0665,
     "odds": -128,
     "decision": "PLAY",
     "tier": "STRONG LEAN",
-    "reason": "Active (3/3 L3, 24:02 TOI, PP1) vs BOS / Play: 7/10 L10, +32.1% edge.",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "reason": "Active (3/3 L3, 24:02 TOI, PP1) vs BOS / Play: 7/10 L10, +6.7% edge.",
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -1811,12 +1437,12 @@
     "line": 1.5,
     "projection": 1.786,
     "l10_hit_rate": 0.7,
-    "edge": 0.1905,
+    "edge": 0.0764,
     "odds": -102,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -1828,12 +1454,12 @@
     "line": 1.5,
     "projection": 0.932,
     "l10_hit_rate": 0.1,
-    "edge": -0.3784,
+    "edge": -0.0195,
     "odds": 176,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -1845,12 +1471,12 @@
     "line": 1.5,
     "projection": 1.317,
     "l10_hit_rate": 0.2,
-    "edge": -0.1221,
+    "edge": 0.0505,
     "odds": 190,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -1862,12 +1488,12 @@
     "line": 1.5,
     "projection": 0.616,
     "l10_hit_rate": 0.2,
-    "edge": -0.5896,
+    "edge": 0.0113,
     "odds": 330,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -1879,12 +1505,12 @@
     "line": 1.5,
     "projection": 0.71,
     "l10_hit_rate": 0.1,
-    "edge": -0.5268,
+    "edge": -0.0222,
     "odds": 350,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -1896,12 +1522,12 @@
     "line": 1.5,
     "projection": 0.662,
     "l10_hit_rate": 0.1,
-    "edge": -0.5585,
+    "edge": 0.0028,
     "odds": 420,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -1913,12 +1539,12 @@
     "line": 1.5,
     "projection": 0.449,
     "l10_hit_rate": 0.0,
-    "edge": -0.7006,
+    "edge": 0.0251,
     "odds": 450,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -1930,12 +1556,12 @@
     "line": 1.5,
     "projection": 0.597,
     "l10_hit_rate": 0.1,
-    "edge": -0.6017,
+    "edge": 0.0136,
     "odds": 480,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -1947,12 +1573,12 @@
     "line": 1.5,
     "projection": 0.691,
     "l10_hit_rate": 0.2,
-    "edge": -0.5396,
+    "edge": 0.0048,
     "odds": 500,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -1964,12 +1590,12 @@
     "line": 1.5,
     "projection": 0.319,
     "l10_hit_rate": 0.1,
-    "edge": -0.7871,
+    "edge": -0.0374,
     "odds": 1060,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -1981,12 +1607,12 @@
     "line": 1.5,
     "projection": 0.261,
     "l10_hit_rate": 0.0,
-    "edge": -0.8263,
+    "edge": -0.0083,
     "odds": 1100,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: no inferred PP1 or top-line usage",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -1998,12 +1624,12 @@
     "line": 2.5,
     "projection": 1.982,
     "l10_hit_rate": 0.3,
-    "edge": -0.2073,
+    "edge": 0.0399,
     "odds": 250,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2015,12 +1641,12 @@
     "line": 2.5,
     "projection": 1.786,
     "l10_hit_rate": 0.3,
-    "edge": -0.2857,
+    "edge": -0.0113,
     "odds": 310,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2032,12 +1658,12 @@
     "line": 2.5,
     "projection": 1.317,
     "l10_hit_rate": 0.0,
-    "edge": -0.4732,
+    "edge": 0.0025,
     "odds": 630,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2049,12 +1675,12 @@
     "line": 2.5,
     "projection": 0.932,
     "l10_hit_rate": 0.0,
-    "edge": -0.627,
+    "edge": -0.0227,
     "odds": 630,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2066,12 +1692,12 @@
     "line": 2.5,
     "projection": 0.616,
     "l10_hit_rate": 0.0,
-    "edge": -0.7538,
+    "edge": 0.0142,
     "odds": 1100,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2083,12 +1709,12 @@
     "line": 2.5,
     "projection": 0.71,
     "l10_hit_rate": 0.0,
-    "edge": -0.7161,
+    "edge": -0.0519,
     "odds": 1200,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2100,12 +1726,12 @@
     "line": 2.5,
     "projection": 0.662,
     "l10_hit_rate": 0.0,
-    "edge": -0.7351,
+    "edge": -0.0137,
     "odds": 1500,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2117,12 +1743,12 @@
     "line": 2.5,
     "projection": 0.449,
     "l10_hit_rate": 0.0,
-    "edge": -0.8204,
+    "edge": -0.028,
     "odds": 1500,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2134,12 +1760,12 @@
     "line": 2.5,
     "projection": 0.691,
     "l10_hit_rate": 0.0,
-    "edge": -0.7237,
+    "edge": 0.0302,
     "odds": 1700,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2151,12 +1777,12 @@
     "line": 2.5,
     "projection": 0.597,
     "l10_hit_rate": 0.0,
-    "edge": -0.761,
+    "edge": 0.0142,
     "odds": 1700,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2168,12 +1794,12 @@
     "line": 1.5,
     "projection": 1.336,
     "l10_hit_rate": 0.3,
-    "edge": -0.109,
+    "edge": -0.204,
     "odds": -140,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.3 SOG/g, 4.5 SOG/60, #6 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2185,12 +1811,12 @@
     "line": 1.5,
     "projection": 1.739,
     "l10_hit_rate": 0.6,
-    "edge": 0.1593,
+    "edge": -0.0734,
     "odds": -113,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.7 SOG/g, 4.2 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2202,12 +1828,12 @@
     "line": 2.5,
     "projection": 2.237,
     "l10_hit_rate": 0.6,
-    "edge": -0.1054,
+    "edge": -0.023,
     "odds": 142,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.7 SOG/g, 9.6 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2219,12 +1845,12 @@
     "line": 1.5,
     "projection": 1.372,
     "l10_hit_rate": 0.3,
-    "edge": -0.0856,
+    "edge": -0.169,
     "odds": -132,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.1 SOG/g, 3.5 SOG/60, #8 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2236,12 +1862,12 @@
     "line": 2.5,
     "projection": 2.796,
     "l10_hit_rate": 0.7,
-    "edge": 0.1186,
+    "edge": -0.0687,
     "odds": -168,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.2 SOG/g, 8.0 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2253,12 +1879,12 @@
     "line": 2.5,
     "projection": 2.587,
     "l10_hit_rate": 0.4,
-    "edge": 0.035,
+    "edge": -0.109,
     "odds": 122,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 9.1 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2270,12 +1896,12 @@
     "line": 3.5,
     "projection": 2.908,
     "l10_hit_rate": 0.1,
-    "edge": -0.1691,
+    "edge": 0.027,
     "odds": 118,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 5.9 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2287,12 +1913,12 @@
     "line": 1.5,
     "projection": 2.135,
     "l10_hit_rate": 0.8,
-    "edge": 0.4231,
+    "edge": -0.02,
     "odds": -184,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.4 SOG/g, 7.7 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2304,131 +1930,12 @@
     "line": 3.5,
     "projection": 3.431,
     "l10_hit_rate": 0.5,
-    "edge": -0.0197,
+    "edge": 0.0844,
     "odds": 122,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.4 SOG/g, 8.9 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:30 EST",
-    "team": "BOS",
-    "matchup": "EDM @ BOS",
-    "player": "JJ Peterka",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 2.587,
-    "l10_hit_rate": 1.0,
-    "edge": 4.1749,
-    "odds": -1800,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:06:22+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:30 EST",
-    "team": "BOS",
-    "matchup": "EDM @ BOS",
-    "player": "Morgan Geekie",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 2.237,
-    "l10_hit_rate": 0.9,
-    "edge": 3.4731,
-    "odds": -1450,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:06:22+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:30 EST",
-    "team": "EDM",
-    "matchup": "EDM @ BOS",
-    "player": "Vasily Podkolzin",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 2.135,
-    "l10_hit_rate": 1.0,
-    "edge": 3.2694,
-    "odds": -1050,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:06:22+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:30 EST",
-    "team": "EDM",
-    "matchup": "EDM @ BOS",
-    "player": "Ryan Nugent-Hopkins",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 1.336,
-    "l10_hit_rate": 0.7,
-    "edge": 1.6729,
-    "odds": -670,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:06:22+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:30 EST",
-    "team": "BOS",
-    "matchup": "EDM @ BOS",
-    "player": "Pavel Zacha",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 1.372,
-    "l10_hit_rate": 0.5,
-    "edge": 1.7431,
-    "odds": -660,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:06:22+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:30 EST",
-    "team": "BOS",
-    "matchup": "EDM @ BOS",
-    "player": "Charlie McAvoy",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 1.739,
-    "l10_hit_rate": 0.8,
-    "edge": 2.4779,
-    "odds": -530,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:06:22+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:30 EST",
-    "team": "EDM",
-    "matchup": "EDM @ BOS",
-    "player": "Mattias Ekholm",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 1.686,
-    "l10_hit_rate": 0.9,
-    "edge": 2.3726,
-    "odds": -490,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2440,12 +1947,12 @@
     "line": 4.5,
     "projection": 2.908,
     "l10_hit_rate": 0.0,
-    "edge": -0.3538,
+    "edge": -0.1063,
     "odds": 260,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 5.9 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2457,12 +1964,12 @@
     "line": 4.5,
     "projection": 3.431,
     "l10_hit_rate": 0.3,
-    "edge": -0.2375,
+    "edge": 0.0088,
     "odds": 270,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.4 SOG/g, 8.9 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2474,12 +1981,12 @@
     "line": 4.5,
     "projection": 2.796,
     "l10_hit_rate": 0.1,
-    "edge": -0.3786,
+    "edge": -0.1451,
     "odds": 320,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.2 SOG/g, 8.0 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2491,12 +1998,12 @@
     "line": 4.5,
     "projection": 3.072,
     "l10_hit_rate": 0.3,
-    "edge": -0.3173,
+    "edge": -0.0423,
     "odds": 450,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.6 SOG/g, 8.5 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2508,114 +2015,12 @@
     "line": 4.5,
     "projection": 2.587,
     "l10_hit_rate": 0.0,
-    "edge": -0.425,
+    "edge": 0.0165,
     "odds": 670,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 9.1 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:30 EST",
-    "team": "EDM",
-    "matchup": "EDM @ BOS",
-    "player": "Leon Draisaitl",
-    "market": "player_shots_on_goal_alternate",
-    "line": 1.5,
-    "projection": 3.431,
-    "l10_hit_rate": 0.9,
-    "edge": 1.2874,
-    "odds": -670,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:06:22+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:30 EST",
-    "team": "BOS",
-    "matchup": "EDM @ BOS",
-    "player": "David Pastrnak",
-    "market": "player_shots_on_goal_alternate",
-    "line": 1.5,
-    "projection": 2.908,
-    "l10_hit_rate": 0.5,
-    "edge": 0.9387,
-    "odds": -620,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:06:22+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:30 EST",
-    "team": "EDM",
-    "matchup": "EDM @ BOS",
-    "player": "Connor McDavid",
-    "market": "player_shots_on_goal_alternate",
-    "line": 1.5,
-    "projection": 2.796,
-    "l10_hit_rate": 0.9,
-    "edge": 0.8643,
-    "odds": -530,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:06:22+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:30 EST",
-    "team": "EDM",
-    "matchup": "EDM @ BOS",
-    "player": "Evan Bouchard",
-    "market": "player_shots_on_goal_alternate",
-    "line": 1.5,
-    "projection": 3.072,
-    "l10_hit_rate": 0.9,
-    "edge": 1.0482,
-    "odds": -355,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:06:22+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:30 EST",
-    "team": "BOS",
-    "matchup": "EDM @ BOS",
-    "player": "JJ Peterka",
-    "market": "player_shots_on_goal_alternate",
-    "line": 1.5,
-    "projection": 2.587,
-    "l10_hit_rate": 1.0,
-    "edge": 0.725,
-    "odds": -255,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 9.1 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 19:30 EST",
-    "team": "BOS",
-    "matchup": "EDM @ BOS",
-    "player": "Morgan Geekie",
-    "market": "player_shots_on_goal_alternate",
-    "line": 1.5,
-    "projection": 2.237,
-    "l10_hit_rate": 0.7,
-    "edge": 0.491,
-    "odds": -230,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.7 SOG/g, 9.6 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2627,12 +2032,12 @@
     "line": 1.5,
     "projection": 2.135,
     "l10_hit_rate": 0.8,
-    "edge": 0.4231,
+    "edge": -0.02,
     "odds": -184,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.4 SOG/g, 7.7 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2644,12 +2049,12 @@
     "line": 1.5,
     "projection": 1.336,
     "l10_hit_rate": 0.3,
-    "edge": -0.109,
+    "edge": -0.204,
     "odds": -140,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.3 SOG/g, 4.5 SOG/60, #6 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2661,12 +2066,12 @@
     "line": 1.5,
     "projection": 1.372,
     "l10_hit_rate": 0.3,
-    "edge": -0.0856,
+    "edge": -0.169,
     "odds": -132,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.1 SOG/g, 3.5 SOG/60, #8 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2678,12 +2083,12 @@
     "line": 1.5,
     "projection": 1.739,
     "l10_hit_rate": 0.6,
-    "edge": 0.1593,
+    "edge": -0.0734,
     "odds": -113,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.7 SOG/g, 4.2 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2695,12 +2100,12 @@
     "line": 1.5,
     "projection": 1.686,
     "l10_hit_rate": 0.7,
-    "edge": 0.1242,
+    "edge": -0.0122,
     "odds": 100,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.2 SOG/g, 6.2 SOG/60, #8 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2712,12 +2117,12 @@
     "line": 5.5,
     "projection": 3.431,
     "l10_hit_rate": 0.1,
-    "edge": -0.3762,
+    "edge": -0.0271,
     "odds": 500,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.4 SOG/g, 8.9 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2729,12 +2134,12 @@
     "line": 5.5,
     "projection": 2.908,
     "l10_hit_rate": 0.0,
-    "edge": -0.4713,
+    "edge": -0.0524,
     "odds": 500,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 5.9 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2746,12 +2151,12 @@
     "line": 5.5,
     "projection": 2.796,
     "l10_hit_rate": 0.0,
-    "edge": -0.4916,
+    "edge": -0.0868,
     "odds": 650,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.2 SOG/g, 8.0 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2763,12 +2168,12 @@
     "line": 3.5,
     "projection": 2.908,
     "l10_hit_rate": 0.1,
-    "edge": -0.1691,
+    "edge": 0.027,
     "odds": 118,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 5.9 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2780,12 +2185,12 @@
     "line": 3.5,
     "projection": 3.431,
     "l10_hit_rate": 0.5,
-    "edge": -0.0197,
+    "edge": 0.0844,
     "odds": 122,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.4 SOG/g, 8.9 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2797,12 +2202,12 @@
     "line": 3.5,
     "projection": 2.796,
     "l10_hit_rate": 0.5,
-    "edge": -0.201,
+    "edge": -0.0776,
     "odds": 148,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.2 SOG/g, 8.0 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2814,12 +2219,12 @@
     "line": 3.5,
     "projection": 3.072,
     "l10_hit_rate": 0.6,
-    "edge": -0.1222,
+    "edge": 0.021,
     "odds": 205,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.6 SOG/g, 8.5 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2831,12 +2236,12 @@
     "line": 3.5,
     "projection": 2.587,
     "l10_hit_rate": 0.2,
-    "edge": -0.2607,
+    "edge": -0.0274,
     "odds": 305,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 9.1 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2848,12 +2253,12 @@
     "line": 3.5,
     "projection": 2.237,
     "l10_hit_rate": 0.3,
-    "edge": -0.361,
+    "edge": -0.0809,
     "odds": 340,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.7 SOG/g, 9.6 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2865,12 +2270,12 @@
     "line": 3.5,
     "projection": 2.135,
     "l10_hit_rate": 0.0,
-    "edge": -0.3901,
+    "edge": -0.1121,
     "odds": 450,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.4 SOG/g, 7.7 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2882,12 +2287,12 @@
     "line": 2.5,
     "projection": 2.908,
     "l10_hit_rate": 0.4,
-    "edge": 0.1632,
+    "edge": 0.0369,
     "odds": -210,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 5.9 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2899,12 +2304,12 @@
     "line": 2.5,
     "projection": 3.431,
     "l10_hit_rate": 0.7,
-    "edge": 0.3725,
+    "edge": 0.0435,
     "odds": -210,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.4 SOG/g, 8.9 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2916,12 +2321,12 @@
     "line": 2.5,
     "projection": 2.796,
     "l10_hit_rate": 0.7,
-    "edge": 0.1186,
+    "edge": -0.0687,
     "odds": -168,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.2 SOG/g, 8.0 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2933,12 +2338,12 @@
     "line": 2.5,
     "projection": 3.072,
     "l10_hit_rate": 0.8,
-    "edge": 0.2289,
+    "edge": -0.0,
     "odds": -115,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.6 SOG/g, 8.5 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2950,12 +2355,12 @@
     "line": 2.5,
     "projection": 2.587,
     "l10_hit_rate": 0.4,
-    "edge": 0.035,
+    "edge": -0.109,
     "odds": 122,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 9.1 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2967,12 +2372,12 @@
     "line": 2.5,
     "projection": 2.237,
     "l10_hit_rate": 0.6,
-    "edge": -0.1054,
+    "edge": -0.023,
     "odds": 142,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.7 SOG/g, 9.6 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -2984,12 +2389,12 @@
     "line": 2.5,
     "projection": 2.135,
     "l10_hit_rate": 0.6,
-    "edge": -0.1461,
+    "edge": 0.0044,
     "odds": 172,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.4 SOG/g, 7.7 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -3001,12 +2406,12 @@
     "line": 2.5,
     "projection": 1.336,
     "l10_hit_rate": 0.2,
-    "edge": -0.4654,
+    "edge": -0.0416,
     "odds": 215,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.3 SOG/g, 4.5 SOG/60, #6 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -3018,12 +2423,12 @@
     "line": 2.5,
     "projection": 1.372,
     "l10_hit_rate": 0.2,
-    "edge": -0.4514,
+    "edge": -0.0235,
     "odds": 235,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.1 SOG/g, 3.5 SOG/60, #8 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -3035,12 +2440,12 @@
     "line": 2.5,
     "projection": 1.739,
     "l10_hit_rate": 0.3,
-    "edge": -0.3044,
+    "edge": 0.0511,
     "odds": 280,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.7 SOG/g, 4.2 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -3052,29 +2457,12 @@
     "line": 2.5,
     "projection": 1.686,
     "l10_hit_rate": 0.5,
-    "edge": -0.3255,
+    "edge": 0.0302,
     "odds": 320,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.2 SOG/g, 6.2 SOG/60, #8 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:22+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 21:30 EST",
-    "team": "VAN",
-    "matchup": "SEA @ VAN",
-    "player": "Brock Boeser",
-    "market": "player_points_alternate",
-    "line": 0.5,
-    "projection": 0.786,
-    "l10_hit_rate": 0.4,
-    "edge": 0.5722,
-    "odds": -230,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: points L10 4/10 below 7/10 or incomplete",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:37+00:00"
   },
   {
     "sport": "NHL",
@@ -3086,12 +2474,12 @@
     "line": 0.5,
     "projection": 0.715,
     "l10_hit_rate": 0.6,
-    "edge": 0.4308,
+    "edge": -0.3063,
     "odds": -205,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 6/10 below 7/10 or incomplete",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3103,12 +2491,12 @@
     "line": 0.5,
     "projection": 1.18,
     "l10_hit_rate": 0.7,
-    "edge": 1.3602,
+    "edge": -0.0542,
     "odds": -162,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: season points hit rate below 65% or unverified B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3120,12 +2508,12 @@
     "line": 0.5,
     "projection": 0.413,
     "l10_hit_rate": 0.3,
-    "edge": -0.1746,
+    "edge": -0.1084,
     "odds": -148,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 3/10 below 7/10 or incomplete",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3137,12 +2525,12 @@
     "line": 0.5,
     "projection": 1.262,
     "l10_hit_rate": 0.7,
-    "edge": 1.5239,
+    "edge": 0.0732,
     "odds": -146,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: B2B requires season points/game >= 0.90; B2B requires season TOI >= 19.00 min/game B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3154,12 +2542,12 @@
     "line": 0.5,
     "projection": 0.48,
     "l10_hit_rate": 0.2,
-    "edge": -0.0403,
+    "edge": -0.1449,
     "odds": -142,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: TOI below 16:30 or unverified",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3171,12 +2559,12 @@
     "line": 0.5,
     "projection": 0.682,
     "l10_hit_rate": 0.5,
-    "edge": 0.3641,
+    "edge": 0.0015,
     "odds": -142,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 5/10 below 7/10 or incomplete B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3188,12 +2576,12 @@
     "line": 0.5,
     "projection": 0.635,
     "l10_hit_rate": 0.6,
-    "edge": 0.2697,
+    "edge": -0.0962,
     "odds": -140,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 6/10 below 7/10 or incomplete B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3205,12 +2593,12 @@
     "line": 0.5,
     "projection": 0.621,
     "l10_hit_rate": 0.5,
-    "edge": 0.2422,
+    "edge": -0.1404,
     "odds": -132,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: no inferred PP1 or top-line usage",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3222,12 +2610,12 @@
     "line": 0.5,
     "projection": 0.699,
     "l10_hit_rate": 0.4,
-    "edge": 0.3972,
+    "edge": -0.0797,
     "odds": -118,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 4/10 below 7/10 or incomplete B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3239,12 +2627,12 @@
     "line": 0.5,
     "projection": 0.794,
     "l10_hit_rate": 0.6,
-    "edge": 0.5883,
+    "edge": 0.0691,
     "odds": -104,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 6/10 below 7/10 or incomplete B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3256,12 +2644,12 @@
     "line": 0.5,
     "projection": 0.435,
     "l10_hit_rate": 0.3,
-    "edge": -0.1308,
+    "edge": -0.1131,
     "odds": 134,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: TOI below 16:30 or unverified B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3273,12 +2661,12 @@
     "line": 1.5,
     "projection": 0.786,
     "l10_hit_rate": 0.0,
-    "edge": -0.4759,
+    "edge": -0.173,
     "odds": 220,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3290,12 +2678,12 @@
     "line": 1.5,
     "projection": 0.715,
     "l10_hit_rate": 0.3,
-    "edge": -0.5231,
+    "edge": -0.111,
     "odds": 255,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3307,12 +2695,12 @@
     "line": 1.5,
     "projection": 1.18,
     "l10_hit_rate": 0.2,
-    "edge": -0.2133,
+    "edge": -0.0705,
     "odds": 300,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: B2B requires season points/game >= 0.90; B2B requires season TOI >= 19.00 min/game; projection cushion below 0.35; projection cushion below 0.35; no positive raw...",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3324,12 +2712,12 @@
     "line": 1.5,
     "projection": 0.413,
     "l10_hit_rate": 0.1,
-    "edge": -0.7249,
+    "edge": -0.1059,
     "odds": 350,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3341,12 +2729,12 @@
     "line": 1.5,
     "projection": 1.262,
     "l10_hit_rate": 0.2,
-    "edge": -0.1587,
+    "edge": -0.1197,
     "odds": 350,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: B2B requires season points/game >= 0.90; B2B requires season TOI >= 19.00 min/game; projection cushion below 0.35; projection cushion below 0.35; no positive raw...",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3358,12 +2746,12 @@
     "line": 1.5,
     "projection": 0.48,
     "l10_hit_rate": 0.0,
-    "edge": -0.6801,
+    "edge": -0.1011,
     "odds": 360,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: TOI below 16:30 or unverified",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3375,12 +2763,12 @@
     "line": 1.5,
     "projection": 0.682,
     "l10_hit_rate": 0.0,
-    "edge": -0.5453,
+    "edge": -0.0997,
     "odds": 360,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: B2B requires season points/game >= 0.90; B2B requires season TOI >= 19.00 min/game; B2B player points/game unavailable or below 0.75; projection cushion below 0.35;...",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3392,12 +2780,12 @@
     "line": 1.5,
     "projection": 0.635,
     "l10_hit_rate": 0.0,
-    "edge": -0.5768,
+    "edge": -0.1272,
     "odds": 390,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: B2B requires season points/game >= 0.90; B2B player points/game unavailable or below 0.75; projection cushion below 0.35; projection cushion below 0.35; no positive...",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3409,12 +2797,12 @@
     "line": 1.5,
     "projection": 0.621,
     "l10_hit_rate": 0.1,
-    "edge": -0.5859,
+    "edge": -0.1048,
     "odds": 400,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: no inferred PP1 or top-line usage",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3426,12 +2814,12 @@
     "line": 1.5,
     "projection": 0.699,
     "l10_hit_rate": 0.1,
-    "edge": -0.5343,
-    "odds": 440,
+    "edge": -0.0605,
+    "odds": 430,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: B2B requires season points/game >= 0.90; B2B requires season TOI >= 19.00 min/game; projection cushion below 0.35; projection cushion below 0.35; no positive raw...",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3443,12 +2831,12 @@
     "line": 1.5,
     "projection": 0.794,
     "l10_hit_rate": 0.1,
-    "edge": -0.4706,
+    "edge": 0.0492,
     "odds": 520,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: B2B requires season points/game >= 0.90; projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3460,12 +2848,12 @@
     "line": 1.5,
     "projection": 0.435,
     "l10_hit_rate": 0.2,
-    "edge": -0.7103,
+    "edge": -0.0254,
     "odds": 800,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: TOI below 16:30 or unverified B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3477,12 +2865,12 @@
     "line": 2.5,
     "projection": 0.786,
     "l10_hit_rate": 0.0,
-    "edge": -0.6856,
+    "edge": -0.0181,
     "odds": 800,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3494,12 +2882,12 @@
     "line": 2.5,
     "projection": 0.715,
     "l10_hit_rate": 0.0,
-    "edge": -0.7138,
+    "edge": -0.0543,
     "odds": 870,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3511,12 +2899,12 @@
     "line": 2.5,
     "projection": 1.18,
     "l10_hit_rate": 0.2,
-    "edge": -0.528,
+    "edge": -0.0064,
     "odds": 1100,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: B2B requires season points/game >= 0.90; B2B requires season TOI >= 19.00 min/game; projection cushion below 0.35; projection cushion below 0.35; no positive raw...",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3528,12 +2916,12 @@
     "line": 2.5,
     "projection": 0.48,
     "l10_hit_rate": 0.0,
-    "edge": -0.8081,
+    "edge": -0.0072,
     "odds": 1200,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: TOI below 16:30 or unverified",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3545,12 +2933,12 @@
     "line": 2.5,
     "projection": 1.262,
     "l10_hit_rate": 0.2,
-    "edge": -0.4952,
+    "edge": 0.0,
     "odds": 1200,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: B2B requires season points/game >= 0.90; B2B requires season TOI >= 19.00 min/game; projection cushion below 0.35; projection cushion below 0.35; no positive raw...",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3562,12 +2950,12 @@
     "line": 2.5,
     "projection": 0.413,
     "l10_hit_rate": 0.0,
-    "edge": -0.8349,
+    "edge": -0.0482,
     "odds": 1300,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3579,12 +2967,12 @@
     "line": 2.5,
     "projection": 0.682,
     "l10_hit_rate": 0.0,
-    "edge": -0.7272,
+    "edge": 0.0462,
     "odds": 1300,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: B2B requires season points/game >= 0.90; B2B requires season TOI >= 19.00 min/game; B2B player points/game unavailable or below 0.75; projection cushion below 0.35;...",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3596,12 +2984,12 @@
     "line": 2.5,
     "projection": 0.621,
     "l10_hit_rate": 0.0,
-    "edge": -0.7516,
+    "edge": -0.0429,
     "odds": 1400,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: no inferred PP1 or top-line usage",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3613,12 +3001,12 @@
     "line": 2.5,
     "projection": 0.635,
     "l10_hit_rate": 0.0,
-    "edge": -0.7461,
+    "edge": -0.0154,
     "odds": 1400,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: B2B requires season points/game >= 0.90; B2B player points/game unavailable or below 0.75; projection cushion below 0.35; projection cushion below 0.35; no positive...",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3630,12 +3018,12 @@
     "line": 2.5,
     "projection": 0.699,
     "l10_hit_rate": 0.0,
-    "edge": -0.7206,
+    "edge": -0.0369,
     "odds": 1500,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: B2B requires season points/game >= 0.90; B2B requires season TOI >= 19.00 min/game; projection cushion below 0.35; projection cushion below 0.35; no positive raw...",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3647,12 +3035,12 @@
     "line": 2.5,
     "projection": 0.794,
     "l10_hit_rate": 0.1,
-    "edge": -0.6823,
+    "edge": -0.0029,
     "odds": 1700,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: B2B requires season points/game >= 0.90; projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3664,12 +3052,12 @@
     "line": 2.5,
     "projection": 0.435,
     "l10_hit_rate": 0.0,
-    "edge": -0.8262,
+    "edge": -0.0037,
     "odds": 3000,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: TOI below 16:30 or unverified B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3681,12 +3069,12 @@
     "line": 2.5,
     "projection": 1.952,
     "l10_hit_rate": 0.2,
-    "edge": -0.2193,
+    "edge": -0.1253,
     "odds": 130,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.9 SOG/g, 6.0 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3698,12 +3086,12 @@
     "line": 1.5,
     "projection": 1.603,
     "l10_hit_rate": 0.4,
-    "edge": 0.0685,
+    "edge": -0.1764,
     "odds": -160,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.2 SOG/g, 3.7 SOG/60, #6 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3715,12 +3103,12 @@
     "line": 1.5,
     "projection": 1.807,
     "l10_hit_rate": 0.6,
-    "edge": 0.2044,
+    "edge": -0.0398,
     "odds": -164,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.7 SOG/g, 6.8 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3732,12 +3120,12 @@
     "line": 2.5,
     "projection": 1.865,
     "l10_hit_rate": 0.2,
-    "edge": -0.2538,
+    "edge": -0.1694,
     "odds": 112,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 5.6 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3749,12 +3137,12 @@
     "line": 1.5,
     "projection": 1.655,
     "l10_hit_rate": 0.6,
-    "edge": 0.1036,
+    "edge": -0.0422,
     "odds": -154,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.7 SOG/g, 4.7 SOG/60, #5 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3766,12 +3154,12 @@
     "line": 1.5,
     "projection": 2.193,
     "l10_hit_rate": 0.6,
-    "edge": 0.4621,
+    "edge": -0.0261,
     "odds": -144,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.0 SOG/g, 6.9 SOG/60, #3 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3783,12 +3171,12 @@
     "line": 1.5,
     "projection": 1.598,
     "l10_hit_rate": 0.4,
-    "edge": 0.0656,
+    "edge": -0.1182,
     "odds": -140,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.5 SOG/g, 5.8 SOG/60, #5 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3800,12 +3188,12 @@
     "line": 2.5,
     "projection": 2.439,
     "l10_hit_rate": 0.4,
-    "edge": -0.0245,
+    "edge": -0.0049,
     "odds": 140,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 8.7 SOG/60, #1 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3817,12 +3205,12 @@
     "line": 1.5,
     "projection": 1.986,
     "l10_hit_rate": 0.6,
-    "edge": 0.3241,
-    "odds": -184,
+    "edge": -0.0329,
+    "odds": -198,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.9 SOG/g, 4.5 SOG/60, #6 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3834,12 +3222,12 @@
     "line": 1.5,
     "projection": 1.893,
     "l10_hit_rate": 0.7,
-    "edge": 0.2619,
+    "edge": -0.0828,
     "odds": -164,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 5.5 SOG/60, #4 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3851,12 +3239,12 @@
     "line": 2.5,
     "projection": 2.902,
     "l10_hit_rate": 0.6,
-    "edge": 0.161,
+    "edge": 0.1044,
     "odds": 144,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.1 SOG/g, 12.9 SOG/60, #2 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3868,12 +3256,12 @@
     "line": 3.5,
     "projection": 1.865,
     "l10_hit_rate": 0.1,
-    "edge": -0.467,
+    "edge": -0.1934,
     "odds": 280,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 5.6 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3885,12 +3273,12 @@
     "line": 3.5,
     "projection": 1.952,
     "l10_hit_rate": 0.1,
-    "edge": -0.4423,
+    "edge": -0.1135,
     "odds": 330,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.9 SOG/g, 6.0 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3902,12 +3290,12 @@
     "line": 3.5,
     "projection": 2.439,
     "l10_hit_rate": 0.3,
-    "edge": -0.3032,
+    "edge": 0.1257,
     "odds": 340,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 8.7 SOG/60, #1 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3919,12 +3307,12 @@
     "line": 3.5,
     "projection": 2.902,
     "l10_hit_rate": 0.5,
-    "edge": -0.1707,
+    "edge": 0.0635,
     "odds": 350,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.1 SOG/g, 12.9 SOG/60, #2 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3936,12 +3324,12 @@
     "line": 3.5,
     "projection": 1.986,
     "l10_hit_rate": 0.1,
-    "edge": -0.4325,
-    "odds": 410,
+    "edge": -0.1316,
+    "odds": 375,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.9 SOG/g, 4.5 SOG/60, #6 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3953,12 +3341,12 @@
     "line": 3.5,
     "projection": 1.893,
     "l10_hit_rate": 0.0,
-    "edge": -0.4592,
+    "edge": -0.0472,
     "odds": 470,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 5.5 SOG/60, #4 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3970,12 +3358,12 @@
     "line": 2.5,
     "projection": 1.865,
     "l10_hit_rate": 0.2,
-    "edge": -0.2538,
+    "edge": -0.1694,
     "odds": 112,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 5.6 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -3987,12 +3375,12 @@
     "line": 2.5,
     "projection": 1.952,
     "l10_hit_rate": 0.2,
-    "edge": -0.2193,
+    "edge": -0.1253,
     "odds": 130,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.9 SOG/g, 6.0 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -4004,12 +3392,12 @@
     "line": 2.5,
     "projection": 2.439,
     "l10_hit_rate": 0.4,
-    "edge": -0.0245,
+    "edge": -0.0049,
     "odds": 140,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 8.7 SOG/60, #1 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -4021,12 +3409,12 @@
     "line": 2.5,
     "projection": 2.902,
     "l10_hit_rate": 0.6,
-    "edge": 0.161,
+    "edge": 0.1044,
     "odds": 144,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.1 SOG/g, 12.9 SOG/60, #2 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -4038,12 +3426,12 @@
     "line": 2.5,
     "projection": 1.986,
     "l10_hit_rate": 0.5,
-    "edge": -0.2055,
-    "odds": 168,
+    "edge": -0.0253,
+    "odds": 154,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.9 SOG/g, 4.5 SOG/60, #6 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -4055,12 +3443,12 @@
     "line": 2.5,
     "projection": 1.603,
     "l10_hit_rate": 0.1,
-    "edge": -0.3589,
+    "edge": -0.0707,
     "odds": 195,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.2 SOG/g, 3.7 SOG/60, #6 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -4072,12 +3460,12 @@
     "line": 2.5,
     "projection": 1.807,
     "l10_hit_rate": 0.2,
-    "edge": -0.2773,
+    "edge": -0.1064,
     "odds": 195,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.7 SOG/g, 6.8 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -4089,12 +3477,12 @@
     "line": 2.5,
     "projection": 1.893,
     "l10_hit_rate": 0.2,
-    "edge": -0.2429,
+    "edge": -0.0861,
     "odds": 192,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 5.5 SOG/60, #4 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -4106,12 +3494,12 @@
     "line": 2.5,
     "projection": 1.655,
     "l10_hit_rate": 0.3,
-    "edge": -0.3379,
+    "edge": -0.0535,
     "odds": 198,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.7 SOG/g, 4.7 SOG/60, #5 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -4123,12 +3511,12 @@
     "line": 2.5,
     "projection": 2.193,
     "l10_hit_rate": 0.2,
-    "edge": -0.1227,
+    "edge": -0.0098,
     "odds": 215,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.0 SOG/g, 6.9 SOG/60, #3 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -4140,12 +3528,12 @@
     "line": 2.5,
     "projection": 1.598,
     "l10_hit_rate": 0.2,
-    "edge": -0.3606,
+    "edge": -0.1032,
     "odds": 220,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.5 SOG/g, 5.8 SOG/60, #5 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -4157,267 +3545,12 @@
     "line": 4.5,
     "projection": 1.865,
     "l10_hit_rate": 0.0,
-    "edge": -0.5854,
+    "edge": -0.0905,
     "odds": 630,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 5.6 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:42+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 21:30 EST",
-    "team": "VAN",
-    "matchup": "SEA @ VAN",
-    "player": "Brock Boeser",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 1.865,
-    "l10_hit_rate": 0.9,
-    "edge": 2.731,
-    "odds": -2000,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:06:42+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 21:30 EST",
-    "team": "VAN",
-    "matchup": "SEA @ VAN",
-    "player": "Liam Ohgren",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 1.952,
-    "l10_hit_rate": 1.0,
-    "edge": 2.9037,
-    "odds": -1450,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:06:42+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 21:30 EST",
-    "team": "SEA",
-    "matchup": "SEA @ VAN",
-    "player": "Jared McCann",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 2.439,
-    "l10_hit_rate": 1.0,
-    "edge": 3.8777,
-    "odds": -1450,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275 B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 21:30 EST",
-    "team": "SEA",
-    "matchup": "SEA @ VAN",
-    "player": "Bobby McMann",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 2.902,
-    "l10_hit_rate": 1.0,
-    "edge": 4.8049,
-    "odds": -1450,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275 B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 21:30 EST",
-    "team": "SEA",
-    "matchup": "SEA @ VAN",
-    "player": "Brandon Montour",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 1.986,
-    "l10_hit_rate": 0.7,
-    "edge": 2.9724,
-    "odds": -1050,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275 B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 21:30 EST",
-    "team": "VAN",
-    "matchup": "SEA @ VAN",
-    "player": "Linus Karlsson",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 1.807,
-    "l10_hit_rate": 0.8,
-    "edge": 2.6133,
-    "odds": -900,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:06:42+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 21:30 EST",
-    "team": "VAN",
-    "matchup": "SEA @ VAN",
-    "player": "Marco Rossi",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 1.603,
-    "l10_hit_rate": 0.5,
-    "edge": 2.2055,
-    "odds": -800,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:06:42+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 21:30 EST",
-    "team": "SEA",
-    "matchup": "SEA @ VAN",
-    "player": "Matty Beniers",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 1.893,
-    "l10_hit_rate": 0.9,
-    "edge": 2.7856,
-    "odds": -800,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275 B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 21:30 EST",
-    "team": "SEA",
-    "matchup": "SEA @ VAN",
-    "player": "Jordan Eberle",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 2.193,
-    "l10_hit_rate": 0.8,
-    "edge": 3.3863,
-    "odds": -750,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275 B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 21:30 EST",
-    "team": "SEA",
-    "matchup": "SEA @ VAN",
-    "player": "Vince Dunn",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 1.655,
-    "l10_hit_rate": 0.7,
-    "edge": 2.3107,
-    "odds": -750,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275 B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 21:30 EST",
-    "team": "VAN",
-    "matchup": "SEA @ VAN",
-    "player": "Jonathan Lekkerim\u00e4ki",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 1.598,
-    "l10_hit_rate": 0.9,
-    "edge": 2.1969,
-    "odds": -670,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:06:42+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 21:30 EST",
-    "team": "VAN",
-    "matchup": "SEA @ VAN",
-    "player": "Brock Boeser",
-    "market": "player_shots_on_goal_alternate",
-    "line": 1.5,
-    "projection": 1.865,
-    "l10_hit_rate": 0.6,
-    "edge": 0.2437,
-    "odds": -280,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:06:42+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 21:30 EST",
-    "team": "VAN",
-    "matchup": "SEA @ VAN",
-    "player": "Liam Ohgren",
-    "market": "player_shots_on_goal_alternate",
-    "line": 1.5,
-    "projection": 1.952,
-    "l10_hit_rate": 0.6,
-    "edge": 0.3012,
-    "odds": -240,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (1.9 SOG/g, 6.0 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:42+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 21:30 EST",
-    "team": "SEA",
-    "matchup": "SEA @ VAN",
-    "player": "Jared McCann",
-    "market": "player_shots_on_goal_alternate",
-    "line": 1.5,
-    "projection": 2.439,
-    "l10_hit_rate": 0.8,
-    "edge": 0.6259,
-    "odds": -225,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 8.7 SOG/60, #1 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 21:30 EST",
-    "team": "SEA",
-    "matchup": "SEA @ VAN",
-    "player": "Bobby McMann",
-    "market": "player_shots_on_goal_alternate",
-    "line": 1.5,
-    "projection": 2.902,
-    "l10_hit_rate": 0.6,
-    "edge": 0.935,
-    "odds": -225,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (3.1 SOG/g, 12.9 SOG/60, #2 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -4429,12 +3562,12 @@
     "line": 1.5,
     "projection": 1.986,
     "l10_hit_rate": 0.6,
-    "edge": 0.3241,
-    "odds": -184,
+    "edge": -0.0329,
+    "odds": -198,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.9 SOG/g, 4.5 SOG/60, #6 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -4446,12 +3579,12 @@
     "line": 1.5,
     "projection": 1.807,
     "l10_hit_rate": 0.6,
-    "edge": 0.2044,
+    "edge": -0.0398,
     "odds": -164,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.7 SOG/g, 6.8 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -4463,12 +3596,12 @@
     "line": 1.5,
     "projection": 1.893,
     "l10_hit_rate": 0.7,
-    "edge": 0.2619,
+    "edge": -0.0828,
     "odds": -164,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 5.5 SOG/60, #4 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -4480,12 +3613,12 @@
     "line": 1.5,
     "projection": 1.603,
     "l10_hit_rate": 0.4,
-    "edge": 0.0685,
+    "edge": -0.1764,
     "odds": -160,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.2 SOG/g, 3.7 SOG/60, #6 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -4497,12 +3630,12 @@
     "line": 1.5,
     "projection": 1.655,
     "l10_hit_rate": 0.6,
-    "edge": 0.1036,
+    "edge": -0.0422,
     "odds": -154,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.7 SOG/g, 4.7 SOG/60, #5 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -4514,12 +3647,12 @@
     "line": 1.5,
     "projection": 2.193,
     "l10_hit_rate": 0.6,
-    "edge": 0.4621,
+    "edge": -0.0261,
     "odds": -144,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.0 SOG/g, 6.9 SOG/60, #3 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:06:42+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -4531,29 +3664,12 @@
     "line": 1.5,
     "projection": 1.598,
     "l10_hit_rate": 0.4,
-    "edge": 0.0656,
+    "edge": -0.1182,
     "odds": -140,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.5 SOG/g, 5.8 SOG/60, #5 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:06:42+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 22:00 EST",
-    "team": "LAK",
-    "matchup": "TOR @ LAK",
-    "player": "Artemi Panarin",
-    "market": "player_points_alternate",
-    "line": 0.5,
-    "projection": 1.642,
-    "l10_hit_rate": 0.8,
-    "edge": 2.2848,
-    "odds": -310,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:45+00:00"
   },
   {
     "sport": "NHL",
@@ -4565,12 +3681,12 @@
     "line": 0.5,
     "projection": 1.404,
     "l10_hit_rate": 0.8,
-    "edge": 1.8082,
+    "edge": -0.0822,
     "odds": -220,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: season points hit rate below 65% or unverified",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -4582,12 +3698,12 @@
     "line": 0.5,
     "projection": 0.758,
     "l10_hit_rate": 0.3,
-    "edge": 0.5162,
+    "edge": -0.0728,
     "odds": -210,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 3/10 below 7/10 or incomplete B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -4599,12 +3715,12 @@
     "line": 0.5,
     "projection": 1.217,
     "l10_hit_rate": 0.7,
-    "edge": 1.4338,
+    "edge": -0.1143,
     "odds": -188,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: season points hit rate below 65% or unverified",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -4616,12 +3732,12 @@
     "line": 0.5,
     "projection": 0.443,
     "l10_hit_rate": 0.4,
-    "edge": -0.115,
+    "edge": -0.237,
     "odds": -138,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 4/10 below 7/10 or incomplete",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -4633,12 +3749,12 @@
     "line": 0.5,
     "projection": 0.575,
     "l10_hit_rate": 0.4,
-    "edge": 0.1503,
+    "edge": -0.0314,
     "odds": -138,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 4/10 below 7/10 or incomplete B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -4650,12 +3766,12 @@
     "line": 0.5,
     "projection": 0.868,
     "l10_hit_rate": 0.6,
-    "edge": 0.7354,
+    "edge": -0.0879,
     "odds": -136,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 6/10 below 7/10 or incomplete B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -4667,12 +3783,12 @@
     "line": 0.5,
     "projection": 0.61,
     "l10_hit_rate": 0.4,
-    "edge": 0.22,
+    "edge": -0.0553,
     "odds": -104,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 4/10 below 7/10 or incomplete",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -4684,12 +3800,12 @@
     "line": 0.5,
     "projection": 0.542,
     "l10_hit_rate": 0.4,
-    "edge": 0.0848,
+    "edge": 0.0251,
     "odds": -104,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 4/10 below 7/10 or incomplete B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -4701,12 +3817,12 @@
     "line": 0.5,
     "projection": 0.541,
     "l10_hit_rate": 0.3,
-    "edge": 0.0828,
+    "edge": -0.003,
     "odds": 104,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 3/10 below 7/10 or incomplete",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -4718,12 +3834,12 @@
     "line": 0.5,
     "projection": 0.53,
     "l10_hit_rate": 0.4,
-    "edge": 0.0609,
+    "edge": -0.1235,
     "odds": 104,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 4/10 below 7/10 or incomplete",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -4735,12 +3851,12 @@
     "line": 0.5,
     "projection": 0.531,
     "l10_hit_rate": 0.3,
-    "edge": 0.0626,
+    "edge": 0.0825,
     "odds": 126,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 3/10 below 7/10 or incomplete B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -4752,12 +3868,12 @@
     "line": 0.5,
     "projection": 0.46,
     "l10_hit_rate": 0.4,
-    "edge": -0.0799,
+    "edge": 0.0333,
     "odds": 120,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: TOI below 16:30 or unverified B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -4769,12 +3885,12 @@
     "line": 0.5,
     "projection": 0.53,
     "l10_hit_rate": 0.5,
-    "edge": 0.0597,
+    "edge": 0.0,
     "odds": 120,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: TOI below 16:30 or unverified B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -4786,12 +3902,12 @@
     "line": 0.5,
     "projection": 0.784,
     "l10_hit_rate": 0.7,
-    "edge": 0.5679,
+    "edge": 0.1597,
     "odds": 164,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: season points hit rate below 65% or unverified",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -4803,12 +3919,12 @@
     "line": 1.5,
     "projection": 1.642,
     "l10_hit_rate": 0.5,
-    "edge": 0.0949,
+    "edge": -0.0074,
     "odds": 164,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -4820,12 +3936,12 @@
     "line": 1.5,
     "projection": 1.404,
     "l10_hit_rate": 0.6,
-    "edge": -0.0639,
+    "edge": -0.0353,
     "odds": 235,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -4837,12 +3953,12 @@
     "line": 1.5,
     "projection": 0.758,
     "l10_hit_rate": 0.1,
-    "edge": -0.4946,
+    "edge": -0.0383,
     "odds": 240,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: B2B adjusted team projected goals unavailable or below 3.15; projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -4854,12 +3970,12 @@
     "line": 1.5,
     "projection": 1.217,
     "l10_hit_rate": 0.5,
-    "edge": -0.1887,
+    "edge": 0.026,
     "odds": 255,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -4871,12 +3987,12 @@
     "line": 1.5,
     "projection": 0.575,
     "l10_hit_rate": 0.1,
-    "edge": -0.6166,
+    "edge": -0.0932,
     "odds": 350,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: B2B adjusted team projected goals unavailable or below 3.15; B2B requires season points/game >= 0.90; B2B requires season TOI >= 19.00 min/game; B2B player points/game...",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -4888,12 +4004,12 @@
     "line": 1.5,
     "projection": 0.443,
     "l10_hit_rate": 0.1,
-    "edge": -0.705,
+    "edge": -0.0612,
     "odds": 390,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -4905,12 +4021,12 @@
     "line": 1.5,
     "projection": 0.868,
     "l10_hit_rate": 0.1,
-    "edge": -0.4215,
+    "edge": 0.0093,
     "odds": 400,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: B2B adjusted team projected goals unavailable or below 3.15; B2B requires season points/game >= 0.90; B2B requires season TOI >= 19.00 min/game; B2B player points/game...",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -4922,12 +4038,12 @@
     "line": 1.5,
     "projection": 0.61,
     "l10_hit_rate": 0.1,
-    "edge": -0.5933,
+    "edge": -0.0303,
     "odds": 500,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -4939,12 +4055,12 @@
     "line": 1.5,
     "projection": 0.542,
     "l10_hit_rate": 0.0,
-    "edge": -0.6384,
+    "edge": -0.045,
     "odds": 520,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: B2B adjusted team projected goals unavailable or below 3.15; B2B requires season points/game >= 0.90; B2B player points/game unavailable or below 0.75; projection...",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -4956,12 +4072,12 @@
     "line": 1.5,
     "projection": 0.541,
     "l10_hit_rate": 0.0,
-    "edge": -0.6391,
+    "edge": -0.0746,
     "odds": 560,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -4973,12 +4089,12 @@
     "line": 1.5,
     "projection": 0.53,
     "l10_hit_rate": 0.1,
-    "edge": -0.6464,
+    "edge": -0.0515,
     "odds": 560,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -4990,12 +4106,12 @@
     "line": 1.5,
     "projection": 0.46,
     "l10_hit_rate": 0.1,
-    "edge": -0.6933,
+    "edge": -0.0394,
     "odds": 630,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: TOI below 16:30 or unverified B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5007,12 +4123,12 @@
     "line": 1.5,
     "projection": 0.53,
     "l10_hit_rate": 0.2,
-    "edge": -0.6468,
+    "edge": 0.0448,
     "odds": 630,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: TOI below 16:30 or unverified B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5024,12 +4140,12 @@
     "line": 1.5,
     "projection": 0.531,
     "l10_hit_rate": 0.0,
-    "edge": -0.6458,
+    "edge": 0.0468,
     "odds": 680,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: B2B adjusted team projected goals unavailable or below 3.15; B2B requires season points/game >= 0.90; B2B requires season TOI >= 19.00 min/game; projection cushion...",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5041,12 +4157,12 @@
     "line": 1.5,
     "projection": 0.784,
     "l10_hit_rate": 0.0,
-    "edge": -0.4774,
+    "edge": 0.0154,
     "odds": 900,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5058,12 +4174,12 @@
     "line": 2.5,
     "projection": 1.642,
     "l10_hit_rate": 0.2,
-    "edge": -0.343,
+    "edge": 0.0199,
     "odds": 560,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5075,12 +4191,12 @@
     "line": 2.5,
     "projection": 1.404,
     "l10_hit_rate": 0.1,
-    "edge": -0.4384,
+    "edge": -0.0286,
     "odds": 830,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5092,12 +4208,12 @@
     "line": 2.5,
     "projection": 0.758,
     "l10_hit_rate": 0.0,
-    "edge": -0.6968,
+    "edge": 0.0132,
     "odds": 870,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: B2B adjusted team projected goals unavailable or below 3.15; projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5109,12 +4225,12 @@
     "line": 2.5,
     "projection": 1.217,
     "l10_hit_rate": 0.3,
-    "edge": -0.5132,
+    "edge": 0.0282,
     "odds": 900,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5126,12 +4242,12 @@
     "line": 2.5,
     "projection": 0.575,
     "l10_hit_rate": 0.0,
-    "edge": -0.7699,
+    "edge": -0.0069,
     "odds": 1300,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: B2B adjusted team projected goals unavailable or below 3.15; B2B requires season points/game >= 0.90; B2B requires season TOI >= 19.00 min/game; B2B player points/game...",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5143,12 +4259,12 @@
     "line": 2.5,
     "projection": 0.868,
     "l10_hit_rate": 0.1,
-    "edge": -0.6529,
+    "edge": 0.0216,
     "odds": 1300,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: B2B adjusted team projected goals unavailable or below 3.15; B2B requires season points/game >= 0.90; B2B requires season TOI >= 19.00 min/game; B2B player points/game...",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5160,12 +4276,12 @@
     "line": 2.5,
     "projection": 0.443,
     "l10_hit_rate": 0.1,
-    "edge": -0.823,
+    "edge": -0.0095,
     "odds": 1400,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5177,12 +4293,12 @@
     "line": 2.5,
     "projection": 0.61,
     "l10_hit_rate": 0.0,
-    "edge": -0.756,
+    "edge": -0.0101,
     "odds": 1700,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5194,12 +4310,12 @@
     "line": 2.5,
     "projection": 0.53,
     "l10_hit_rate": 0.0,
-    "edge": -0.7878,
+    "edge": -0.0193,
     "odds": 1800,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5211,12 +4327,12 @@
     "line": 2.5,
     "projection": 0.542,
     "l10_hit_rate": 0.0,
-    "edge": -0.783,
+    "edge": -0.0294,
     "odds": 1800,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: B2B adjusted team projected goals unavailable or below 3.15; B2B requires season points/game >= 0.90; B2B player points/game unavailable or below 0.75; projection...",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5228,12 +4344,12 @@
     "line": 2.5,
     "projection": 0.541,
     "l10_hit_rate": 0.0,
-    "edge": -0.7834,
+    "edge": -0.022,
     "odds": 2000,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5245,12 +4361,12 @@
     "line": 2.5,
     "projection": 0.53,
     "l10_hit_rate": 0.0,
-    "edge": -0.7881,
+    "edge": -0.0132,
     "odds": 2200,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: TOI below 16:30 or unverified B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5262,12 +4378,12 @@
     "line": 2.5,
     "projection": 0.46,
     "l10_hit_rate": 0.0,
-    "edge": -0.816,
+    "edge": 0.0053,
     "odds": 2200,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: TOI below 16:30 or unverified B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5279,12 +4395,12 @@
     "line": 2.5,
     "projection": 0.531,
     "l10_hit_rate": 0.0,
-    "edge": -0.7875,
+    "edge": 0.0177,
     "odds": 3000,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: B2B adjusted team projected goals unavailable or below 3.15; B2B requires season points/game >= 0.90; B2B requires season TOI >= 19.00 min/game; projection cushion...",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5296,12 +4412,12 @@
     "line": 2.5,
     "projection": 2.416,
     "l10_hit_rate": 0.7,
-    "edge": -0.0336,
+    "edge": -0.0146,
     "odds": 136,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.8 SOG/g, 9.8 SOG/60, #5 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5313,12 +4429,12 @@
     "line": 3.5,
     "projection": 3.74,
     "l10_hit_rate": 0.8,
-    "edge": 0.0685,
+    "edge": 0.0236,
     "odds": 136,
     "decision": "PLAY",
     "tier": "STRONG LEAN",
-    "reason": "Active (3/3 L3, 19:12 TOI, PP1, #2 shots) vs TOR / Play: 8/10 L10, +6.9% edge.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "reason": "Active (3/3 L3, 19:12 TOI, PP1, #2 shots) vs TOR / Play: 8/10 L10, +2.4% edge.",
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5330,12 +4446,12 @@
     "line": 2.5,
     "projection": 2.627,
     "l10_hit_rate": 0.4,
-    "edge": 0.051,
+    "edge": -0.0124,
     "odds": 132,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 6.5 SOG/60, #2 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5347,12 +4463,12 @@
     "line": 1.5,
     "projection": 1.942,
     "l10_hit_rate": 0.6,
-    "edge": 0.2949,
+    "edge": 0.0527,
     "odds": -132,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 7.5 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5364,12 +4480,12 @@
     "line": 1.5,
     "projection": 2.153,
     "l10_hit_rate": 0.6,
-    "edge": 0.4354,
+    "edge": -0.1531,
     "odds": -178,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.2 SOG/g, 6.2 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5381,12 +4497,12 @@
     "line": 3.5,
     "projection": 3.333,
     "l10_hit_rate": 0.2,
-    "edge": -0.0478,
+    "edge": -0.1171,
     "odds": 122,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 2/10 below 6/10 or incomplete",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5398,12 +4514,12 @@
     "line": 3.5,
     "projection": 2.995,
     "l10_hit_rate": 0.5,
-    "edge": -0.1442,
+    "edge": -0.0026,
     "odds": 125,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 5/10 below 6/10 or incomplete B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5415,12 +4531,12 @@
     "line": 2.5,
     "projection": 2.528,
     "l10_hit_rate": 0.5,
-    "edge": 0.0113,
+    "edge": 0.031,
     "odds": -132,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.3 SOG/g, 7.0 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5432,12 +4548,12 @@
     "line": 1.5,
     "projection": 1.894,
     "l10_hit_rate": 0.8,
-    "edge": 0.2628,
+    "edge": 0.1339,
     "odds": -178,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.7 SOG/g, 5.8 SOG/60, #4 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5449,12 +4565,12 @@
     "line": 1.5,
     "projection": 2.164,
     "l10_hit_rate": 0.6,
-    "edge": 0.4423,
+    "edge": 0.0316,
     "odds": -135,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.2 SOG/g, 8.4 SOG/60, #2 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5466,12 +4582,12 @@
     "line": 2.5,
     "projection": 2.194,
     "l10_hit_rate": 0.4,
-    "edge": -0.1223,
+    "edge": 0.0419,
     "odds": 150,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.2 SOG/g, 7.7 SOG/60, #3 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5483,12 +4599,12 @@
     "line": 1.5,
     "projection": 1.942,
     "l10_hit_rate": 0.5,
-    "edge": 0.2948,
+    "edge": 0.0886,
     "odds": -128,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.6 SOG/g, 5.7 SOG/60, #3 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5500,12 +4616,12 @@
     "line": 2.5,
     "projection": 3.333,
     "l10_hit_rate": 0.8,
-    "edge": 0.333,
+    "edge": -0.062,
     "odds": -210,
     "decision": "PLAY",
     "tier": "STRONG LEAN",
-    "reason": "Active (3/3 L3, 19:35 TOI, PP1, #1 shots) vs TOR / Play: 8/10 L10, +33.3% edge.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "reason": "Active (3/3 L3, 19:35 TOI, PP1, #1 shots) vs TOR / Play: 8/10 L10, -6.2% edge.",
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5517,12 +4633,12 @@
     "line": 2.5,
     "projection": 2.995,
     "l10_hit_rate": 0.6,
-    "edge": 0.1981,
+    "edge": -0.0575,
     "odds": -196,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: B2B adjusted team projected goals unavailable or below 3.15 B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5534,12 +4650,12 @@
     "line": 2.5,
     "projection": 3.74,
     "l10_hit_rate": 0.9,
-    "edge": 0.496,
+    "edge": 0.0051,
     "odds": -188,
     "decision": "PLAY",
     "tier": "TOP PRIORITY",
-    "reason": "Active (3/3 L3, 19:12 TOI, PP1, #2 shots) vs TOR / Play: 9/10 L10, +49.6% edge.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "reason": "Active (3/3 L3, 19:12 TOI, PP1, #2 shots) vs TOR / Play: 9/10 L10, +0.5% edge.",
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5551,12 +4667,12 @@
     "line": 2.5,
     "projection": 2.528,
     "l10_hit_rate": 0.5,
-    "edge": 0.0113,
+    "edge": 0.031,
     "odds": -132,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.3 SOG/g, 7.0 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5568,12 +4684,12 @@
     "line": 2.5,
     "projection": 2.229,
     "l10_hit_rate": 0.3,
-    "edge": -0.1086,
+    "edge": 0.0127,
     "odds": 125,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 5.2 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5585,12 +4701,12 @@
     "line": 2.5,
     "projection": 2.416,
     "l10_hit_rate": 0.7,
-    "edge": -0.0336,
+    "edge": -0.0146,
     "odds": 136,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.8 SOG/g, 9.8 SOG/60, #5 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5602,12 +4718,12 @@
     "line": 2.5,
     "projection": 2.627,
     "l10_hit_rate": 0.4,
-    "edge": 0.051,
+    "edge": -0.0124,
     "odds": 132,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 6.5 SOG/60, #2 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5619,12 +4735,12 @@
     "line": 2.5,
     "projection": 2.194,
     "l10_hit_rate": 0.4,
-    "edge": -0.1223,
+    "edge": 0.0419,
     "odds": 150,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.2 SOG/g, 7.7 SOG/60, #3 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5636,12 +4752,12 @@
     "line": 2.5,
     "projection": 2.153,
     "l10_hit_rate": 0.4,
-    "edge": -0.1388,
+    "edge": -0.06,
     "odds": 172,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.2 SOG/g, 6.2 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5653,12 +4769,12 @@
     "line": 2.5,
     "projection": 1.894,
     "l10_hit_rate": 0.1,
-    "edge": -0.2423,
+    "edge": -0.0088,
     "odds": 175,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.7 SOG/g, 5.8 SOG/60, #4 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5670,12 +4786,12 @@
     "line": 2.5,
     "projection": 1.942,
     "l10_hit_rate": 0.3,
-    "edge": -0.2231,
+    "edge": -0.0012,
     "odds": 235,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 7.5 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5687,12 +4803,12 @@
     "line": 2.5,
     "projection": 2.164,
     "l10_hit_rate": 0.6,
-    "edge": -0.1346,
+    "edge": 0.156,
     "odds": 235,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.2 SOG/g, 8.4 SOG/60, #2 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5704,12 +4820,12 @@
     "line": 2.5,
     "projection": 1.942,
     "l10_hit_rate": 0.2,
-    "edge": -0.2231,
+    "edge": 0.1143,
     "odds": 250,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.6 SOG/g, 5.7 SOG/60, #3 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5721,131 +4837,12 @@
     "line": 2.5,
     "projection": 1.098,
     "l10_hit_rate": 0.1,
-    "edge": -0.5608,
+    "edge": -0.0199,
     "odds": 365,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.0 SOG/g, 3.8 SOG/60, #8 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 22:00 EST",
-    "team": "LAK",
-    "matchup": "TOR @ LAK",
-    "player": "Alex Laferriere",
-    "market": "player_shots_on_goal_alternate",
-    "line": 1.5,
-    "projection": 3.333,
-    "l10_hit_rate": 1.0,
-    "edge": 1.2217,
-    "odds": -620,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:07:05+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 22:00 EST",
-    "team": "LAK",
-    "matchup": "TOR @ LAK",
-    "player": "Adrian Kempe",
-    "market": "player_shots_on_goal_alternate",
-    "line": 1.5,
-    "projection": 3.74,
-    "l10_hit_rate": 1.0,
-    "edge": 1.4933,
-    "odds": -590,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:07:05+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 22:00 EST",
-    "team": "TOR",
-    "matchup": "TOR @ LAK",
-    "player": "Auston Matthews",
-    "market": "player_shots_on_goal_alternate",
-    "line": 1.5,
-    "projection": 2.995,
-    "l10_hit_rate": 0.9,
-    "edge": 0.9968,
-    "odds": -590,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275 B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 22:00 EST",
-    "team": "LAK",
-    "matchup": "TOR @ LAK",
-    "player": "Artemi Panarin",
-    "market": "player_shots_on_goal_alternate",
-    "line": 1.5,
-    "projection": 2.528,
-    "l10_hit_rate": 0.6,
-    "edge": 0.6855,
-    "odds": -420,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:07:05+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 22:00 EST",
-    "team": "LAK",
-    "matchup": "TOR @ LAK",
-    "player": "Quinton Byfield",
-    "market": "player_shots_on_goal_alternate",
-    "line": 1.5,
-    "projection": 2.229,
-    "l10_hit_rate": 0.6,
-    "edge": 0.4857,
-    "odds": -250,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 5.2 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:07:05+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 22:00 EST",
-    "team": "LAK",
-    "matchup": "TOR @ LAK",
-    "player": "Kevin Fiala",
-    "market": "player_shots_on_goal_alternate",
-    "line": 1.5,
-    "projection": 2.416,
-    "l10_hit_rate": 0.8,
-    "edge": 0.6107,
-    "odds": -235,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.8 SOG/g, 9.8 SOG/60, #5 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:07:05+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 22:00 EST",
-    "team": "TOR",
-    "matchup": "TOR @ LAK",
-    "player": "Darren Raddysh",
-    "market": "player_shots_on_goal_alternate",
-    "line": 1.5,
-    "projection": 2.627,
-    "l10_hit_rate": 0.9,
-    "edge": 0.7516,
-    "odds": -235,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 6.5 SOG/60, #2 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5857,12 +4854,12 @@
     "line": 1.5,
     "projection": 2.194,
     "l10_hit_rate": 0.6,
-    "edge": 0.4628,
+    "edge": -0.0546,
     "odds": -215,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.2 SOG/g, 7.7 SOG/60, #3 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5874,12 +4871,12 @@
     "line": 1.5,
     "projection": 2.153,
     "l10_hit_rate": 0.6,
-    "edge": 0.4354,
+    "edge": -0.1531,
     "odds": -178,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.2 SOG/g, 6.2 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5891,12 +4888,12 @@
     "line": 1.5,
     "projection": 1.894,
     "l10_hit_rate": 0.8,
-    "edge": 0.2628,
+    "edge": 0.1339,
     "odds": -178,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.7 SOG/g, 5.8 SOG/60, #4 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5908,12 +4905,12 @@
     "line": 1.5,
     "projection": 2.164,
     "l10_hit_rate": 0.6,
-    "edge": 0.4423,
+    "edge": 0.0316,
     "odds": -135,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.2 SOG/g, 8.4 SOG/60, #2 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5925,12 +4922,12 @@
     "line": 1.5,
     "projection": 1.942,
     "l10_hit_rate": 0.6,
-    "edge": 0.2949,
+    "edge": 0.0527,
     "odds": -132,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 7.5 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5942,12 +4939,12 @@
     "line": 1.5,
     "projection": 1.942,
     "l10_hit_rate": 0.5,
-    "edge": 0.2948,
+    "edge": 0.0886,
     "odds": -128,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.6 SOG/g, 5.7 SOG/60, #3 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5959,12 +4956,12 @@
     "line": 1.5,
     "projection": 1.098,
     "l10_hit_rate": 0.1,
-    "edge": -0.2681,
+    "edge": -0.1131,
     "odds": 120,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.0 SOG/g, 3.8 SOG/60, #8 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5976,12 +4973,12 @@
     "line": 5.5,
     "projection": 3.333,
     "l10_hit_rate": 0.1,
-    "edge": -0.3941,
+    "edge": -0.0128,
     "odds": 500,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 1/10 below 6/10 or incomplete",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -5993,12 +4990,12 @@
     "line": 5.5,
     "projection": 2.995,
     "l10_hit_rate": 0.1,
-    "edge": -0.4554,
+    "edge": -0.0608,
     "odds": 550,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 1/10 below 6/10 or incomplete B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -6010,182 +5007,12 @@
     "line": 5.5,
     "projection": 3.74,
     "l10_hit_rate": 0.1,
-    "edge": -0.32,
+    "edge": -0.0113,
     "odds": 600,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 1/10 below 6/10 or incomplete",
-    "updated_at": "2026-12-30T21:07:05+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 22:00 EST",
-    "team": "LAK",
-    "matchup": "TOR @ LAK",
-    "player": "Kevin Fiala",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 2.416,
-    "l10_hit_rate": 0.9,
-    "edge": 3.8322,
-    "odds": -1500,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:07:05+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 22:00 EST",
-    "team": "LAK",
-    "matchup": "TOR @ LAK",
-    "player": "Quinton Byfield",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 2.229,
-    "l10_hit_rate": 0.7,
-    "edge": 3.4571,
-    "odds": -1600,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:07:05+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 22:00 EST",
-    "team": "TOR",
-    "matchup": "TOR @ LAK",
-    "player": "Darren Raddysh",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 2.627,
-    "l10_hit_rate": 1.0,
-    "edge": 4.2549,
-    "odds": -1300,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275 B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 22:00 EST",
-    "team": "TOR",
-    "matchup": "TOR @ LAK",
-    "player": "William Nylander",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 2.194,
-    "l10_hit_rate": 0.9,
-    "edge": 3.3883,
-    "odds": -1100,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275 B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 22:00 EST",
-    "team": "TOR",
-    "matchup": "TOR @ LAK",
-    "player": "Kirill Marchenko",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 1.894,
-    "l10_hit_rate": 0.8,
-    "edge": 2.7883,
-    "odds": -1000,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275 B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 22:00 EST",
-    "team": "LAK",
-    "matchup": "TOR @ LAK",
-    "player": "Brandt Clarke",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 2.153,
-    "l10_hit_rate": 1.0,
-    "edge": 3.3061,
-    "odds": -900,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:07:05+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 22:00 EST",
-    "team": "TOR",
-    "matchup": "TOR @ LAK",
-    "player": "John Tavares",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 2.164,
-    "l10_hit_rate": 0.9,
-    "edge": 3.327,
-    "odds": -670,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275 B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 22:00 EST",
-    "team": "LAK",
-    "matchup": "TOR @ LAK",
-    "player": "Trevor Moore",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 1.942,
-    "l10_hit_rate": 0.8,
-    "edge": 2.8846,
-    "odds": -620,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275",
-    "updated_at": "2026-12-30T21:07:05+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 22:00 EST",
-    "team": "TOR",
-    "matchup": "TOR @ LAK",
-    "player": "Jack Roslovic",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 1.942,
-    "l10_hit_rate": 0.8,
-    "edge": 2.8844,
-    "odds": -620,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275 B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2026-12-30 22:00 EST",
-    "team": "TOR",
-    "matchup": "TOR @ LAK",
-    "player": "Gavin McKenna",
-    "market": "player_shots_on_goal_alternate",
-    "line": 0.5,
-    "projection": 1.098,
-    "l10_hit_rate": 0.8,
-    "edge": 1.1958,
-    "odds": -405,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: odds worse than -275 B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -6197,12 +5024,12 @@
     "line": 3.5,
     "projection": 3.333,
     "l10_hit_rate": 0.2,
-    "edge": -0.0478,
+    "edge": -0.1171,
     "odds": 122,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 2/10 below 6/10 or incomplete",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -6214,12 +5041,12 @@
     "line": 3.5,
     "projection": 2.995,
     "l10_hit_rate": 0.5,
-    "edge": -0.1442,
+    "edge": -0.0026,
     "odds": 125,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 5/10 below 6/10 or incomplete B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -6231,12 +5058,12 @@
     "line": 3.5,
     "projection": 3.74,
     "l10_hit_rate": 0.8,
-    "edge": 0.0685,
+    "edge": 0.0236,
     "odds": 136,
     "decision": "PLAY",
     "tier": "STRONG LEAN",
-    "reason": "Active (3/3 L3, 19:12 TOI, PP1, #2 shots) vs TOR / Play: 8/10 L10, +6.9% edge.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "reason": "Active (3/3 L3, 19:12 TOI, PP1, #2 shots) vs TOR / Play: 8/10 L10, +2.4% edge.",
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -6248,12 +5075,12 @@
     "line": 3.5,
     "projection": 2.528,
     "l10_hit_rate": 0.2,
-    "edge": -0.2777,
+    "edge": -0.0615,
     "odds": 188,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.3 SOG/g, 7.0 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -6265,12 +5092,12 @@
     "line": 3.5,
     "projection": 2.229,
     "l10_hit_rate": 0.1,
-    "edge": -0.3633,
+    "edge": -0.0183,
     "odds": 305,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 5.2 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -6282,12 +5109,12 @@
     "line": 3.5,
     "projection": 2.627,
     "l10_hit_rate": 0.1,
-    "edge": -0.2493,
+    "edge": -0.0288,
     "odds": 320,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 6.5 SOG/60, #2 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -6299,12 +5126,12 @@
     "line": 3.5,
     "projection": 2.416,
     "l10_hit_rate": 0.3,
-    "edge": -0.3097,
+    "edge": 0.0,
     "odds": 340,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.8 SOG/g, 9.8 SOG/60, #5 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -6316,12 +5143,12 @@
     "line": 3.5,
     "projection": 2.194,
     "l10_hit_rate": 0.2,
-    "edge": -0.3731,
+    "edge": 0.0408,
     "odds": 365,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.2 SOG/g, 7.7 SOG/60, #3 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -6333,12 +5160,12 @@
     "line": 3.5,
     "projection": 2.153,
     "l10_hit_rate": 0.1,
-    "edge": -0.3848,
+    "edge": -0.066,
     "odds": 415,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.2 SOG/g, 6.2 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -6350,12 +5177,12 @@
     "line": 3.5,
     "projection": 1.894,
     "l10_hit_rate": 0.0,
-    "edge": -0.4588,
+    "edge": -0.0274,
     "odds": 430,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.7 SOG/g, 5.8 SOG/60, #4 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -6367,12 +5194,12 @@
     "line": 4.5,
     "projection": 3.333,
     "l10_hit_rate": 0.2,
-    "edge": -0.2594,
+    "edge": -0.0176,
     "odds": 265,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 2/10 below 6/10 or incomplete",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -6384,12 +5211,12 @@
     "line": 4.5,
     "projection": 2.995,
     "l10_hit_rate": 0.3,
-    "edge": -0.3344,
+    "edge": -0.0647,
     "odds": 265,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 3/10 below 6/10 or incomplete B2B caution.",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -6401,12 +5228,12 @@
     "line": 4.5,
     "projection": 3.74,
     "l10_hit_rate": 0.2,
-    "edge": -0.1689,
+    "edge": -0.0132,
     "odds": 300,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 2/10 below 6/10 or incomplete",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -6418,12 +5245,12 @@
     "line": 4.5,
     "projection": 2.528,
     "l10_hit_rate": 0.1,
-    "edge": -0.4382,
+    "edge": -0.0532,
     "odds": 410,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.3 SOG/g, 7.0 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   },
   {
     "sport": "NHL",
@@ -6435,11 +5262,11 @@
     "line": 4.5,
     "projection": 2.229,
     "l10_hit_rate": 0.1,
-    "edge": -0.5048,
+    "edge": -0.0227,
     "odds": 630,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 5.2 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2026-12-30T21:07:05+00:00"
+    "updated_at": "2026-12-30T21:18:52+00:00"
   }
 ]
