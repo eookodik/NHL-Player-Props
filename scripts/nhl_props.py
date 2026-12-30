@@ -204,6 +204,51 @@ def _implied_probability(price: Any) -> Optional[float]:
     return 1.0 / decimal if decimal else None
 
 
+def _composite_score(row: Mapping[str, Any]) -> Optional[float]:
+    """Rank existing projections without changing their probability model."""
+    probability = _finite_number(row.get("model_probability"))
+    edge = _finite_number(row.get("edge"))
+    implied = _implied_probability(row.get("american_odds"))
+    if probability is None or not 0 <= probability <= 1 or edge is None or implied is None:
+        return None
+    toi = _finite_number(row.get("average_toi_minutes"))
+    rate = _finite_number(row.get("sog_per_60"))
+    if rate is None:
+        rate = _finite_number(row.get("season_average"))
+        scale = 9.5 / 3.2 if "shots_on_goal" in str(row.get("market") or "") else 10
+        rate = rate * scale if rate is not None else None
+    defense = _finite_number(row.get("defense_factor"))
+    usage = row.get("pp1_status")
+    # Missing optional context contributes the neutral midpoint, not a veto.
+    toi_score = 50 + 50 * math.tanh((toi - 16.5) / 5) if toi is not None else 50
+    rate_score = 50 + 50 * math.tanh((rate - 9.5) / 6) if rate is not None else 50
+    usage_score = {"PP1": 85, "top line": 75, "depth": 35}.get(usage, 50)
+    matchup_score = 50 + 50 * math.tanh((defense - 1) / .15) if defense is not None else 50
+    role_score = .3 * toi_score + .25 * rate_score + .25 * usage_score + .2 * matchup_score
+    edge_score = 50 + 50 * math.tanh(edge)
+    price_score = 50 + 50 * math.tanh((probability - implied) * 5)
+    return .4 * probability * 100 + .25 * edge_score + .2 * role_score + .15 * price_score
+
+
+def _driver_reason(row: Mapping[str, Any]) -> str:
+    usage = {"PP1": "PP1 usage", "top line": "Top line usage",
+             "depth": "Depth role"}.get(row.get("pp1_status"), "Usage context unavailable")
+    market = str(row.get("market") or "")
+    shots = "shots_on_goal" in market
+    rate = _finite_number(row.get("sog_per_60") if shots else row.get("season_average"))
+    if shots and rate is None:
+        rate = _finite_number(row.get("season_average"))
+        threshold = 3.2
+    else:
+        threshold = 9.5 if shots else .95
+    driver = "shot volume" if shots else "scoring rate"
+    if rate is None:
+        return f"{usage}; {driver} data unavailable for evaluation"
+    descriptor = "strong" if rate >= threshold else "modest"
+    verb = "supports" if rate >= threshold else "tempers"
+    return f"{usage}; {descriptor} {driver} {verb} projection"
+
+
 def _season_for_date(game_date: date) -> int:
     start_year = game_date.year if game_date.month >= 7 else game_date.year - 1
     return int(f"{start_year}{start_year + 1}")
@@ -1318,6 +1363,7 @@ class NHLPropsPipeline:
                     "average_toi_minutes": round(season_average_toi, 2) if season_average_toi is not None else "",
                     "recent_toi_minutes": round(average_toi, 2) if average_toi is not None else "",
                     "position_group": position,
+                    "defense_factor": defense_factor,
                     "game_environment": (
                         team_context[team_abbrev]["goalsAgainstPerGame"]
                         + team_context[opponent]["goalsAgainstPerGame"]
@@ -1385,6 +1431,7 @@ class NHLPropsPipeline:
         count = self.participation_counts.get(player_id)
         if not exclusion and (count is None or count < 1):
             reasons.append("Inactive / 0 games skated L3" if count == 0 else "participation unverified")
+        row["available_for_individual"] = not reasons
         toi_values = [_toi_minutes(log) for log in logs[:10]]
         toi = (sum(v for v in toi_values if v is not None) / len(toi_values)
                if toi_values and all(v is not None for v in toi_values) else None)
@@ -1409,6 +1456,8 @@ class NHLPropsPipeline:
             for pid, (group, _) in skaters.items() if group == position
         ) < TOP_LINE_SIZE[position])
         usage = "PP1" if pp1 else "top line" if top_line else "depth"
+        row["inferred_top_line"] = top_line
+        row["inferred_pp1"] = pp1
         if market == "player_points" and not (pp1 or top_line):
             reasons.append("no inferred PP1 or top-line usage")
         home = team_context.get(row["home_team"], {})
@@ -1844,35 +1893,39 @@ class NHLPropsPipeline:
 
     @staticmethod
     def _qualifying_plays(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
-        best_by_player_stat: dict[tuple[str, str], dict[str, Any]] = {}
+        candidates = []
         for row in rows:
-            if (
-                row.get("recommendation") not in ("TOP PRIORITY", "STRONG LEAN")
-                or row.get("gate_reason")
-                or row.get("tier") == "PARLAY_ONLY"
-                or ("american_odds" in row and not _over_price_allowed(
-                    str(row.get("market") or ""), row["american_odds"]))
-            ):
+            probability = _finite_number(row.get("model_probability"))
+            score = _composite_score(row)
+            if (row.get("available_for_individual") is not True
+                    or not row.get("player_id") or probability is None or score is None):
                 continue
-            key = (
-                str(row.get("player_id") or ""),
-                str(row.get("market") or "").removesuffix("_alternate"),
-            )
-            previous = best_by_player_stat.get(key)
-            if previous is None or (
-                float(row.get("edge") or 0),
-                float(row.get("cushion") or 0),
-            ) > (
-                float(previous.get("edge") or 0),
-                float(previous.get("cushion") or 0),
-            ):
-                best_by_player_stat[key] = row
-        plays = list(best_by_player_stat.values())
-        return sorted(
-            plays,
-            key=lambda row: _parse_utc(row.get("puck_drop"))
-            or datetime.max.replace(tzinfo=timezone.utc),
-        )
+            total = _finite_number(row.get("projected_total"))
+            if probability >= .75 and score >= 75:
+                tier = "TOP PRIORITY"
+            elif (.70 <= probability < .75 and score >= 68
+                  and row.get("position_group") in ("F", "D")
+                  and (row.get("inferred_pp1") is True or row.get("inferred_top_line") is True)
+                  and total is not None and total >= 5.65):
+                tier = "STRONG LEAN"
+            else:
+                continue
+            candidates.append({**row, "tier": tier, "composite_score": score,
+                               "reason": _driver_reason(row)})
+        candidates.sort(key=lambda row: (row["composite_score"], row["model_probability"],
+                                         row["edge"]), reverse=True)
+        selected = []
+        seen: set[str] = set()
+        counts = {"TOP PRIORITY": 0, "STRONG LEAN": 0}
+        for tier, limit in (("TOP PRIORITY", 8), ("STRONG LEAN", 6)):
+            for row in candidates:
+                player_id = str(row["player_id"])
+                if row["tier"] != tier or player_id in seen or counts[tier] >= limit:
+                    continue
+                selected.append(row)
+                seen.add(player_id)
+                counts[tier] += 1
+        return selected
 
 
 def _write_report(path: Path, target: date, result: RunResult, odds_configured: bool) -> None:
@@ -1885,28 +1938,25 @@ def _write_report(path: Path, target: date, result: RunResult, odds_configured: 
                 "player_assists": "Ast"}.get(market, market)
         return f"O{float(row['point']):g} {stat}"
 
-    def table(rows: list[dict[str, Any]], ticket: bool = False) -> list[str]:
-        output = (["| Start ET | Team (Matchup) | Player | Pick | Odds |",
-                   "|---|---|---|---|---|"] if ticket else
-                  ["| Start ET | Team (Matchup) | Player | Pick / Odds | Proj / L10 | Decision | Reason |",
-                   "|---|---|---|---|---|---|---|"])
-        for row in sorted(rows, key=_row_start):
+    def table(rows: list[dict[str, Any]]) -> list[str]:
+        output = ["| ET | Team (Game) | Player | Pick / Odds | Proj / L10 | Win % | Mkt % | Edge | Decision | Reason |",
+                  "|---|---|---|---|---|---|---|---|---|---|"]
+        for row in rows:
             start = _parse_utc(row.get("puck_drop"))
             time = start.astimezone(EASTERN).strftime("%I:%M %p").lstrip("0") if start else "N/A"
             team = f"{row.get('team') or 'UNKNOWN'} ({row.get('away_team') or '?'} @ {row.get('home_team') or '?'})"
             prefix = [time, team, row["player"]]
             odds = f"{row['american_odds']:+}"
-            if ticket:
-                columns = prefix + [prop_name(row), odds]
-            else:
-                projection = _finite_number(row.get("model_projection"))
-                projection_text = f"{projection:.2f}" if projection is not None else "N/A"
-                l10 = row.get("l10_hit_rate")
-                hit_text = f"{round(l10 * 10)}/10 L10" if l10 is not None else "N/A L10"
-                decision = row.get("tier") if row.get("tier") == "PARLAY_ONLY" else row.get("decision", "PLAY")
-                columns = prefix + [f"{prop_name(row)} ({odds})",
-                                    f"{projection_text} | {hit_text}", decision,
-                                    _concise_reason(row.get("reason") or "Blocked: evidence unavailable")]
+            projection = _finite_number(row.get("model_projection"))
+            projection_text = f"{projection:.2f}" if projection is not None else "N/A"
+            l10 = _finite_number(row.get("l10_hit_rate"))
+            hit_text = f"{round(l10 * 10)}/10" if l10 is not None else "N/A"
+            market_probability = _finite_number(row.get("market_probability"))
+            market_text = f"{market_probability:.1%}" if market_probability is not None else "N/A"
+            columns = prefix + [f"{prop_name(row)} ({odds})", f"{projection_text} / {hit_text}",
+                                f"{math.floor(row['model_probability'] * 1000) / 10:.1f}%", market_text,
+                                f"{row['edge']:+.1%}",
+                                f"{row['tier']} ({row['composite_score']:.1f})", row["reason"]]
             output.append("| " + " | ".join(cell(column) for column in columns) + " |")
         return output
 
@@ -1919,42 +1969,14 @@ def _write_report(path: Path, target: date, result: RunResult, odds_configured: 
         f"{result.lines_added}; final grades recorded: {result.graded}.",
         "",
     ]
-    lines.extend(["## Zero-Overlap NHL Player Prop Parlays", ""])
-    for index, title in enumerate(("4-Leg Core", "5-Leg Matchup", "6-Leg Max Payout")):
-        ticket = result.tickets[index] if index < len(result.tickets) else []
-        if index == 0 and ticket and len(ticket) < 4:
-            title = f"{len(ticket)}-Leg Fallback"
-        lines.extend([f"### {title}", ""])
-        if ticket:
-            combined_decimal = math.prod(float(row.get("decimal_odds") or 1) for row in ticket)
-            combined_probability = math.prod(float(row.get("model_probability") or 0) for row in ticket)
-            lines.append(
-                f"Listed combined decimal odds: {combined_decimal:.2f}; illustrative "
-                f"independent-leg hit estimate: {combined_probability:.1%}."
-            )
-            lines.append("")
-            lines.extend(table(ticket, ticket=True))
-            lines.append("")
-        else:
-            lines.extend(["Not available: insufficient eligible, non-overlapping players.", ""])
-    lines.append(
-        "Each player appears on at most one ticket; each ticket has at most two players "
-        "per team. Hit estimates are Laplace-smoothed historical hit rates, not "
-        "projection-derived probabilities. Combined estimates assume independence; "
-        "same-game legs can be correlated."
-    )
-    lines.extend(["", "## Top Individual NHL Player Prop Plays", ""])
-    if result.recommendations:
-        lines.extend(table(result.recommendations))
+    for tier, heading in (("TOP PRIORITY", "TOP PRIORITY Props (75.0%+ Win %)"),
+                          ("STRONG LEAN", "STRONG LEAN Props (70.0%–74.9% Win % — Selective)")):
+        lines.extend([f"## {heading}", ""])
+        rows = [row for row in result.recommendations if row.get("tier") == tier]
+        lines.extend(table(rows))
         lines.append("")
-    else:
-        lines.extend(["No qualifying individual plays for this run.", ""])
-    lines.extend(["## Every Evaluated Prop", ""])
-    if result.evaluated_props:
-        lines.extend(table(result.evaluated_props))
-        lines.append("")
-    else:
-        lines.extend(["No offered props evaluated.", ""])
+        if not rows:
+            lines.extend(["No qualifying props.", ""])
     lines.extend(["## Live Odds & API Credit Audit", ""])
     lines.append(
         f"- Odds API key configured: **{'yes' if odds_configured else 'no'}**; live odds requests bypass cache."
@@ -1974,12 +1996,13 @@ def _write_report(path: Path, target: date, result: RunResult, odds_configured: 
     lines.extend([
         "- Structured JSON only: official NHL schedules, rosters, game-center and player game logs; no HTML scraping or ESPN injury dependency.",
         "- Availability: official active roster/scratches, >=1 of the team's last 3 games skated, and an active Odds API prop. PP1/top-line usage is inferred, not confirmed. Starting goalies are not evaluated.",
-        "- Points O0.5: >=7/10 L10, >=65% season hits, >=16:30 TOI, inferred PP1 or top line. SOG: Top-2 team SOG/game or SOG/60, >=3.2 L10 SOG/g, >=9.5 SOG/60, >=6/10 L10, >=16:30 TOI.",
-        "- Projected game total must reach 5.65. B2B and parlay experience safeguards remain; the projection cushion applies to points and assists only.",
-        "- Points alternates -200 through -275 are PARLAY_ONLY; all odds worse than -275 are PASS. Points O0.5 and SOG shorter than -210 require -215..-275 and >=8/10 L10, parlay only.",
-        "- Tables use Eastern start order. Unknown identities remain PASS with UNKNOWN team, never an inferred affiliation.",
+        "- Win % is the Laplace-smoothed historical hit rate, not a projection-derived probability. Mkt % is no-vig when both sides are available; Edge is projection vs. line.",
+        "- Composite: win probability 40%, projection edge 25%, usage and defensive context 20%, and price value 15%. Optional missing context is neutral.",
+        "- This new ranking has not been validated against historical tracker results.",
+        "- Strong leans require inferred PP1 or top-line usage and projected game total >=5.65; this is a standings-based proxy, not a sportsbook total.",
+        "- Ranked by composite, with one prop per player across both tiers. Legacy gates remain in the full JSON and parlay calculations.",
         "- daily_slate.json includes every evaluated Over quote, including blocked and unmodeled players. Quotes remain archived for official final-game grading.",
-        "- GitHub Markdown controls table layout: seven compact columns reduce width but cannot guarantee no horizontal scrolling or two rendered lines on every mobile viewport.",
+        "- GitHub controls table layout; narrow screens may scroll.",
     ])
     if result.warnings:
         lines.extend(f"- {warning}" for warning in result.warnings)

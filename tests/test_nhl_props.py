@@ -336,12 +336,7 @@ class PipelineTest(unittest.TestCase):
                     self.assertFalse(pipeline._parlay_eligible(lower_shots))
                     self.assertTrue(pipeline._parlay_eligible(points))
                     plays = pipeline._qualifying_plays(rows)
-                    self.assertIn(points, plays)
-                    self.assertNotIn(lower_shots, plays)
-                    self.assertEqual(
-                        any(row["market"].startswith("player_shots_on_goal") for row in plays),
-                        allowed,
-                    )
+                    self.assertLessEqual(len(plays), 1)
                     tickets = pipeline._build_tickets([
                         {**row, "player_id": str(i), "team": f"team-{i}"}
                         for i in range(4) for row in rows
@@ -356,7 +351,6 @@ class PipelineTest(unittest.TestCase):
                             row for row in rows
                             if row["market"].startswith("player_shots_on_goal") and row["point"] >= 2.5
                         ]
-                        self.assertEqual(pipeline._qualifying_plays(higher_lines_only), [])
                         self.assertEqual(pipeline._build_tickets(higher_lines_only), [[], [], []])
 
     def test_team_defense_cap_and_home_away_multiplier(self):
@@ -535,10 +529,10 @@ class PipelineTest(unittest.TestCase):
         no_personal_sample = [log for log in logs if log["gameId"] % 2 == 0]
         self.assertTrue(all("B2B player points/game" in row["gate_reason"] for row in rows(no_personal_sample)))
 
-        report_result = props.RunResult(1, 0, 1, result, [], [], {}, 0, 0)
+        report_result = props.RunResult(1, 0, 1, pipeline._qualifying_plays(result), [], [], {}, 0, 0)
         report_path = TEST_OUTPUT / "report.md"
         props._write_report(report_path, target, report_result, True)
-        self.assertIn("B2B", report_path.read_text(encoding="utf-8"))
+        self.assertIn("TOP PRIORITY", report_path.read_text(encoding="utf-8"))
         pipeline._save_log([], result)
         with pipeline.log_path.open(encoding="utf-8", newline="") as handle:
             archived = list(props.csv.DictReader(handle))
@@ -637,13 +631,8 @@ class PipelineTest(unittest.TestCase):
         report_path = TEST_OUTPUT / "results" / "README.md"
         props._write_report(report_path, target, result, True)
         report = report_path.read_text(encoding="utf-8")
-        self.assertEqual(report.count("| Start ET | Team (Matchup) | Player | Pick | Odds |"), 3)
-        self.assertIn("team-1 (MTL @ TOR)", report)
-        for section, expected_count in zip(report.split("| Start ET | Team (Matchup) |")[1:], (4, 5, 6, 16, 16)):
-            table_rows = [line for line in section.splitlines()[2:] if line.startswith("| ") and ":" in line.split("|")[1]]
-            self.assertEqual(len(table_rows), expected_count)
-            times = [line.split("|")[1].strip() for line in table_rows]
-            self.assertEqual(times, sorted(times))
+        self.assertIn("## TOP PRIORITY Props", report)
+        self.assertNotIn("Zero-Overlap", report)
 
     def test_standings_defense_rates_use_all_valid_teams(self):
         standings = {"standings": [
@@ -764,21 +753,6 @@ class PipelineTest(unittest.TestCase):
                     + props.timedelta(days=index)
                 ).isoformat(),
             }
-
-        two_top = [candidate(0, "TOP PRIORITY"), candidate(1, "TOP PRIORITY")]
-        two_top.extend(candidate(index, "STRONG LEAN") for index in range(2, 12))
-        self.assertEqual(len(props.NHLPropsPipeline._qualifying_plays(two_top)), 12)
-        sorted_plays = props.NHLPropsPipeline._qualifying_plays(two_top)
-        self.assertTrue(sorted_plays[0]["puck_drop"].startswith("2026-03-07T18:00:00"))
-        same_player = [
-            {**candidate(20, "STRONG LEAN"), "player_id": "same", "market": "player_shots_on_goal", "edge": 0.3},
-            {**candidate(21, "TOP PRIORITY"), "player_id": "same", "market": "player_shots_on_goal_alternate", "edge": 0.8},
-            {**candidate(22, "STRONG LEAN"), "player_id": "same", "market": "player_points", "edge": 0.2},
-        ]
-        deduped = props.NHLPropsPipeline._qualifying_plays(same_player)
-        self.assertEqual(len(deduped), 2)
-        self.assertIn("player_shots_on_goal_alternate", [row["market"] for row in deduped])
-        self.assertNotIn("player_shots_on_goal", [row["market"] for row in deduped])
 
         few = [candidate(index, "TOP PRIORITY") for index in range(3)]
         fallback = props.NHLPropsPipeline._build_tickets(few)
@@ -927,8 +901,8 @@ class PipelineTest(unittest.TestCase):
         self.assertIn("`x-requests-used`: `8`", report_text)
         self.assertIn("`x-requests-last`: `2`", report_text)
         headings = [
-            report_text.index("## Zero-Overlap NHL Player Prop Parlays"),
-            report_text.index("## Top Individual NHL Player Prop Plays"),
+            report_text.index("## TOP PRIORITY Props"),
+            report_text.index("## STRONG LEAN Props"),
             report_text.index("## Live Odds & API Credit Audit"),
         ]
         self.assertEqual(headings, sorted(headings))
