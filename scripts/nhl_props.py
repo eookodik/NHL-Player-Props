@@ -449,7 +449,8 @@ def _parse_odds_outcomes(
                 if point is None or point < 0:
                     continue
                 price = _finite_number(outcome.get("price"))
-                if side not in ("Over", "Under") or not name or not _american_to_decimal(price):
+                if (side not in ("Over", "Under") or not name
+                        or not _american_to_decimal(price) or price < -220):
                     continue
                 grouped[(name, market, point)][side].append({
                     "book": bookmaker_name,
@@ -1270,21 +1271,13 @@ class NHLPropsPipeline:
             adjusted_projection = projection * defense_factor * HOME_AWAY_MULTIPLIER[home_away]
             for side in ("Over",):
                 prices = sides[side]
-                other_prices = sides["Under"]
                 if not prices:
                     continue
-                market_prob: Optional[float] = None
-                if other_prices:
-                    median_implied = sorted(_implied_probability(p["price"]) for p in prices)
-                    other_implied = sorted(_implied_probability(p["price"]) for p in other_prices)
-                    median_side = median_implied[len(median_implied) // 2]
-                    median_other = other_implied[len(other_implied) // 2]
-                    if median_side is not None and median_other is not None:
-                        market_prob = median_side / (median_side + median_other)
                 model_prob, sample = _empirical_probability(values, point, side)
                 best = max(prices, key=lambda p: p["decimal"])
+                market_prob = _implied_probability(best["price"])
                 cushion = adjusted_projection - point
-                edge = cushion / point if point > 0 else 0.0
+                edge = model_prob - market_prob
                 canonical_market = market.removesuffix("_alternate")
                 minimum_cushion = (
                     CUSHION_MINIMUMS["shots_strong"]
@@ -1333,7 +1326,7 @@ class NHLPropsPipeline:
                     label = label or "STRONG LEAN"
                 elif not label:
                     gate_reasons.append(f"projection cushion below {minimum_cushion:g}")
-                if not is_sog and edge <= 0:
+                if not is_sog and cushion <= 0:
                     gate_reasons.append("no positive raw projection edge")
                 rows.append({
                     "date": target.isoformat(),
@@ -1384,7 +1377,7 @@ class NHLPropsPipeline:
                     "pp_toi_raw": "",
                     "cushion": round(cushion, 3),
                     "model_probability": round(model_prob, 4),
-                    "market_probability": round(market_prob, 4) if market_prob is not None else "",
+                    "market_probability": round(market_prob, 4),
                     "edge": round(edge, 4),
                     "recommendation": label if not gate_reasons else "gated",
                     "gate_reason": "; ".join(gate_reasons),
@@ -1432,6 +1425,7 @@ class NHLPropsPipeline:
         if not exclusion and (count is None or count < 1):
             reasons.append("Inactive / 0 games skated L3" if count == 0 else "participation unverified")
         row["available_for_individual"] = not reasons
+        row["availability_note"] = "; ".join(reasons)
         toi_values = [_toi_minutes(log) for log in logs[:10]]
         toi = (sum(v for v in toi_values if v is not None) / len(toi_values)
                if toi_values and all(v is not None for v in toi_values) else None)
@@ -1789,6 +1783,7 @@ class NHLPropsPipeline:
                 "puck_drop": game["startTimeUTC"], "puck_drop_et": _eastern_display(game["startTimeUTC"]),
                 "market": market, "point": point, "side": "Over",
                 "american_odds": best["price"], "decimal_odds": best["decimal"],
+                "market_probability": round(_implied_probability(best["price"]), 4),
                 "model_projection": None, "l10_hit_rate": None, "edge": None,
                 "decision": "PASS", "tier": "PASS", "recommendation": "gated",
                 "gate_reason": reason, "reason": _concise_reason("Blocked: " + reason),
@@ -1897,21 +1892,19 @@ class NHLPropsPipeline:
         for row in rows:
             probability = _finite_number(row.get("model_probability"))
             score = _composite_score(row)
-            if (row.get("available_for_individual") is not True
-                    or not row.get("player_id") or probability is None or score is None):
+            if not row.get("player_id") or probability is None or score is None:
                 continue
-            total = _finite_number(row.get("projected_total"))
-            if probability >= .75 and score >= 75:
+            if probability >= .75:
                 tier = "TOP PRIORITY"
-            elif (.70 <= probability < .75 and score >= 68
-                  and row.get("position_group") in ("F", "D")
-                  and (row.get("inferred_pp1") is True or row.get("inferred_top_line") is True)
-                  and total is not None and total >= 5.65):
+            elif .70 <= probability < .75:
                 tier = "STRONG LEAN"
             else:
                 continue
+            reason = _driver_reason(row)
+            if row.get("availability_note"):
+                reason += f"; availability: {row['availability_note']}"
             candidates.append({**row, "tier": tier, "composite_score": score,
-                               "reason": _driver_reason(row)})
+                               "reason": _concise_reason(reason)})
         candidates.sort(key=lambda row: (row["composite_score"], row["model_probability"],
                                          row["edge"]), reverse=True)
         selected = []
@@ -1982,7 +1975,7 @@ def _write_report(path: Path, target: date, result: RunResult, odds_configured: 
         f"- Odds API key configured: **{'yes' if odds_configured else 'no'}**; live odds requests bypass cache."
     )
     lines.append("- Odds markets are restricted to FanDuel prices, exact permitted keys, and `regions=us`.")
-    lines.append("- Over-only alternate lines are eligible; without an Under quote, no-vig market probability is unavailable rather than a reason to drop the Over.")
+    lines.append("- Main and alternate quotes worse than -220 are excluded; Over-only alternate lines are eligible.")
     lines.append("- Automatic slate selection prioritizes any games today, including already-started games; otherwise it searches official schedule weeks up to 400 days and fails without overwriting outputs if no slate is found.")
     lines.append("- Latest Odds API response headers:")
     for name in ("x-requests-remaining", "x-requests-used", "x-requests-last"):
@@ -1996,11 +1989,10 @@ def _write_report(path: Path, target: date, result: RunResult, odds_configured: 
     lines.extend([
         "- Structured JSON only: official NHL schedules, rosters, game-center and player game logs; no HTML scraping or ESPN injury dependency.",
         "- Availability: official active roster/scratches, >=1 of the team's last 3 games skated, and an active Odds API prop. PP1/top-line usage is inferred, not confirmed. Starting goalies are not evaluated.",
-        "- Win % is the Laplace-smoothed historical hit rate, not a projection-derived probability. Mkt % is no-vig when both sides are available; Edge is projection vs. line.",
-        "- Composite: win probability 40%, projection edge 25%, usage and defensive context 20%, and price value 15%. Optional missing context is neutral.",
+        "- Win % is the Laplace-smoothed historical hit rate, not a projection-derived probability. Mkt % is the selected quote's implied probability; Edge is Win % minus Mkt %.",
+        "- Composite: win probability 40%, probability edge 25%, usage and defensive context 20%, and price value 15%. Optional missing context is neutral.",
         "- This new ranking has not been validated against historical tracker results.",
-        "- Strong leans require inferred PP1 or top-line usage and projected game total >=5.65; this is a standings-based proxy, not a sportsbook total.",
-        "- Ranked by composite, with one prop per player across both tiers. Legacy gates remain in the full JSON and parlay calculations.",
+        "- Ranked by composite without individual PLAY/PASS gates, with one prop per player across both tiers. Legacy gates remain in the full JSON and parlay calculations.",
         "- daily_slate.json includes every evaluated Over quote, including blocked and unmodeled players. Quotes remain archived for official final-game grading.",
         "- GitHub controls table layout; narrow screens may scroll.",
     ])

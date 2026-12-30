@@ -142,7 +142,7 @@ class AvailabilityTest(unittest.TestCase):
             reason = self.pipeline._participation_reason(3, "TOR", TARGET, GAME)
         self.assertIn("without a state", reason)
 
-    def test_end_to_end_excludes_from_both_outputs_and_audits(self):
+    def test_end_to_end_reports_availability_without_ranking_veto(self):
         event = {
             "id": "event", "home_team": "Toronto Maple Leafs", "away_team": "Montreal Canadiens",
             "commence_time": GAME["startTimeUTC"],
@@ -162,7 +162,9 @@ class AvailabilityTest(unittest.TestCase):
              patch("nhl_props._is_unstarted", return_value=True):
             result = self.pipeline.run(TARGET)
         self.assertEqual({row["player"] for row in result.recommendations},
-                         {"Active Player", "Second Player"})
+                         {"Active Player", "Second Player", "Injured Player"})
+        injured = next(row for row in result.recommendations if row["player"] == "Injured Player")
+        self.assertIn("availability: official status IR", injured["reason"])
         self.assertEqual({row["player"] for ticket in result.tickets for row in ticket},
                          {"Active Player", "Second Player"})
         excluded = {item["player"]: item["reason"] for item in result.availability_exclusions}

@@ -252,6 +252,8 @@ class PipelineTest(unittest.TestCase):
         by_market = {(row["market"], row["point"]): row for row in rows}
         expected = (0.60 * 3.7 + 0.40 * 4.0) * 1.03
         self.assertAlmostEqual(by_market[("player_shots_on_goal", 3.5)]["model_projection"], expected, places=3)
+        self.assertAlmostEqual(by_market[("player_shots_on_goal", 3.5)]["market_probability"],
+                               120 / 220, places=4)
         self.assertEqual(by_market[("player_shots_on_goal", 3.5)]["recommendation"], "gated")
         self.assertEqual(by_market[("player_shots_on_goal_alternate", 2.5)]["recommendation"], "gated")
         self.assertIn("TOI below 16:30",
@@ -262,15 +264,16 @@ class PipelineTest(unittest.TestCase):
             by_market[("player_shots_on_goal_alternate", 2.5)]["pp_toi_per_game_minutes"],
             "",
         )
-        self.assertEqual(by_market[("player_shots_on_goal_alternate", 2.5)]["market_probability"], "")
+        self.assertAlmostEqual(by_market[("player_shots_on_goal_alternate", 2.5)]["market_probability"],
+                               180 / 280, places=4)
         self.assertIn(
             "offered SOG line below 2.5",
             by_market[("player_shots_on_goal_alternate", 1.5)]["gate_reason"],
         )
         self.assertAlmostEqual(
             by_market[("player_shots_on_goal_alternate", 2.5)]["edge"],
-            (expected - 2.5) / 2.5,
-            places=3,
+            by_market[("player_shots_on_goal_alternate", 2.5)]["model_probability"] - 180 / 280,
+            places=4,
         )
         self.assertTrue(all(row["sportsbook"] == "FanDuel" for row in rows))
         self.assertEqual(props._position_group("LW"), "F")
