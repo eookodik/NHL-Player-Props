@@ -6,7 +6,7 @@ Conservative research output only; not a betting instruction. Official NHL games
 
 | ET | Team (Game) | Player | Pick / Odds | Proj / L10 | Win % | Mkt % | Edge | Decision | Reason |
 |---|---|---|---|---|---|---|---|---|---|
-| 10:00 PM | TOR (TOR @ LAK) | Kirill Marchenko | O1.5 SOG (-178) | 1.89 / 8/10 | 77.4% | 64.0% | +13.4% | TOP PRIORITY (68.0) | PP1 usage; modest shot volume tempers projection |
+| 10:00 PM | TOR (TOR @ LAK) | Kirill Marchenko | O1.5 SOG (-176) | 1.89 / 8/10 | 77.4% | 63.8% | +13.7% | TOP PRIORITY (68.1) | PP1 usage; modest shot volume tempers projection |
 
 ## STRONG LEAN Props (70.0%–74.9% Win % — Selective)
 
@@ -22,8 +22,8 @@ Conservative research output only; not a betting instruction. Official NHL games
 - Main and alternate quotes worse than -220 are excluded; Over-only alternate lines are eligible.
 - Automatic slate selection prioritizes any games today, including already-started games; otherwise it searches official schedule weeks up to 400 days and fails without overwriting outputs if no slate is found.
 - Latest Odds API response headers:
-  - `x-requests-remaining`: `12091`
-  - `x-requests-used`: `7909`
+  - `x-requests-remaining`: `12055`
+  - `x-requests-used`: `7945`
   - `x-requests-last`: `3`
 - Availability exclusions (offered players; injury, inactivity, or unverifiable data):
   - None recorded.
