@@ -37,13 +37,13 @@ team rank in power-play points (game logs, falling back to `club-stats`);
 is a confirmed deployment. Scratch lists may not be posted before collection.
 Opposing starting goalies, GSAx and shot suppression are not evaluated.
 
-## Qualification and market discipline
+## Projection and legacy market discipline
 
-Every offered Over remains in the evaluated output, even when player identity,
+Every offered Over remains in the JSON output, even when player identity,
 logs, availability or price fails. Unknown identities use `UNKNOWN` team with
 the full official matchup and cannot qualify. No fuzzy name matching.
 
-All props require average TOI >=16:30 over the last ten games and a projected
+The legacy PLAY/PASS decisions and parlay candidates require average TOI >=16:30 over the last ten games and a projected
 game total >=5.65.
 
 For **O0.5 points**:
@@ -79,16 +79,25 @@ points/game >=0.75. Missing splits block confirmed B2Bs.
 
 ## Outputs and parlays
 
-`results/README.md` shows every evaluated quote in this seven-column format:
+`results/README.md` shows only the two ranked individual tiers. TOP PRIORITY
+requires Win % >=75% and composite >=75, capped at eight. STRONG LEAN requires
+70% <= Win % <75%, composite >=68, inferred PP1 or top-line usage and a
+projected game total >=5.65, capped at six. Players appear only once across
+both tiers. Verified availability is required; other legacy binary gates do not
+veto individual selections. Win % is the existing Laplace-smoothed historical
+hit probability, not a projection-derived probability.
 
-`Start ET | Team (Matchup) | Player | Pick / Odds | Proj / L10 | Decision | Reason`
+The composite is 40% Win %, 25% projection edge, 20% role/rate/defensive
+context and 15% odds value. Edge is scaled as `50 + 50*tanh(edge)`; price is
+`50 + 50*tanh(5*(win_probability - quoted_implied_probability))`, so expensive
+prices are penalized continuously. The role component weights TOI, shot/point
+rate, inferred usage and the existing defensive multiplier 30/25/25/20;
+missing optional context contributes 50. No goalie-specific data is available.
+This new ranking has not been validated against historical tracker performance.
 
-Examples: `7:00 PM`, `EDM (EDM @ WSH)`, `O0.5 Pts (-145)`, `1.38 | 8/10 L10`.
-All tables sort by actual start timestamp, not formatted time or ranking.
-Reasons state the first decisive block or active usage, L10 and edge.
-They use one logical text line capped at 180 characters; GitHub controls wrapping. **Seven columns
-cannot guarantee zero horizontal scrolling or at most two rendered lines
-on every phone in GitHub Markdown.**
+Tables retain projection and L10 and add Win %, no-vig market probability when
+available, and projection edge. Reasons are concise drivers. GitHub controls
+table layout; zero scrolling cannot be guaranteed on every screen.
 
 `results/daily_slate.json` is a chronologically sorted array of every evaluated
 quote with `sport`, `start_et`, `team`, `matchup`, `player`, `market`, `line`,
