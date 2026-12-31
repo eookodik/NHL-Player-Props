@@ -1,19 +1,20 @@
 # NHL Player Props — 2026-12-30
 
-Conservative research output only; not a betting instruction. Official NHL games: 5; locked games: 1; exact Odds API fixtures: 4; archived quote snapshots added: 310; final grades recorded: 0.
+Conservative research output only; not a betting instruction. Official NHL games: 5; locked games: 5; exact Odds API fixtures: 0; archived quote snapshots added: 0; final grades recorded: 72.
 
 ## TOP PRIORITY Props (75.0%+ Win %)
 
 | ET | Team (Game) | Player | Pick / Odds | Proj / L10 | Win % | Mkt % | Edge | Decision | Reason |
 |---|---|---|---|---|---|---|---|---|---|
-| 10:00 PM | TOR (TOR @ LAK) | Kirill Marchenko | O1.5 SOG (-176) | 1.89 / 8/10 | 77.4% | 63.8% | +13.7% | TOP PRIORITY (68.1) | PP1 usage; modest shot volume tempers projection |
+
+No qualifying props.
 
 ## STRONG LEAN Props (70.0%–74.9% Win % — Selective)
 
 | ET | Team (Game) | Player | Pick / Odds | Proj / L10 | Win % | Mkt % | Edge | Decision | Reason |
 |---|---|---|---|---|---|---|---|---|---|
-| 7:30 PM | EDM (EDM @ BOS) | Leon Draisaitl | O2.5 SOG (-210) | 3.43 / 7/10 | 72.0% | 67.7% | +4.3% | STRONG LEAN (65.0) | PP1 usage; modest shot volume tempers projection |
-| 7:30 PM | BOS (EDM @ BOS) | David Pastrnak | O2.5 SOG (-210) | 2.91 / 4/10 | 71.4% | 67.7% | +3.7% | STRONG LEAN (62.5) | PP1 usage; modest shot volume tempers projection |
+
+No qualifying props.
 
 ## Live Odds & API Credit Audit
 
@@ -22,9 +23,9 @@ Conservative research output only; not a betting instruction. Official NHL games
 - Main and alternate quotes worse than -220 are excluded; Over-only alternate lines are eligible.
 - Automatic slate selection prioritizes any games today, including already-started games; otherwise it searches official schedule weeks up to 400 days and fails without overwriting outputs if no slate is found.
 - Latest Odds API response headers:
-  - `x-requests-remaining`: `12055`
-  - `x-requests-used`: `7945`
-  - `x-requests-last`: `3`
+  - `x-requests-remaining`: `not returned`
+  - `x-requests-used`: `not returned`
+  - `x-requests-last`: `not returned`
 - Availability exclusions (offered players; injury, inactivity, or unverifiable data):
   - None recorded.
 - Structured JSON only: official NHL schedules, rosters, game-center and player game logs; no HTML scraping or ESPN injury dependency.
