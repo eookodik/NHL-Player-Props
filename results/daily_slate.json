@@ -2,6 +2,23 @@
   {
     "sport": "NHL",
     "start_et": "2027-01-01 14:00 EST",
+    "team": "NSH",
+    "matchup": "FLA @ NSH",
+    "player": "Filip Forsberg",
+    "market": "player_points_alternate",
+    "line": 0.5,
+    "projection": 0.988,
+    "l10_hit_rate": 0.7,
+    "edge": 0.0268,
+    "odds": -220,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: heavy favorite requires -215..-275 and >=8/10 L10",
+    "updated_at": "2027-01-01T16:30:51+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 14:00 EST",
     "team": "FLA",
     "matchup": "FLA @ NSH",
     "player": "Matthew Tkachuk",
@@ -14,7 +31,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 6/10 below 7/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -26,12 +43,12 @@
     "line": 0.5,
     "projection": 0.848,
     "l10_hit_rate": 1.0,
-    "edge": 0.0472,
-    "odds": -188,
+    "edge": 0.0401,
+    "odds": -194,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -43,12 +60,12 @@
     "line": 0.5,
     "projection": 0.881,
     "l10_hit_rate": 0.8,
-    "edge": -0.0288,
-    "odds": -184,
+    "edge": -0.0313,
+    "odds": -186,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: season points hit rate below 65% or unverified",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -60,12 +77,12 @@
     "line": 0.5,
     "projection": 0.8,
     "l10_hit_rate": 0.7,
-    "edge": 0.1031,
-    "odds": -174,
+    "edge": 0.114,
+    "odds": -166,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -77,12 +94,12 @@
     "line": 0.5,
     "projection": 0.881,
     "l10_hit_rate": 0.7,
-    "edge": -0.0609,
-    "odds": -172,
+    "edge": -0.0526,
+    "odds": -166,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: season points hit rate below 65% or unverified",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -94,12 +111,12 @@
     "line": 0.5,
     "projection": 0.758,
     "l10_hit_rate": 0.5,
-    "edge": -0.0022,
-    "odds": -164,
+    "edge": 0.0066,
+    "odds": -158,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 5/10 below 7/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -111,12 +128,12 @@
     "line": 0.5,
     "projection": 0.798,
     "l10_hit_rate": 0.5,
-    "edge": 0.0066,
-    "odds": -158,
+    "edge": 0.0323,
+    "odds": -142,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 5/10 below 7/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -128,12 +145,12 @@
     "line": 0.5,
     "projection": 0.761,
     "l10_hit_rate": 0.7,
-    "edge": 0.076,
-    "odds": -108,
+    "edge": 0.0604,
+    "odds": -115,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: season points hit rate below 65% or unverified",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -145,12 +162,12 @@
     "line": 0.5,
     "projection": 0.829,
     "l10_hit_rate": 0.8,
-    "edge": 0.1569,
-    "odds": -104,
+    "edge": 0.1362,
+    "odds": -113,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -162,12 +179,12 @@
     "line": 0.5,
     "projection": 0.627,
     "l10_hit_rate": 0.4,
-    "edge": 0.0132,
-    "odds": 116,
+    "edge": -0.0092,
+    "odds": 106,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 4/10 below 7/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -179,12 +196,12 @@
     "line": 0.5,
     "projection": 0.519,
     "l10_hit_rate": 0.5,
-    "edge": 0.069,
-    "odds": 132,
+    "edge": 0.0652,
+    "odds": 130,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: TOI below 16:30 or unverified",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -196,12 +213,12 @@
     "line": 1.5,
     "projection": 0.988,
     "l10_hit_rate": 0.2,
-    "edge": -0.0079,
-    "odds": 215,
+    "edge": 0.0065,
+    "odds": 230,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -213,12 +230,12 @@
     "line": 1.5,
     "projection": 1.104,
     "l10_hit_rate": 0.4,
-    "edge": -0.0191,
-    "odds": 240,
+    "edge": -0.0235,
+    "odds": 235,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -230,12 +247,12 @@
     "line": 1.5,
     "projection": 0.848,
     "l10_hit_rate": 0.2,
-    "edge": -0.074,
-    "odds": 265,
+    "edge": -0.0778,
+    "odds": 260,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -247,29 +264,12 @@
     "line": 1.5,
     "projection": 0.881,
     "l10_hit_rate": 0.2,
-    "edge": -0.0251,
-    "odds": 280,
+    "edge": -0.0216,
+    "odds": 285,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:45+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 14:00 EST",
-    "team": "NSH",
-    "matchup": "FLA @ NSH",
-    "player": "Steven Stamkos",
-    "market": "player_points_alternate",
-    "line": 1.5,
-    "projection": 0.8,
-    "l10_hit_rate": 0.2,
-    "edge": -0.0183,
-    "odds": 290,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -281,12 +281,29 @@
     "line": 1.5,
     "projection": 0.758,
     "l10_hit_rate": 0.3,
-    "edge": 0.0357,
-    "odds": 300,
+    "edge": 0.0418,
+    "odds": 310,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 14:00 EST",
+    "team": "NSH",
+    "matchup": "FLA @ NSH",
+    "player": "Steven Stamkos",
+    "market": "player_points_alternate",
+    "line": 1.5,
+    "projection": 0.8,
+    "l10_hit_rate": 0.2,
+    "edge": -0.0058,
+    "odds": 310,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -298,12 +315,12 @@
     "line": 1.5,
     "projection": 0.881,
     "l10_hit_rate": 0.2,
-    "edge": 0.0293,
-    "odds": 330,
+    "edge": 0.0238,
+    "odds": 320,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -315,29 +332,12 @@
     "line": 1.5,
     "projection": 0.798,
     "l10_hit_rate": 0.2,
-    "edge": 0.0108,
-    "odds": 340,
+    "edge": 0.0253,
+    "odds": 370,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:45+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 14:00 EST",
-    "team": "FLA",
-    "matchup": "FLA @ NSH",
-    "player": "Carter Verhaeghe",
-    "market": "player_points_alternate",
-    "line": 1.5,
-    "projection": 0.761,
-    "l10_hit_rate": 0.2,
-    "edge": 0.0181,
-    "odds": 480,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -349,12 +349,29 @@
     "line": 1.5,
     "projection": 0.829,
     "l10_hit_rate": 0.1,
-    "edge": 0.0238,
-    "odds": 500,
+    "edge": 0.015,
+    "odds": 470,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 14:00 EST",
+    "team": "FLA",
+    "matchup": "FLA @ NSH",
+    "player": "Carter Verhaeghe",
+    "market": "player_points_alternate",
+    "line": 1.5,
+    "projection": 0.761,
+    "l10_hit_rate": 0.2,
+    "edge": 0.015,
+    "odds": 470,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -366,12 +383,12 @@
     "line": 1.5,
     "projection": 0.627,
     "l10_hit_rate": 0.1,
-    "edge": 0.0,
-    "odds": 600,
+    "edge": -0.0087,
+    "odds": 560,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -388,7 +405,211 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: TOI below 16:30 or unverified",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 14:00 EST",
+    "team": "NSH",
+    "matchup": "FLA @ NSH",
+    "player": "Filip Forsberg",
+    "market": "player_points_alternate",
+    "line": 2.5,
+    "projection": 0.988,
+    "l10_hit_rate": 0.0,
+    "edge": -0.0397,
+    "odds": 800,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
+    "updated_at": "2027-01-01T16:30:51+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 14:00 EST",
+    "team": "FLA",
+    "matchup": "FLA @ NSH",
+    "player": "Matthew Tkachuk",
+    "market": "player_points_alternate",
+    "line": 2.5,
+    "projection": 1.104,
+    "l10_hit_rate": 0.2,
+    "edge": 0.0675,
+    "odds": 830,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
+    "updated_at": "2027-01-01T16:30:51+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 14:00 EST",
+    "team": "FLA",
+    "matchup": "FLA @ NSH",
+    "player": "Aleksander Barkov",
+    "market": "player_points_alternate",
+    "line": 2.5,
+    "projection": 0.848,
+    "l10_hit_rate": 0.0,
+    "edge": -0.05,
+    "odds": 900,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
+    "updated_at": "2027-01-01T16:30:51+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 14:00 EST",
+    "team": "NSH",
+    "matchup": "FLA @ NSH",
+    "player": "Roman Josi",
+    "market": "player_points_alternate",
+    "line": 2.5,
+    "projection": 0.758,
+    "l10_hit_rate": 0.0,
+    "edge": 0.009,
+    "odds": 1060,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
+    "updated_at": "2027-01-01T16:30:51+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 14:00 EST",
+    "team": "FLA",
+    "matchup": "FLA @ NSH",
+    "player": "Sam Reinhart",
+    "market": "player_points_alternate",
+    "line": 2.5,
+    "projection": 0.881,
+    "l10_hit_rate": 0.1,
+    "edge": 0.0328,
+    "odds": 1060,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
+    "updated_at": "2027-01-01T16:30:51+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 14:00 EST",
+    "team": "NSH",
+    "matchup": "FLA @ NSH",
+    "player": "Steven Stamkos",
+    "market": "player_points_alternate",
+    "line": 2.5,
+    "projection": 0.8,
+    "l10_hit_rate": 0.1,
+    "edge": 0.0119,
+    "odds": 1100,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
+    "updated_at": "2027-01-01T16:30:51+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 14:00 EST",
+    "team": "FLA",
+    "matchup": "FLA @ NSH",
+    "player": "Brady Tkachuk",
+    "market": "player_points_alternate",
+    "line": 2.5,
+    "projection": 0.881,
+    "l10_hit_rate": 0.1,
+    "edge": 0.0357,
+    "odds": 1100,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
+    "updated_at": "2027-01-01T16:30:51+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 14:00 EST",
+    "team": "NSH",
+    "matchup": "FLA @ NSH",
+    "player": "Ryan O'Reilly",
+    "market": "player_points_alternate",
+    "line": 2.5,
+    "projection": 0.798,
+    "l10_hit_rate": 0.1,
+    "edge": 0.0238,
+    "odds": 1300,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
+    "updated_at": "2027-01-01T16:30:51+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 14:00 EST",
+    "team": "FLA",
+    "matchup": "FLA @ NSH",
+    "player": "Carter Verhaeghe",
+    "market": "player_points_alternate",
+    "line": 2.5,
+    "projection": 0.761,
+    "l10_hit_rate": 0.0,
+    "edge": 0.0089,
+    "odds": 1500,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
+    "updated_at": "2027-01-01T16:30:51+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 14:00 EST",
+    "team": "FLA",
+    "matchup": "FLA @ NSH",
+    "player": "Seth Jones",
+    "market": "player_points_alternate",
+    "line": 2.5,
+    "projection": 0.829,
+    "l10_hit_rate": 0.0,
+    "edge": 0.0327,
+    "odds": 1500,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
+    "updated_at": "2027-01-01T16:30:51+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 14:00 EST",
+    "team": "FLA",
+    "matchup": "FLA @ NSH",
+    "player": "Sam Bennett",
+    "market": "player_points_alternate",
+    "line": 2.5,
+    "projection": 0.627,
+    "l10_hit_rate": 0.0,
+    "edge": 0.0188,
+    "odds": 1800,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
+    "updated_at": "2027-01-01T16:30:51+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 14:00 EST",
+    "team": "FLA",
+    "matchup": "FLA @ NSH",
+    "player": "Brad Marchand",
+    "market": "player_points_alternate",
+    "line": 2.5,
+    "projection": 0.519,
+    "l10_hit_rate": 0.0,
+    "edge": 0.0677,
+    "odds": 3000,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: TOI below 16:30 or unverified",
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -400,12 +621,12 @@
     "line": 1.5,
     "projection": 2.097,
     "l10_hit_rate": 0.7,
-    "edge": -0.1622,
-    "odds": -196,
+    "edge": -0.1575,
+    "odds": -192,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.7 SOG/g, 7.9 SOG/60, #8 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -422,7 +643,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.3 SOG/g, 9.4 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -434,12 +655,12 @@
     "line": 1.5,
     "projection": 2.125,
     "l10_hit_rate": 0.6,
-    "edge": 0.1167,
-    "odds": -140,
+    "edge": 0.1202,
+    "odds": -138,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 7.8 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -451,12 +672,12 @@
     "line": 2.5,
     "projection": 2.672,
     "l10_hit_rate": 0.6,
-    "edge": 0.0763,
-    "odds": 136,
+    "edge": 0.0726,
+    "odds": 134,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.8 SOG/g, 9.5 SOG/60, #5 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -468,12 +689,12 @@
     "line": 2.5,
     "projection": 2.534,
     "l10_hit_rate": 0.5,
-    "edge": 0.0524,
-    "odds": 150,
+    "edge": 0.0459,
+    "odds": 146,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 8.5 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -485,12 +706,12 @@
     "line": 3.5,
     "projection": 3.321,
     "l10_hit_rate": 0.4,
-    "edge": -0.0582,
-    "odds": 116,
+    "edge": -0.0377,
+    "odds": 126,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 4/10 below 6/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -502,12 +723,12 @@
     "line": 2.5,
     "projection": 2.588,
     "l10_hit_rate": 0.6,
-    "edge": 0.0245,
-    "odds": 122,
+    "edge": 0.0077,
+    "odds": 114,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.8 SOG/g, 9.7 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -519,12 +740,12 @@
     "line": 1.5,
     "projection": 2.307,
     "l10_hit_rate": 0.9,
-    "edge": 0.0461,
-    "odds": -148,
+    "edge": 0.0494,
+    "odds": -146,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 6.4 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -536,12 +757,12 @@
     "line": 3.5,
     "projection": 3.428,
     "l10_hit_rate": 0.4,
-    "edge": -0.2473,
-    "odds": 106,
+    "edge": -0.2619,
+    "odds": 100,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 4/10 below 6/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -553,12 +774,12 @@
     "line": 3.5,
     "projection": 3.321,
     "l10_hit_rate": 0.4,
-    "edge": -0.0582,
-    "odds": 116,
+    "edge": -0.0377,
+    "odds": 126,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 4/10 below 6/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -575,7 +796,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.7 SOG/g, 8.8 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -592,7 +813,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.3 SOG/g, 9.4 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -604,12 +825,29 @@
     "line": 3.5,
     "projection": 2.558,
     "l10_hit_rate": 0.3,
-    "edge": -0.0714,
-    "odds": 250,
+    "edge": -0.0597,
+    "odds": 265,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.8 SOG/g, 9.3 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 14:00 EST",
+    "team": "FLA",
+    "matchup": "FLA @ NSH",
+    "player": "Matthew Tkachuk",
+    "market": "player_shots_on_goal_alternate",
+    "line": 3.5,
+    "projection": 2.588,
+    "l10_hit_rate": 0.3,
+    "edge": -0.0347,
+    "odds": 285,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (2.8 SOG/g, 9.7 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -626,24 +864,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 9.6 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 14:00 EST",
-    "team": "FLA",
-    "matchup": "FLA @ NSH",
-    "player": "Matthew Tkachuk",
-    "market": "player_shots_on_goal_alternate",
-    "line": 3.5,
-    "projection": 2.588,
-    "l10_hit_rate": 0.3,
-    "edge": -0.0314,
-    "odds": 290,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.8 SOG/g, 9.7 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -660,7 +881,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.8 SOG/g, 9.5 SOG/60, #5 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -672,12 +893,12 @@
     "line": 3.5,
     "projection": 2.534,
     "l10_hit_rate": 0.2,
-    "edge": 0.0683,
-    "odds": 360,
+    "edge": 0.0707,
+    "odds": 365,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 8.5 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -689,12 +910,12 @@
     "line": 3.5,
     "projection": 2.097,
     "l10_hit_rate": 0.3,
-    "edge": -0.0105,
-    "odds": 375,
+    "edge": -0.0041,
+    "odds": 390,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.7 SOG/g, 7.9 SOG/60, #8 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -711,7 +932,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.2 SOG/g, 6.6 SOG/60, #6 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -728,7 +949,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 8.5 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -740,12 +961,12 @@
     "line": 1.5,
     "projection": 2.097,
     "l10_hit_rate": 0.7,
-    "edge": -0.1622,
-    "odds": -196,
+    "edge": -0.1575,
+    "odds": -192,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.7 SOG/g, 7.9 SOG/60, #8 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -762,7 +983,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.2 SOG/g, 6.6 SOG/60, #6 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -774,12 +995,12 @@
     "line": 1.5,
     "projection": 2.307,
     "l10_hit_rate": 0.9,
-    "edge": 0.0461,
-    "odds": -148,
+    "edge": 0.0494,
+    "odds": -146,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 6.4 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -791,12 +1012,12 @@
     "line": 1.5,
     "projection": 2.125,
     "l10_hit_rate": 0.6,
-    "edge": 0.1167,
-    "odds": -140,
+    "edge": 0.1202,
+    "odds": -138,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 7.8 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -813,7 +1034,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 1/10 below 6/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -830,7 +1051,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 2/10 below 6/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -842,12 +1063,12 @@
     "line": 5.5,
     "projection": 3.321,
     "l10_hit_rate": 0.2,
-    "edge": 0.0238,
-    "odds": 500,
+    "edge": 0.0366,
+    "odds": 550,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 2/10 below 6/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -859,12 +1080,12 @@
     "line": 5.5,
     "projection": 3.607,
     "l10_hit_rate": 0.1,
-    "edge": -0.006,
-    "odds": 700,
+    "edge": -0.0143,
+    "odds": 650,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.7 SOG/g, 8.8 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -876,12 +1097,12 @@
     "line": 2.5,
     "projection": 3.321,
     "l10_hit_rate": 0.7,
-    "edge": -0.0397,
-    "odds": -215,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: heavy favorite requires -215..-275 and >=8/10 L10",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "edge": -0.0346,
+    "odds": -210,
+    "decision": "PLAY",
+    "tier": "STRONG LEAN",
+    "reason": "Active (3/3 L3, 16:49 TOI, PP1, #1 shots) vs NSH / Play: 7/10 L10, -3.5% edge.",
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -893,12 +1114,12 @@
     "line": 2.5,
     "projection": 3.607,
     "l10_hit_rate": 0.9,
-    "edge": -0.075,
-    "odds": -165,
+    "edge": -0.082,
+    "odds": -170,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.7 SOG/g, 8.8 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -915,7 +1136,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.3 SOG/g, 9.4 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -932,7 +1153,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.8 SOG/g, 9.3 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -944,12 +1165,12 @@
     "line": 2.5,
     "projection": 2.614,
     "l10_hit_rate": 0.6,
-    "edge": 0.0184,
-    "odds": 114,
+    "edge": 0.014,
+    "odds": 112,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 9.6 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -961,12 +1182,12 @@
     "line": 2.5,
     "projection": 2.588,
     "l10_hit_rate": 0.6,
-    "edge": 0.0245,
-    "odds": 122,
+    "edge": 0.0077,
+    "odds": 114,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.8 SOG/g, 9.7 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -978,12 +1199,12 @@
     "line": 2.5,
     "projection": 2.672,
     "l10_hit_rate": 0.6,
-    "edge": 0.0763,
-    "odds": 136,
+    "edge": 0.0726,
+    "odds": 134,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.8 SOG/g, 9.5 SOG/60, #5 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -995,12 +1216,12 @@
     "line": 2.5,
     "projection": 2.534,
     "l10_hit_rate": 0.5,
-    "edge": 0.0524,
-    "odds": 150,
+    "edge": 0.0459,
+    "odds": 146,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 8.5 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -1012,12 +1233,12 @@
     "line": 2.5,
     "projection": 2.097,
     "l10_hit_rate": 0.6,
-    "edge": -0.0376,
-    "odds": 158,
+    "edge": -0.0317,
+    "odds": 162,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.7 SOG/g, 7.9 SOG/60, #8 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -1029,12 +1250,12 @@
     "line": 2.5,
     "projection": 2.07,
     "l10_hit_rate": 0.6,
-    "edge": 0.0025,
-    "odds": 182,
+    "edge": 0.0063,
+    "odds": 185,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.2 SOG/g, 6.6 SOG/60, #6 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -1046,12 +1267,12 @@
     "line": 2.5,
     "projection": 2.307,
     "l10_hit_rate": 0.5,
-    "edge": 0.1245,
-    "odds": 205,
+    "edge": 0.1349,
+    "odds": 215,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 6.4 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -1063,12 +1284,12 @@
     "line": 2.5,
     "projection": 2.125,
     "l10_hit_rate": 0.5,
-    "edge": 0.1875,
-    "odds": 220,
+    "edge": 0.197,
+    "odds": 230,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 7.8 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -1085,7 +1306,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 3/10 below 6/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -1097,12 +1318,12 @@
     "line": 4.5,
     "projection": 3.321,
     "l10_hit_rate": 0.2,
-    "edge": -0.0714,
-    "odds": 250,
+    "edge": -0.0524,
+    "odds": 275,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 2/10 below 6/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -1119,7 +1340,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.7 SOG/g, 8.8 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -1131,12 +1352,12 @@
     "line": 4.5,
     "projection": 2.992,
     "l10_hit_rate": 0.2,
-    "edge": 0.021,
-    "odds": 490,
+    "edge": 0.0238,
+    "odds": 500,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.3 SOG/g, 9.4 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -1148,29 +1369,12 @@
     "line": 4.5,
     "projection": 2.558,
     "l10_hit_rate": 0.3,
-    "edge": -0.0042,
-    "odds": 580,
+    "edge": 0.0,
+    "odds": 600,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.8 SOG/g, 9.3 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 14:00 EST",
-    "team": "NSH",
-    "matchup": "FLA @ NSH",
-    "player": "Jonathan Marchessault",
-    "market": "player_shots_on_goal_alternate",
-    "line": 4.5,
-    "projection": 2.614,
-    "l10_hit_rate": 0.1,
-    "edge": 0.0416,
-    "odds": 670,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 9.6 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
   },
   {
     "sport": "NHL",
@@ -1182,12 +1386,165 @@
     "line": 4.5,
     "projection": 2.588,
     "l10_hit_rate": 0.1,
-    "edge": -0.0299,
-    "odds": 670,
+    "edge": -0.037,
+    "odds": 630,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.8 SOG/g, 9.7 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:45+00:00"
+    "updated_at": "2027-01-01T16:30:51+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 14:00 EST",
+    "team": "NSH",
+    "matchup": "FLA @ NSH",
+    "player": "Jonathan Marchessault",
+    "market": "player_shots_on_goal_alternate",
+    "line": 4.5,
+    "projection": 2.614,
+    "l10_hit_rate": 0.1,
+    "edge": 0.0344,
+    "odds": 630,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 9.6 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:30:51+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "BOS",
+    "matchup": "BOS @ CHI",
+    "player": "Pavel Zacha",
+    "market": "player_points_alternate",
+    "line": 0.5,
+    "projection": 0.816,
+    "l10_hit_rate": 0.6,
+    "edge": -0.0741,
+    "odds": -174,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: points L10 6/10 below 7/10 or incomplete",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "BOS",
+    "matchup": "BOS @ CHI",
+    "player": "Morgan Geekie",
+    "market": "player_points_alternate",
+    "line": 0.5,
+    "projection": 0.76,
+    "l10_hit_rate": 0.4,
+    "edge": -0.0847,
+    "odds": -172,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: points L10 4/10 below 7/10 or incomplete",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "BOS",
+    "matchup": "BOS @ CHI",
+    "player": "JJ Peterka",
+    "market": "player_points_alternate",
+    "line": 0.5,
+    "projection": 0.757,
+    "l10_hit_rate": 0.6,
+    "edge": -0.0648,
+    "odds": -158,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: points L10 6/10 below 7/10 or incomplete",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "CHI",
+    "matchup": "BOS @ CHI",
+    "player": "Frank Nazar",
+    "market": "player_points_alternate",
+    "line": 0.5,
+    "projection": 0.759,
+    "l10_hit_rate": 0.4,
+    "edge": -0.1461,
+    "odds": -146,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: points L10 4/10 below 7/10 or incomplete",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "CHI",
+    "matchup": "BOS @ CHI",
+    "player": "Tyler Bertuzzi",
+    "market": "player_points_alternate",
+    "line": 0.5,
+    "projection": 0.481,
+    "l10_hit_rate": 0.3,
+    "edge": -0.2324,
+    "odds": -146,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: points L10 3/10 below 7/10 or incomplete",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "CHI",
+    "matchup": "BOS @ CHI",
+    "player": "Roman Kantserov",
+    "market": "player_points_alternate",
+    "line": 0.5,
+    "projection": 0.669,
+    "l10_hit_rate": 0.4,
+    "edge": -0.0763,
+    "odds": -136,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: points L10 4/10 below 7/10 or incomplete",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "BOS",
+    "matchup": "BOS @ CHI",
+    "player": "Charlie McAvoy",
+    "market": "player_points_alternate",
+    "line": 0.5,
+    "projection": 0.727,
+    "l10_hit_rate": 0.6,
+    "edge": -0.0967,
+    "odds": -132,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: points L10 6/10 below 7/10 or incomplete",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "CHI",
+    "matchup": "BOS @ CHI",
+    "player": "Sam Rinzel",
+    "market": "player_points_alternate",
+    "line": 0.5,
+    "projection": 0.539,
+    "l10_hit_rate": 0.3,
+    "edge": -0.0705,
+    "odds": 108,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: points L10 3/10 below 7/10 or incomplete",
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -1199,12 +1556,12 @@
     "line": 1.5,
     "projection": 1.15,
     "l10_hit_rate": 0.1,
-    "edge": -0.0799,
-    "odds": 142,
+    "edge": -0.0667,
+    "odds": 150,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -1216,12 +1573,12 @@
     "line": 1.5,
     "projection": 0.76,
     "l10_hit_rate": 0.1,
-    "edge": -0.0216,
-    "odds": 285,
+    "edge": -0.0119,
+    "odds": 300,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -1238,7 +1595,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -1250,12 +1607,46 @@
     "line": 1.5,
     "projection": 0.757,
     "l10_hit_rate": 0.0,
-    "edge": -0.0534,
-    "odds": 310,
+    "edge": -0.0421,
+    "odds": 330,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "CHI",
+    "matchup": "BOS @ CHI",
+    "player": "Frank Nazar",
+    "market": "player_points_alternate",
+    "line": 1.5,
+    "projection": 0.759,
+    "l10_hit_rate": 0.3,
+    "edge": 0.0146,
+    "odds": 350,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "CHI",
+    "matchup": "BOS @ CHI",
+    "player": "Tyler Bertuzzi",
+    "market": "player_points_alternate",
+    "line": 1.5,
+    "projection": 0.481,
+    "l10_hit_rate": 0.0,
+    "edge": -0.1111,
+    "odds": 350,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -1267,46 +1658,12 @@
     "line": 1.5,
     "projection": 0.727,
     "l10_hit_rate": 0.2,
-    "edge": -0.0606,
-    "odds": 340,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "CHI",
-    "matchup": "BOS @ CHI",
-    "player": "Frank Nazar",
-    "market": "player_points_alternate",
-    "line": 1.5,
-    "projection": 0.759,
-    "l10_hit_rate": 0.3,
-    "edge": 0.0195,
-    "odds": 360,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "CHI",
-    "matchup": "BOS @ CHI",
-    "player": "Tyler Bertuzzi",
-    "market": "player_points_alternate",
-    "line": 1.5,
-    "projection": 0.481,
-    "l10_hit_rate": 0.0,
-    "edge": -0.0889,
+    "edge": -0.0333,
     "odds": 400,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -1318,12 +1675,12 @@
     "line": 1.5,
     "projection": 0.669,
     "l10_hit_rate": 0.1,
-    "edge": -0.0173,
-    "odds": 420,
+    "edge": -0.025,
+    "odds": 400,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -1335,148 +1692,12 @@
     "line": 1.5,
     "projection": 0.539,
     "l10_hit_rate": 0.0,
-    "edge": 0.0169,
-    "odds": 630,
+    "edge": 0.011,
+    "odds": 600,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "BOS",
-    "matchup": "BOS @ CHI",
-    "player": "Pavel Zacha",
-    "market": "player_points_alternate",
-    "line": 0.5,
-    "projection": 0.816,
-    "l10_hit_rate": 0.6,
-    "edge": -0.0819,
-    "odds": -180,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: points L10 6/10 below 7/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "BOS",
-    "matchup": "BOS @ CHI",
-    "player": "Morgan Geekie",
-    "market": "player_points_alternate",
-    "line": 0.5,
-    "projection": 0.76,
-    "l10_hit_rate": 0.4,
-    "edge": -0.0874,
-    "odds": -174,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: points L10 4/10 below 7/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "BOS",
-    "matchup": "BOS @ CHI",
-    "player": "JJ Peterka",
-    "market": "player_points_alternate",
-    "line": 0.5,
-    "projection": 0.757,
-    "l10_hit_rate": 0.6,
-    "edge": -0.082,
-    "odds": -170,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: points L10 6/10 below 7/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "BOS",
-    "matchup": "BOS @ CHI",
-    "player": "Charlie McAvoy",
-    "market": "player_points_alternate",
-    "line": 0.5,
-    "projection": 0.727,
-    "l10_hit_rate": 0.6,
-    "edge": -0.1278,
-    "odds": -150,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: points L10 6/10 below 7/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "CHI",
-    "matchup": "BOS @ CHI",
-    "player": "Tyler Bertuzzi",
-    "market": "player_points_alternate",
-    "line": 0.5,
-    "projection": 0.481,
-    "l10_hit_rate": 0.3,
-    "edge": -0.2187,
-    "odds": -138,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: points L10 3/10 below 7/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "CHI",
-    "matchup": "BOS @ CHI",
-    "player": "Frank Nazar",
-    "market": "player_points_alternate",
-    "line": 0.5,
-    "projection": 0.759,
-    "l10_hit_rate": 0.4,
-    "edge": -0.1216,
-    "odds": -132,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: points L10 4/10 below 7/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "CHI",
-    "matchup": "BOS @ CHI",
-    "player": "Roman Kantserov",
-    "market": "player_points_alternate",
-    "line": 0.5,
-    "projection": 0.669,
-    "l10_hit_rate": 0.4,
-    "edge": -0.0652,
-    "odds": -130,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: points L10 4/10 below 7/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "CHI",
-    "matchup": "BOS @ CHI",
-    "player": "Sam Rinzel",
-    "market": "player_points_alternate",
-    "line": 0.5,
-    "projection": 0.539,
-    "l10_hit_rate": 0.3,
-    "edge": -0.057,
-    "odds": 114,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: points L10 3/10 below 7/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -1488,29 +1709,12 @@
     "line": 2.5,
     "projection": 1.15,
     "l10_hit_rate": 0.0,
-    "edge": -0.0643,
-    "odds": 470,
+    "edge": -0.0556,
+    "odds": 500,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "BOS",
-    "matchup": "BOS @ CHI",
-    "player": "Morgan Geekie",
-    "market": "player_points_alternate",
-    "line": 2.5,
-    "projection": 0.76,
-    "l10_hit_rate": 0.0,
-    "edge": 0.0043,
-    "odds": 1000,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -1522,12 +1726,12 @@
     "line": 2.5,
     "projection": 0.816,
     "l10_hit_rate": 0.0,
-    "edge": -0.0665,
-    "odds": 1000,
+    "edge": -0.0618,
+    "odds": 1060,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -1544,41 +1748,24 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
     "start_et": "2027-01-01 15:00 EST",
     "team": "BOS",
     "matchup": "BOS @ CHI",
-    "player": "Charlie McAvoy",
+    "player": "Morgan Geekie",
     "market": "player_points_alternate",
     "line": 2.5,
-    "projection": 0.727,
+    "projection": 0.76,
     "l10_hit_rate": 0.0,
-    "edge": 0.0064,
-    "odds": 1200,
+    "edge": 0.0119,
+    "odds": 1100,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "CHI",
-    "matchup": "BOS @ CHI",
-    "player": "Frank Nazar",
-    "market": "player_points_alternate",
-    "line": 2.5,
-    "projection": 0.759,
-    "l10_hit_rate": 0.0,
-    "edge": -0.0506,
-    "odds": 1200,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -1590,12 +1777,29 @@
     "line": 2.5,
     "projection": 0.481,
     "l10_hit_rate": 0.0,
-    "edge": 0.0167,
-    "odds": 1400,
+    "edge": 0.0064,
+    "odds": 1200,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "CHI",
+    "matchup": "BOS @ CHI",
+    "player": "Frank Nazar",
+    "market": "player_points_alternate",
+    "line": 2.5,
+    "projection": 0.759,
+    "l10_hit_rate": 0.0,
+    "edge": -0.0451,
+    "odds": 1300,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -1607,12 +1811,29 @@
     "line": 2.5,
     "projection": 0.669,
     "l10_hit_rate": 0.0,
-    "edge": -0.0167,
+    "edge": -0.0214,
+    "odds": 1300,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "BOS",
+    "matchup": "BOS @ CHI",
+    "player": "Charlie McAvoy",
+    "market": "player_points_alternate",
+    "line": 2.5,
+    "projection": 0.727,
+    "l10_hit_rate": 0.0,
+    "edge": 0.0167,
     "odds": 1400,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -1629,7 +1850,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -1641,12 +1862,12 @@
     "line": 2.5,
     "projection": 2.33,
     "l10_hit_rate": 0.4,
-    "edge": -0.0348,
-    "odds": 148,
+    "edge": -0.0381,
+    "odds": 146,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.3 SOG/g, 7.1 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -1663,7 +1884,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 6.0 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -1680,7 +1901,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 6.9 SOG/60, #5 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -1692,12 +1913,12 @@
     "line": 1.5,
     "projection": 2.497,
     "l10_hit_rate": 0.6,
-    "edge": -0.1912,
-    "odds": -188,
+    "edge": -0.1936,
+    "odds": -190,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 8.6 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -1709,12 +1930,12 @@
     "line": 1.5,
     "projection": 1.5,
     "l10_hit_rate": 0.5,
-    "edge": -0.117,
-    "odds": -128,
+    "edge": -0.1208,
+    "odds": -130,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.5 SOG/g, 3.7 SOG/60, #8 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -1731,7 +1952,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.8 SOG/g, 9.5 SOG/60, #6 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -1748,7 +1969,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.2 SOG/g, 7.0 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -1760,12 +1981,12 @@
     "line": 2.5,
     "projection": 1.925,
     "l10_hit_rate": 0.5,
-    "edge": -0.0615,
-    "odds": 126,
+    "edge": -0.0778,
+    "odds": 118,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 8.9 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -1777,369 +1998,12 @@
     "line": 1.5,
     "projection": 1.354,
     "l10_hit_rate": 0.3,
-    "edge": -0.1755,
-    "odds": -144,
+    "edge": -0.1687,
+    "odds": -140,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (0.9 SOG/g, 2.8 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "CHI",
-    "matchup": "BOS @ CHI",
-    "player": "Patrick Kane",
-    "market": "player_shots_on_goal_alternate",
-    "line": 2.5,
-    "projection": 2.579,
-    "l10_hit_rate": 0.5,
-    "edge": -0.0762,
-    "odds": 110,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.7 SOG/g, 9.6 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "BOS",
-    "matchup": "BOS @ CHI",
-    "player": "JJ Peterka",
-    "market": "player_shots_on_goal_alternate",
-    "line": 2.5,
-    "projection": 2.392,
-    "l10_hit_rate": 0.5,
-    "edge": -0.0933,
-    "odds": 122,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.7 SOG/g, 9.4 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "BOS",
-    "matchup": "BOS @ CHI",
-    "player": "Morgan Geekie",
-    "market": "player_shots_on_goal_alternate",
-    "line": 2.5,
-    "projection": 1.925,
-    "l10_hit_rate": 0.5,
-    "edge": -0.0615,
-    "odds": 126,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 8.9 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "CHI",
-    "matchup": "BOS @ CHI",
-    "player": "Frank Nazar",
-    "market": "player_shots_on_goal_alternate",
-    "line": 2.5,
-    "projection": 2.33,
-    "l10_hit_rate": 0.4,
-    "edge": -0.0348,
-    "odds": 148,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.3 SOG/g, 7.1 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "CHI",
-    "matchup": "BOS @ CHI",
-    "player": "Anton Frondell",
-    "market": "player_shots_on_goal_alternate",
-    "line": 2.5,
-    "projection": 2.497,
-    "l10_hit_rate": 0.5,
-    "edge": -0.0816,
-    "odds": 175,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 8.6 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "CHI",
-    "matchup": "BOS @ CHI",
-    "player": "Sam Rinzel",
-    "market": "player_shots_on_goal_alternate",
-    "line": 2.5,
-    "projection": 2.237,
-    "l10_hit_rate": 0.6,
-    "edge": -0.0688,
-    "odds": 185,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 6.9 SOG/60, #5 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "CHI",
-    "matchup": "BOS @ CHI",
-    "player": "Tyler Bertuzzi",
-    "market": "player_shots_on_goal_alternate",
-    "line": 2.5,
-    "projection": 2.286,
-    "l10_hit_rate": 0.6,
-    "edge": 0.0255,
-    "odds": 198,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.8 SOG/g, 9.5 SOG/60, #6 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "BOS",
-    "matchup": "BOS @ CHI",
-    "player": "Pavel Zacha",
-    "market": "player_shots_on_goal_alternate",
-    "line": 2.5,
-    "projection": 1.354,
-    "l10_hit_rate": 0.1,
-    "edge": -0.0543,
-    "odds": 210,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (0.9 SOG/g, 2.8 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "CHI",
-    "matchup": "BOS @ CHI",
-    "player": "Roman Kantserov",
-    "market": "player_shots_on_goal_alternate",
-    "line": 2.5,
-    "projection": 1.839,
-    "l10_hit_rate": 0.3,
-    "edge": -0.0226,
-    "odds": 210,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 6.0 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "BOS",
-    "matchup": "BOS @ CHI",
-    "player": "James Hagens",
-    "market": "player_shots_on_goal_alternate",
-    "line": 2.5,
-    "projection": 1.627,
-    "l10_hit_rate": 0.1,
-    "edge": 0.0158,
-    "odds": 225,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (1.4 SOG/g, 6.2 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "BOS",
-    "matchup": "BOS @ CHI",
-    "player": "Charlie McAvoy",
-    "market": "player_shots_on_goal_alternate",
-    "line": 2.5,
-    "projection": 1.5,
-    "l10_hit_rate": 0.3,
-    "edge": 0.0114,
-    "odds": 240,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (1.5 SOG/g, 3.7 SOG/60, #8 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "BOS",
-    "matchup": "BOS @ CHI",
-    "player": "Fraser Minten",
-    "market": "player_shots_on_goal_alternate",
-    "line": 2.5,
-    "projection": 1.503,
-    "l10_hit_rate": 0.1,
-    "edge": 0.0531,
-    "odds": 290,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (1.1 SOG/g, 4.0 SOG/60, #6 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "BOS",
-    "matchup": "BOS @ CHI",
-    "player": "David Pastrnak",
-    "market": "player_shots_on_goal_alternate",
-    "line": 6.5,
-    "projection": 3.047,
-    "l10_hit_rate": 0.0,
-    "edge": -0.0497,
-    "odds": 850,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.2 SOG/g, 7.0 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "BOS",
-    "matchup": "BOS @ CHI",
-    "player": "David Pastrnak",
-    "market": "player_shots_on_goal_alternate",
-    "line": 3.5,
-    "projection": 3.047,
-    "l10_hit_rate": 0.2,
-    "edge": -0.005,
-    "odds": -102,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.2 SOG/g, 7.0 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "CHI",
-    "matchup": "BOS @ CHI",
-    "player": "Patrick Kane",
-    "market": "player_shots_on_goal_alternate",
-    "line": 3.5,
-    "projection": 2.579,
-    "l10_hit_rate": 0.2,
-    "edge": -0.0778,
-    "odds": 260,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.7 SOG/g, 9.6 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "BOS",
-    "matchup": "BOS @ CHI",
-    "player": "JJ Peterka",
-    "market": "player_shots_on_goal_alternate",
-    "line": 3.5,
-    "projection": 2.392,
-    "l10_hit_rate": 0.2,
-    "edge": -0.0326,
-    "odds": 305,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.7 SOG/g, 9.4 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "BOS",
-    "matchup": "BOS @ CHI",
-    "player": "Morgan Geekie",
-    "market": "player_shots_on_goal_alternate",
-    "line": 3.5,
-    "projection": 1.925,
-    "l10_hit_rate": 0.3,
-    "edge": -0.0952,
-    "odds": 320,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 8.9 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "CHI",
-    "matchup": "BOS @ CHI",
-    "player": "Frank Nazar",
-    "market": "player_shots_on_goal_alternate",
-    "line": 3.5,
-    "projection": 2.33,
-    "l10_hit_rate": 0.3,
-    "edge": -0.0332,
-    "odds": 360,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.3 SOG/g, 7.1 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "CHI",
-    "matchup": "BOS @ CHI",
-    "player": "Anton Frondell",
-    "market": "player_shots_on_goal_alternate",
-    "line": 3.5,
-    "projection": 2.497,
-    "l10_hit_rate": 0.4,
-    "edge": -0.0023,
-    "odds": 450,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 8.6 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "CHI",
-    "matchup": "BOS @ CHI",
-    "player": "Sam Rinzel",
-    "market": "player_shots_on_goal_alternate",
-    "line": 3.5,
-    "projection": 2.237,
-    "l10_hit_rate": 0.3,
-    "edge": -0.0247,
-    "odds": 460,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 6.9 SOG/60, #5 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "BOS",
-    "matchup": "BOS @ CHI",
-    "player": "David Pastrnak",
-    "market": "player_shots_on_goal_alternate",
-    "line": 5.5,
-    "projection": 3.047,
-    "l10_hit_rate": 0.0,
-    "edge": -0.0776,
-    "odds": 430,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.2 SOG/g, 7.0 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -2151,12 +2015,12 @@
     "line": 4.5,
     "projection": 3.047,
     "l10_hit_rate": 0.1,
-    "edge": -0.1334,
-    "odds": 205,
+    "edge": -0.123,
+    "odds": 215,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.2 SOG/g, 7.0 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -2173,7 +2037,364 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.7 SOG/g, 9.6 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "CHI",
+    "matchup": "BOS @ CHI",
+    "player": "Patrick Kane",
+    "market": "player_shots_on_goal_alternate",
+    "line": 2.5,
+    "projection": 2.579,
+    "l10_hit_rate": 0.5,
+    "edge": -0.0854,
+    "odds": 106,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (2.7 SOG/g, 9.6 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "BOS",
+    "matchup": "BOS @ CHI",
+    "player": "Morgan Geekie",
+    "market": "player_shots_on_goal_alternate",
+    "line": 2.5,
+    "projection": 1.925,
+    "l10_hit_rate": 0.5,
+    "edge": -0.0778,
+    "odds": 118,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 8.9 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "BOS",
+    "matchup": "BOS @ CHI",
+    "player": "JJ Peterka",
+    "market": "player_shots_on_goal_alternate",
+    "line": 2.5,
+    "projection": 2.392,
+    "l10_hit_rate": 0.5,
+    "edge": -0.0933,
+    "odds": 122,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (2.7 SOG/g, 9.4 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "CHI",
+    "matchup": "BOS @ CHI",
+    "player": "Frank Nazar",
+    "market": "player_shots_on_goal_alternate",
+    "line": 2.5,
+    "projection": 2.33,
+    "l10_hit_rate": 0.4,
+    "edge": -0.0381,
+    "odds": 146,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (2.3 SOG/g, 7.1 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "CHI",
+    "matchup": "BOS @ CHI",
+    "player": "Anton Frondell",
+    "market": "player_shots_on_goal_alternate",
+    "line": 2.5,
+    "projection": 2.497,
+    "l10_hit_rate": 0.5,
+    "edge": -0.0996,
+    "odds": 162,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 8.6 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "CHI",
+    "matchup": "BOS @ CHI",
+    "player": "Sam Rinzel",
+    "market": "player_shots_on_goal_alternate",
+    "line": 2.5,
+    "projection": 2.237,
+    "l10_hit_rate": 0.6,
+    "edge": -0.0688,
+    "odds": 185,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 6.9 SOG/60, #5 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "CHI",
+    "matchup": "BOS @ CHI",
+    "player": "Tyler Bertuzzi",
+    "market": "player_shots_on_goal_alternate",
+    "line": 2.5,
+    "projection": 2.286,
+    "l10_hit_rate": 0.6,
+    "edge": 0.0255,
+    "odds": 198,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (2.8 SOG/g, 9.5 SOG/60, #6 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "CHI",
+    "matchup": "BOS @ CHI",
+    "player": "Roman Kantserov",
+    "market": "player_shots_on_goal_alternate",
+    "line": 2.5,
+    "projection": 1.839,
+    "l10_hit_rate": 0.3,
+    "edge": -0.0279,
+    "odds": 205,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 6.0 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "BOS",
+    "matchup": "BOS @ CHI",
+    "player": "Pavel Zacha",
+    "market": "player_shots_on_goal_alternate",
+    "line": 2.5,
+    "projection": 1.354,
+    "l10_hit_rate": 0.1,
+    "edge": -0.0394,
+    "odds": 225,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (0.9 SOG/g, 2.8 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "BOS",
+    "matchup": "BOS @ CHI",
+    "player": "James Hagens",
+    "market": "player_shots_on_goal_alternate",
+    "line": 2.5,
+    "projection": 1.627,
+    "l10_hit_rate": 0.1,
+    "edge": 0.025,
+    "odds": 235,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (1.4 SOG/g, 6.2 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "BOS",
+    "matchup": "BOS @ CHI",
+    "player": "Charlie McAvoy",
+    "market": "player_shots_on_goal_alternate",
+    "line": 2.5,
+    "projection": 1.5,
+    "l10_hit_rate": 0.3,
+    "edge": 0.0198,
+    "odds": 250,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (1.5 SOG/g, 3.7 SOG/60, #8 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "BOS",
+    "matchup": "BOS @ CHI",
+    "player": "Fraser Minten",
+    "market": "player_shots_on_goal_alternate",
+    "line": 2.5,
+    "projection": 1.503,
+    "l10_hit_rate": 0.1,
+    "edge": 0.0464,
+    "odds": 280,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (1.1 SOG/g, 4.0 SOG/60, #6 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "BOS",
+    "matchup": "BOS @ CHI",
+    "player": "David Pastrnak",
+    "market": "player_shots_on_goal_alternate",
+    "line": 6.5,
+    "projection": 3.047,
+    "l10_hit_rate": 0.0,
+    "edge": -0.0497,
+    "odds": 850,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (2.2 SOG/g, 7.0 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "BOS",
+    "matchup": "BOS @ CHI",
+    "player": "David Pastrnak",
+    "market": "player_shots_on_goal_alternate",
+    "line": 3.5,
+    "projection": 3.047,
+    "l10_hit_rate": 0.2,
+    "edge": -0.005,
+    "odds": -102,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (2.2 SOG/g, 7.0 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "CHI",
+    "matchup": "BOS @ CHI",
+    "player": "Patrick Kane",
+    "market": "player_shots_on_goal_alternate",
+    "line": 3.5,
+    "projection": 2.579,
+    "l10_hit_rate": 0.2,
+    "edge": -0.074,
+    "odds": 265,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (2.7 SOG/g, 9.6 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "BOS",
+    "matchup": "BOS @ CHI",
+    "player": "Morgan Geekie",
+    "market": "player_shots_on_goal_alternate",
+    "line": 3.5,
+    "projection": 1.925,
+    "l10_hit_rate": 0.3,
+    "edge": -0.1041,
+    "odds": 305,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 8.9 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "BOS",
+    "matchup": "BOS @ CHI",
+    "player": "JJ Peterka",
+    "market": "player_shots_on_goal_alternate",
+    "line": 3.5,
+    "projection": 2.392,
+    "l10_hit_rate": 0.2,
+    "edge": -0.0238,
+    "odds": 320,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (2.7 SOG/g, 9.4 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "CHI",
+    "matchup": "BOS @ CHI",
+    "player": "Frank Nazar",
+    "market": "player_shots_on_goal_alternate",
+    "line": 3.5,
+    "projection": 2.33,
+    "l10_hit_rate": 0.3,
+    "edge": -0.038,
+    "odds": 350,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (2.3 SOG/g, 7.1 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "CHI",
+    "matchup": "BOS @ CHI",
+    "player": "Anton Frondell",
+    "market": "player_shots_on_goal_alternate",
+    "line": 3.5,
+    "projection": 2.497,
+    "l10_hit_rate": 0.4,
+    "edge": -0.0166,
+    "odds": 410,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 8.6 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "CHI",
+    "matchup": "BOS @ CHI",
+    "player": "Sam Rinzel",
+    "market": "player_shots_on_goal_alternate",
+    "line": 3.5,
+    "projection": 2.237,
+    "l10_hit_rate": 0.3,
+    "edge": -0.0247,
+    "odds": 460,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 6.9 SOG/60, #5 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "BOS",
+    "matchup": "BOS @ CHI",
+    "player": "David Pastrnak",
+    "market": "player_shots_on_goal_alternate",
+    "line": 5.5,
+    "projection": 3.047,
+    "l10_hit_rate": 0.0,
+    "edge": -0.0812,
+    "odds": 420,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (2.2 SOG/g, 7.0 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -2185,12 +2406,12 @@
     "line": 1.5,
     "projection": 2.33,
     "l10_hit_rate": 0.6,
-    "edge": -0.0669,
-    "odds": -205,
+    "edge": -0.0773,
+    "odds": -215,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.3 SOG/g, 7.1 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -2202,12 +2423,12 @@
     "line": 1.5,
     "projection": 2.497,
     "l10_hit_rate": 0.6,
-    "edge": -0.1912,
-    "odds": -188,
+    "edge": -0.1936,
+    "odds": -190,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 8.6 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -2224,7 +2445,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 6.9 SOG/60, #5 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -2241,7 +2462,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.8 SOG/g, 9.5 SOG/60, #6 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -2258,7 +2479,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 6.0 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -2270,29 +2491,12 @@
     "line": 1.5,
     "projection": 1.354,
     "l10_hit_rate": 0.3,
-    "edge": -0.1755,
-    "odds": -144,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (0.9 SOG/g, 2.8 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 15:00 EST",
-    "team": "BOS",
-    "matchup": "BOS @ CHI",
-    "player": "James Hagens",
-    "market": "player_shots_on_goal_alternate",
-    "line": 1.5,
-    "projection": 1.627,
-    "l10_hit_rate": 0.5,
-    "edge": 0.0049,
+    "edge": -0.1687,
     "odds": -140,
     "decision": "PASS",
     "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (1.4 SOG/g, 6.2 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "reason": "Blocked: Pass-first/low volume (0.9 SOG/g, 2.8 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -2304,12 +2508,29 @@
     "line": 1.5,
     "projection": 1.5,
     "l10_hit_rate": 0.5,
-    "edge": -0.117,
-    "odds": -128,
+    "edge": -0.1208,
+    "odds": -130,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.5 SOG/g, 3.7 SOG/60, #8 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 15:00 EST",
+    "team": "BOS",
+    "matchup": "BOS @ CHI",
+    "player": "James Hagens",
+    "market": "player_shots_on_goal_alternate",
+    "line": 1.5,
+    "projection": 1.627,
+    "l10_hit_rate": 0.5,
+    "edge": 0.023,
+    "odds": -130,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (1.4 SOG/g, 6.2 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -2326,7 +2547,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.1 SOG/g, 4.0 SOG/60, #6 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:51+00:00"
+    "updated_at": "2027-01-01T16:30:54+00:00"
   },
   {
     "sport": "NHL",
@@ -2338,29 +2559,12 @@
     "line": 0.5,
     "projection": 1.191,
     "l10_hit_rate": 0.7,
-    "edge": -0.0142,
-    "odds": -205,
+    "edge": 0.0004,
+    "odds": -192,
     "decision": "PLAY",
-    "tier": "PARLAY_ONLY",
-    "reason": "Active (3/3 L3, 19:39 TOI, PP1) vs NJD / Play: 7/10 L10, -1.4% edge.",
-    "updated_at": "2027-01-01T08:12:55+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 16:00 EST",
-    "team": "ANA",
-    "matchup": "NJD @ ANA",
-    "player": "Beckett Sennecke",
-    "market": "player_points_alternate",
-    "line": 0.5,
-    "projection": 0.902,
-    "l10_hit_rate": 0.5,
-    "edge": 0.0316,
-    "odds": -174,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: points L10 5/10 below 7/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "tier": "TOP PRIORITY",
+    "reason": "Active (3/3 L3, 19:39 TOI, PP1) vs NJD / Play: 7/10 L10, +0.0% edge.",
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2372,12 +2576,29 @@
     "line": 0.5,
     "projection": 0.775,
     "l10_hit_rate": 0.5,
-    "edge": -0.0369,
-    "odds": -162,
+    "edge": -0.0482,
+    "odds": -170,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 5/10 below 7/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 16:00 EST",
+    "team": "ANA",
+    "matchup": "NJD @ ANA",
+    "player": "Beckett Sennecke",
+    "market": "player_points_alternate",
+    "line": 0.5,
+    "projection": 0.902,
+    "l10_hit_rate": 0.5,
+    "edge": 0.0426,
+    "odds": -166,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: points L10 5/10 below 7/10 or incomplete",
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2389,29 +2610,12 @@
     "line": 0.5,
     "projection": 1.061,
     "l10_hit_rate": 0.8,
-    "edge": 0.0328,
-    "odds": -162,
+    "edge": 0.0271,
+    "odds": -166,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: TOI below 16:30 or unverified",
-    "updated_at": "2027-01-01T08:12:55+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 16:00 EST",
-    "team": "ANA",
-    "matchup": "NJD @ ANA",
-    "player": "Jackson LaCombe",
-    "market": "player_points_alternate",
-    "line": 0.5,
-    "projection": 0.881,
-    "l10_hit_rate": 0.6,
-    "edge": 0.1009,
-    "odds": -148,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: points L10 6/10 below 7/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2423,12 +2627,46 @@
     "line": 0.5,
     "projection": 0.664,
     "l10_hit_rate": 0.3,
-    "edge": -0.0253,
-    "odds": -148,
+    "edge": -0.0221,
+    "odds": -146,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 3/10 below 7/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 16:00 EST",
+    "team": "ANA",
+    "matchup": "NJD @ ANA",
+    "player": "Jackson LaCombe",
+    "market": "player_points_alternate",
+    "line": 0.5,
+    "projection": 0.881,
+    "l10_hit_rate": 0.6,
+    "edge": 0.1109,
+    "odds": -142,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: points L10 6/10 below 7/10 or incomplete",
+    "updated_at": "2027-01-01T16:30:58+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 16:00 EST",
+    "team": "NJD",
+    "matchup": "NJD @ ANA",
+    "player": "Luke Hughes",
+    "market": "player_points_alternate",
+    "line": 0.5,
+    "projection": 0.673,
+    "l10_hit_rate": 0.5,
+    "edge": -0.1366,
+    "odds": -130,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: points L10 5/10 below 7/10 or incomplete",
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2445,24 +2683,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: TOI below 16:30 or unverified",
-    "updated_at": "2027-01-01T08:12:55+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 16:00 EST",
-    "team": "NJD",
-    "matchup": "NJD @ ANA",
-    "player": "Luke Hughes",
-    "market": "player_points_alternate",
-    "line": 0.5,
-    "projection": 0.673,
-    "l10_hit_rate": 0.5,
-    "edge": -0.1328,
-    "odds": -128,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: points L10 5/10 below 7/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2474,12 +2695,12 @@
     "line": 0.5,
     "projection": 0.788,
     "l10_hit_rate": 0.5,
-    "edge": -0.0116,
-    "odds": 100,
+    "edge": -0.0067,
+    "odds": 102,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: points L10 5/10 below 7/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2491,12 +2712,12 @@
     "line": 1.5,
     "projection": 1.098,
     "l10_hit_rate": 0.2,
-    "edge": 0.0137,
-    "odds": 162,
+    "edge": -0.0015,
+    "odds": 152,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2508,12 +2729,12 @@
     "line": 1.5,
     "projection": 1.103,
     "l10_hit_rate": 0.3,
-    "edge": -0.003,
-    "odds": 220,
+    "edge": -0.0131,
+    "odds": 210,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2525,12 +2746,29 @@
     "line": 1.5,
     "projection": 1.191,
     "l10_hit_rate": 0.2,
-    "edge": 0.0604,
-    "odds": 255,
+    "edge": 0.0643,
+    "odds": 260,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 16:00 EST",
+    "team": "NJD",
+    "matchup": "NJD @ ANA",
+    "player": "Nico Hischier",
+    "market": "player_points_alternate",
+    "line": 1.5,
+    "projection": 0.775,
+    "l10_hit_rate": 0.1,
+    "edge": -0.064,
+    "odds": 300,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2547,24 +2785,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:55+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 16:00 EST",
-    "team": "NJD",
-    "matchup": "NJD @ ANA",
-    "player": "Nico Hischier",
-    "market": "player_points_alternate",
-    "line": 1.5,
-    "projection": 0.775,
-    "l10_hit_rate": 0.1,
-    "edge": -0.052,
-    "odds": 320,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2576,29 +2797,12 @@
     "line": 1.5,
     "projection": 1.061,
     "l10_hit_rate": 0.2,
-    "edge": 0.0,
-    "odds": 330,
+    "edge": -0.0055,
+    "odds": 320,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: TOI below 16:30 or unverified",
-    "updated_at": "2027-01-01T08:12:55+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 16:00 EST",
-    "team": "ANA",
-    "matchup": "NJD @ ANA",
-    "player": "Jackson LaCombe",
-    "market": "player_points_alternate",
-    "line": 1.5,
-    "projection": 0.881,
-    "l10_hit_rate": 0.2,
-    "edge": -0.018,
-    "odds": 340,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2610,12 +2814,46 @@
     "line": 1.5,
     "projection": 0.664,
     "l10_hit_rate": 0.0,
-    "edge": 0.0873,
+    "edge": 0.0823,
+    "odds": 340,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
+    "updated_at": "2027-01-01T16:30:58+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 16:00 EST",
+    "team": "ANA",
+    "matchup": "NJD @ ANA",
+    "player": "Jackson LaCombe",
+    "market": "player_points_alternate",
+    "line": 1.5,
+    "projection": 0.881,
+    "l10_hit_rate": 0.2,
+    "edge": -0.0129,
     "odds": 350,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 16:00 EST",
+    "team": "NJD",
+    "matchup": "NJD @ ANA",
+    "player": "Jesper Bratt",
+    "market": "player_points_alternate",
+    "line": 1.5,
+    "projection": 0.608,
+    "l10_hit_rate": 0.0,
+    "edge": -0.0344,
+    "odds": 420,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: TOI below 16:30 or unverified",
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2632,24 +2870,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:55+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 16:00 EST",
-    "team": "NJD",
-    "matchup": "NJD @ ANA",
-    "player": "Jesper Bratt",
-    "market": "player_points_alternate",
-    "line": 1.5,
-    "projection": 0.608,
-    "l10_hit_rate": 0.0,
-    "edge": -0.0308,
-    "odds": 430,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: TOI below 16:30 or unverified",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2666,7 +2887,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2678,12 +2899,12 @@
     "line": 2.5,
     "projection": 1.098,
     "l10_hit_rate": 0.0,
-    "edge": -0.04,
-    "odds": 540,
+    "edge": -0.045,
+    "odds": 520,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2695,12 +2916,12 @@
     "line": 2.5,
     "projection": 1.103,
     "l10_hit_rate": 0.1,
-    "edge": 0.0556,
-    "odds": 800,
+    "edge": 0.049,
+    "odds": 750,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2712,12 +2933,12 @@
     "line": 2.5,
     "projection": 1.191,
     "l10_hit_rate": 0.2,
-    "edge": 0.0579,
-    "odds": 900,
+    "edge": 0.067,
+    "odds": 1000,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2734,7 +2955,24 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 16:00 EST",
+    "team": "NJD",
+    "matchup": "NJD @ ANA",
+    "player": "Arseny Gritsyuk",
+    "market": "player_points_alternate",
+    "line": 2.5,
+    "projection": 1.061,
+    "l10_hit_rate": 0.1,
+    "edge": -0.0164,
+    "odds": 1060,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: TOI below 16:30 or unverified",
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2751,7 +2989,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2768,7 +3006,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2780,29 +3018,12 @@
     "line": 2.5,
     "projection": 0.881,
     "l10_hit_rate": 0.0,
-    "edge": 0.0161,
-    "odds": 1200,
+    "edge": 0.0216,
+    "odds": 1300,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:55+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 16:00 EST",
-    "team": "NJD",
-    "matchup": "NJD @ ANA",
-    "player": "Arseny Gritsyuk",
-    "market": "player_points_alternate",
-    "line": 2.5,
-    "projection": 1.061,
-    "l10_hit_rate": 0.1,
-    "edge": -0.0072,
-    "odds": 1200,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: TOI below 16:30 or unverified",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2819,7 +3040,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: TOI below 16:30 or unverified",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2836,7 +3057,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2848,12 +3069,12 @@
     "line": 2.5,
     "projection": 0.788,
     "l10_hit_rate": 0.0,
-    "edge": -0.0294,
-    "odds": 1800,
+    "edge": -0.0323,
+    "odds": 1700,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2865,12 +3086,12 @@
     "line": 3.5,
     "projection": 4.522,
     "l10_hit_rate": 0.5,
-    "edge": 0.0154,
-    "odds": -138,
+    "edge": 0.03,
+    "odds": -130,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 5/10 below 6/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2887,7 +3108,7 @@
     "decision": "PLAY",
     "tier": "STRONG LEAN",
     "reason": "Active (3/3 L3, 19:40 TOI, PP1, #2 shots) vs NJD / Play: 7/10 L10, -2.0% edge.",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2904,7 +3125,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 7.6 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2916,12 +3137,12 @@
     "line": 3.5,
     "projection": 3.097,
     "l10_hit_rate": 0.2,
-    "edge": -0.0576,
-    "odds": 110,
+    "edge": -0.0401,
+    "odds": 118,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 7.7 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2938,7 +3159,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.3 SOG/g, 7.1 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2955,7 +3176,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 6.2 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2967,12 +3188,12 @@
     "line": 2.5,
     "projection": 2.278,
     "l10_hit_rate": 0.3,
-    "edge": -0.0627,
-    "odds": 130,
+    "edge": -0.0553,
+    "odds": 134,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.0 SOG/g, 7.3 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -2984,12 +3205,12 @@
     "line": 4.5,
     "projection": 4.522,
     "l10_hit_rate": 0.3,
-    "edge": 0.0036,
-    "odds": 165,
+    "edge": 0.0133,
+    "odds": 172,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 3/10 below 6/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3001,12 +3222,12 @@
     "line": 4.5,
     "projection": 3.097,
     "l10_hit_rate": 0.2,
-    "edge": 0.0503,
-    "odds": 235,
+    "edge": 0.0631,
+    "odds": 250,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 7.7 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3018,12 +3239,12 @@
     "line": 4.5,
     "projection": 2.552,
     "l10_hit_rate": 0.0,
-    "edge": 0.0571,
-    "odds": 470,
+    "edge": 0.054,
+    "odds": 460,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 6.2 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3040,7 +3261,24 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 2/10 below 6/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 16:00 EST",
+    "team": "NJD",
+    "matchup": "NJD @ ANA",
+    "player": "Jack Hughes",
+    "market": "player_shots_on_goal_alternate",
+    "line": 2.5,
+    "projection": 3.097,
+    "l10_hit_rate": 0.5,
+    "edge": -0.0314,
+    "odds": -215,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 7.7 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3057,7 +3295,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 6.2 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3074,7 +3312,7 @@
     "decision": "PLAY",
     "tier": "STRONG LEAN",
     "reason": "Active (3/3 L3, 19:40 TOI, PP1, #2 shots) vs NJD / Play: 7/10 L10, -2.0% edge.",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3086,12 +3324,12 @@
     "line": 2.5,
     "projection": 2.278,
     "l10_hit_rate": 0.3,
-    "edge": -0.0627,
-    "odds": 130,
+    "edge": -0.0553,
+    "odds": 134,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.0 SOG/g, 7.3 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3103,12 +3341,12 @@
     "line": 2.5,
     "projection": 2.52,
     "l10_hit_rate": 0.6,
-    "edge": -0.0017,
-    "odds": 146,
+    "edge": 0.0048,
+    "odds": 150,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.1 SOG/g, 7.5 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3125,7 +3363,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.3 SOG/g, 7.1 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3137,29 +3375,12 @@
     "line": 2.5,
     "projection": 2.555,
     "l10_hit_rate": 0.2,
-    "edge": -0.1492,
-    "odds": 178,
+    "edge": -0.1531,
+    "odds": 175,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 7.6 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 16:00 EST",
-    "team": "NJD",
-    "matchup": "NJD @ ANA",
-    "player": "Connor Brown",
-    "market": "player_shots_on_goal_alternate",
-    "line": 2.5,
-    "projection": 1.869,
-    "l10_hit_rate": 0.2,
-    "edge": -0.0128,
-    "odds": 235,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (1.7 SOG/g, 5.5 SOG/60, #8 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3171,12 +3392,29 @@
     "line": 2.5,
     "projection": 2.093,
     "l10_hit_rate": 0.2,
-    "edge": 0.122,
-    "odds": 230,
+    "edge": 0.1173,
+    "odds": 225,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.9 SOG/g, 6.6 SOG/60, #5 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 16:00 EST",
+    "team": "NJD",
+    "matchup": "NJD @ ANA",
+    "player": "Connor Brown",
+    "market": "player_shots_on_goal_alternate",
+    "line": 2.5,
+    "projection": 1.869,
+    "l10_hit_rate": 0.2,
+    "edge": -0.0173,
+    "odds": 230,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (1.7 SOG/g, 5.5 SOG/60, #8 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3188,12 +3426,12 @@
     "line": 2.5,
     "projection": 1.568,
     "l10_hit_rate": 0.1,
-    "edge": -0.0238,
-    "odds": 250,
+    "edge": -0.028,
+    "odds": 245,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.2 SOG/g, 3.7 SOG/60, #6 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3210,7 +3448,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (0.7 SOG/g, 2.9 SOG/60, #9 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3227,7 +3465,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 1/10 below 6/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3239,12 +3477,12 @@
     "line": 5.5,
     "projection": 4.522,
     "l10_hit_rate": 0.3,
-    "edge": 0.0293,
-    "odds": 330,
+    "edge": 0.018,
+    "odds": 310,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 3/10 below 6/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3256,12 +3494,12 @@
     "line": 5.5,
     "projection": 3.097,
     "l10_hit_rate": 0.2,
-    "edge": 0.0166,
-    "odds": 490,
+    "edge": 0.0194,
+    "odds": 500,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 7.7 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3273,12 +3511,12 @@
     "line": 1.5,
     "projection": 2.52,
     "l10_hit_rate": 0.8,
-    "edge": 0.0079,
-    "odds": -215,
+    "edge": 0.0183,
+    "odds": -205,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.1 SOG/g, 7.5 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3295,7 +3533,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.3 SOG/g, 7.1 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3312,7 +3550,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 7.6 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3329,7 +3567,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.9 SOG/g, 6.6 SOG/60, #5 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3341,12 +3579,12 @@
     "line": 1.5,
     "projection": 1.869,
     "l10_hit_rate": 0.6,
-    "edge": 0.0202,
-    "odds": -138,
+    "edge": 0.0255,
+    "odds": -135,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.7 SOG/g, 5.5 SOG/60, #8 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3358,12 +3596,12 @@
     "line": 1.5,
     "projection": 1.568,
     "l10_hit_rate": 0.3,
-    "edge": -0.0495,
-    "odds": -122,
+    "edge": -0.0556,
+    "odds": -125,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.2 SOG/g, 3.7 SOG/60, #6 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3375,12 +3613,12 @@
     "line": 1.5,
     "projection": 1.351,
     "l10_hit_rate": 0.1,
-    "edge": 0.0199,
-    "odds": -114,
+    "edge": 0.0288,
+    "odds": -110,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (0.7 SOG/g, 2.9 SOG/60, #9 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3392,12 +3630,12 @@
     "line": 3.5,
     "projection": 4.522,
     "l10_hit_rate": 0.5,
-    "edge": 0.0154,
-    "odds": -138,
+    "edge": 0.03,
+    "odds": -130,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: SOG L10 5/10 below 6/10 or incomplete",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3409,12 +3647,12 @@
     "line": 3.5,
     "projection": 3.097,
     "l10_hit_rate": 0.2,
-    "edge": -0.0576,
-    "odds": 110,
+    "edge": -0.0401,
+    "odds": 118,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 7.7 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3426,12 +3664,12 @@
     "line": 3.5,
     "projection": 2.552,
     "l10_hit_rate": 0.1,
-    "edge": 0.0442,
-    "odds": 205,
+    "edge": 0.0495,
+    "odds": 210,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 6.2 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3443,12 +3681,12 @@
     "line": 3.5,
     "projection": 3.411,
     "l10_hit_rate": 0.6,
-    "edge": 0.0513,
-    "odds": 225,
+    "edge": 0.0465,
+    "odds": 220,
     "decision": "PLAY",
     "tier": "STRONG LEAN",
-    "reason": "Active (3/3 L3, 19:40 TOI, PP1, #2 shots) vs NJD / Play: 6/10 L10, +5.1% edge.",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "reason": "Active (3/3 L3, 19:40 TOI, PP1, #2 shots) vs NJD / Play: 6/10 L10, +4.7% edge.",
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3460,12 +3698,12 @@
     "line": 3.5,
     "projection": 2.278,
     "l10_hit_rate": 0.3,
-    "edge": 0.0983,
-    "odds": 340,
+    "edge": 0.093,
+    "odds": 330,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.0 SOG/g, 7.3 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3477,29 +3715,12 @@
     "line": 3.5,
     "projection": 2.52,
     "l10_hit_rate": 0.4,
-    "edge": 0.0207,
-    "odds": 360,
+    "edge": 0.0276,
+    "odds": 375,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.1 SOG/g, 7.5 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 16:00 EST",
-    "team": "ANA",
-    "matchup": "NJD @ ANA",
-    "player": "Leo Carlsson",
-    "market": "player_shots_on_goal_alternate",
-    "line": 3.5,
-    "projection": 2.555,
-    "l10_hit_rate": 0.2,
-    "edge": -0.0571,
-    "odds": 430,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 7.6 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3511,114 +3732,29 @@
     "line": 3.5,
     "projection": 2.179,
     "l10_hit_rate": 0.2,
-    "edge": 0.0307,
-    "odds": 460,
+    "edge": 0.0151,
+    "odds": 415,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.3 SOG/g, 7.1 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:12:55+00:00"
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
     "start_et": "2027-01-01 16:00 EST",
-    "team": "SJS",
-    "matchup": "PHI @ SJS",
-    "player": "Ivar Stenberg",
-    "market": "player_points_alternate",
-    "line": 0.5,
-    "projection": 1.02,
-    "l10_hit_rate": 0.9,
-    "edge": -0.0292,
-    "odds": -180,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: season points hit rate below 65% or unverified",
-    "updated_at": "2027-01-01T08:13:00+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 16:00 EST",
-    "team": "SJS",
-    "matchup": "PHI @ SJS",
-    "player": "Will Smith",
-    "market": "player_points_alternate",
-    "line": 0.5,
-    "projection": 1.037,
-    "l10_hit_rate": 1.0,
-    "edge": -0.0403,
-    "odds": -178,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: season points hit rate below 65% or unverified",
-    "updated_at": "2027-01-01T08:13:00+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 16:00 EST",
-    "team": "PHI",
-    "matchup": "PHI @ SJS",
-    "player": "Matvei Michkov",
-    "market": "player_points_alternate",
-    "line": 0.5,
-    "projection": 0.743,
-    "l10_hit_rate": 0.6,
-    "edge": -0.0124,
-    "odds": -158,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: TOI below 16:30 or unverified",
-    "updated_at": "2027-01-01T08:13:00+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 16:00 EST",
-    "team": "PHI",
-    "matchup": "PHI @ SJS",
-    "player": "Travis Konecny",
-    "market": "player_points_alternate",
-    "line": 0.5,
-    "projection": 0.534,
+    "team": "ANA",
+    "matchup": "NJD @ ANA",
+    "player": "Leo Carlsson",
+    "market": "player_shots_on_goal_alternate",
+    "line": 3.5,
+    "projection": 2.555,
     "l10_hit_rate": 0.2,
-    "edge": -0.175,
-    "odds": -132,
+    "edge": -0.0626,
+    "odds": 415,
     "decision": "PASS",
     "tier": "PASS",
-    "reason": "Blocked: points L10 2/10 below 7/10 or incomplete",
-    "updated_at": "2027-01-01T08:13:00+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 16:00 EST",
-    "team": "PHI",
-    "matchup": "PHI @ SJS",
-    "player": "Trevor Zegras",
-    "market": "player_points_alternate",
-    "line": 0.5,
-    "projection": 0.577,
-    "l10_hit_rate": 0.4,
-    "edge": -0.1501,
-    "odds": -120,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: TOI below 16:30 or unverified",
-    "updated_at": "2027-01-01T08:13:00+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 16:00 EST",
-    "team": "PHI",
-    "matchup": "PHI @ SJS",
-    "player": "Christian Dvorak",
-    "market": "player_points_alternate",
-    "line": 0.5,
-    "projection": 0.848,
-    "l10_hit_rate": 0.5,
-    "edge": 0.0167,
-    "odds": 112,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: points L10 5/10 below 7/10 or incomplete",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 7.6 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:30:58+00:00"
   },
   {
     "sport": "NHL",
@@ -3635,7 +3771,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -3647,12 +3783,12 @@
     "line": 1.5,
     "projection": 1.02,
     "l10_hit_rate": 0.3,
-    "edge": -0.0586,
-    "odds": 280,
+    "edge": -0.0552,
+    "odds": 285,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -3669,7 +3805,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -3681,12 +3817,12 @@
     "line": 1.5,
     "projection": 0.743,
     "l10_hit_rate": 0.1,
-    "edge": -0.0826,
-    "odds": 330,
+    "edge": -0.0722,
+    "odds": 350,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: TOI below 16:30 or unverified",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -3698,12 +3834,12 @@
     "line": 1.5,
     "projection": 0.534,
     "l10_hit_rate": 0.1,
-    "edge": -0.0182,
-    "odds": 400,
+    "edge": -0.0105,
+    "odds": 420,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -3720,7 +3856,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: TOI below 16:30 or unverified",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -3737,7 +3873,109 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 16:00 EST",
+    "team": "SJS",
+    "matchup": "PHI @ SJS",
+    "player": "Ivar Stenberg",
+    "market": "player_points_alternate",
+    "line": 0.5,
+    "projection": 1.02,
+    "l10_hit_rate": 0.9,
+    "edge": -0.0343,
+    "odds": -184,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: season points hit rate below 65% or unverified",
+    "updated_at": "2027-01-01T16:31:04+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 16:00 EST",
+    "team": "SJS",
+    "matchup": "PHI @ SJS",
+    "player": "Will Smith",
+    "market": "player_points_alternate",
+    "line": 0.5,
+    "projection": 1.037,
+    "l10_hit_rate": 1.0,
+    "edge": -0.0479,
+    "odds": -184,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: season points hit rate below 65% or unverified",
+    "updated_at": "2027-01-01T16:31:04+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 16:00 EST",
+    "team": "PHI",
+    "matchup": "PHI @ SJS",
+    "player": "Matvei Michkov",
+    "market": "player_points_alternate",
+    "line": 0.5,
+    "projection": 0.743,
+    "l10_hit_rate": 0.6,
+    "edge": 0.0132,
+    "odds": -142,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: TOI below 16:30 or unverified",
+    "updated_at": "2027-01-01T16:31:04+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 16:00 EST",
+    "team": "PHI",
+    "matchup": "PHI @ SJS",
+    "player": "Travis Konecny",
+    "market": "player_points_alternate",
+    "line": 0.5,
+    "projection": 0.534,
+    "l10_hit_rate": 0.2,
+    "edge": -0.175,
+    "odds": -132,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: points L10 2/10 below 7/10 or incomplete",
+    "updated_at": "2027-01-01T16:31:04+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 16:00 EST",
+    "team": "PHI",
+    "matchup": "PHI @ SJS",
+    "player": "Trevor Zegras",
+    "market": "player_points_alternate",
+    "line": 0.5,
+    "projection": 0.577,
+    "l10_hit_rate": 0.4,
+    "edge": -0.1395,
+    "odds": -115,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: TOI below 16:30 or unverified",
+    "updated_at": "2027-01-01T16:31:04+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 16:00 EST",
+    "team": "PHI",
+    "matchup": "PHI @ SJS",
+    "player": "Christian Dvorak",
+    "market": "player_points_alternate",
+    "line": 0.5,
+    "projection": 0.848,
+    "l10_hit_rate": 0.5,
+    "edge": 0.0254,
+    "odds": 116,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: points L10 5/10 below 7/10 or incomplete",
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -3749,12 +3987,12 @@
     "line": 2.5,
     "projection": 1.449,
     "l10_hit_rate": 0.2,
-    "edge": 0.0009,
-    "odds": 440,
+    "edge": -0.0026,
+    "odds": 430,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -3771,7 +4009,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -3788,7 +4026,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -3800,12 +4038,12 @@
     "line": 2.5,
     "projection": 0.743,
     "l10_hit_rate": 0.0,
-    "edge": -0.0519,
-    "odds": 1200,
+    "edge": -0.0464,
+    "odds": 1300,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: TOI below 16:30 or unverified",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -3822,7 +4060,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -3839,7 +4077,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: TOI below 16:30 or unverified",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -3851,12 +4089,12 @@
     "line": 2.5,
     "projection": 0.848,
     "l10_hit_rate": 0.0,
-    "edge": -0.0202,
-    "odds": 2200,
+    "edge": -0.0244,
+    "odds": 2000,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -3873,7 +4111,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 6.5 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -3885,12 +4123,12 @@
     "line": 2.5,
     "projection": 2.306,
     "l10_hit_rate": 0.4,
-    "edge": 0.002,
-    "odds": 126,
+    "edge": -0.006,
+    "odds": 122,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 8.8 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -3902,12 +4140,12 @@
     "line": 1.5,
     "projection": 1.459,
     "l10_hit_rate": 0.3,
-    "edge": -0.1376,
-    "odds": -188,
+    "edge": -0.1251,
+    "odds": -178,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.3 SOG/g, 4.6 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -3919,12 +4157,12 @@
     "line": 1.5,
     "projection": 1.713,
     "l10_hit_rate": 0.6,
-    "edge": -0.0768,
-    "odds": -130,
+    "edge": -0.073,
+    "odds": -128,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.7 SOG/g, 6.1 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -3941,7 +4179,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.6 SOG/g, 6.0 SOG/60, #5 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -3953,12 +4191,12 @@
     "line": 5.5,
     "projection": 3.556,
     "l10_hit_rate": 0.0,
-    "edge": 0.0426,
-    "odds": 500,
+    "edge": 0.0398,
+    "odds": 490,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.1 SOG/g, 9.1 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -3970,12 +4208,12 @@
     "line": 2.5,
     "projection": 3.556,
     "l10_hit_rate": 0.6,
-    "edge": -0.0546,
-    "odds": -215,
+    "edge": -0.0596,
+    "odds": -220,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.1 SOG/g, 9.1 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -3987,12 +4225,12 @@
     "line": 2.5,
     "projection": 2.306,
     "l10_hit_rate": 0.4,
-    "edge": 0.002,
-    "odds": 126,
+    "edge": -0.006,
+    "odds": 122,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 8.8 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -4009,7 +4247,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.3 SOG/g, 4.6 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -4021,12 +4259,12 @@
     "line": 2.5,
     "projection": 1.584,
     "l10_hit_rate": 0.3,
-    "edge": -0.0976,
-    "odds": 210,
+    "edge": -0.1029,
+    "odds": 205,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.9 SOG/g, 7.1 SOG/60, #8 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -4043,7 +4281,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 6.5 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -4060,7 +4298,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 8.6 SOG/60, #5 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -4077,7 +4315,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.6 SOG/g, 6.0 SOG/60, #5 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -4094,7 +4332,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.5 SOG/g, 6.5 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -4111,7 +4349,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.7 SOG/g, 6.1 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -4123,12 +4361,12 @@
     "line": 2.5,
     "projection": 1.602,
     "l10_hit_rate": 0.1,
-    "edge": 0.0154,
-    "odds": 310,
+    "edge": 0.0123,
+    "odds": 305,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.2 SOG/g, 4.1 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -4145,58 +4383,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.1 SOG/g, 9.1 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:00+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 16:00 EST",
-    "team": "SJS",
-    "matchup": "PHI @ SJS",
-    "player": "Macklin Celebrini",
-    "market": "player_shots_on_goal_alternate",
-    "line": 3.5,
-    "projection": 3.556,
-    "l10_hit_rate": 0.3,
-    "edge": 0.0211,
-    "odds": 114,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (3.1 SOG/g, 9.1 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:00+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 16:00 EST",
-    "team": "SJS",
-    "matchup": "PHI @ SJS",
-    "player": "Will Smith",
-    "market": "player_shots_on_goal_alternate",
-    "line": 3.5,
-    "projection": 2.306,
-    "l10_hit_rate": 0.2,
-    "edge": -0.0661,
-    "odds": 310,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 8.8 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:00+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 16:00 EST",
-    "team": "PHI",
-    "matchup": "PHI @ SJS",
-    "player": "Travis Konecny",
-    "market": "player_shots_on_goal_alternate",
-    "line": 3.5,
-    "projection": 1.459,
-    "l10_hit_rate": 0.0,
-    "edge": -0.0427,
-    "odds": 415,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (1.3 SOG/g, 4.6 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -4208,12 +4395,12 @@
     "line": 1.5,
     "projection": 1.459,
     "l10_hit_rate": 0.3,
-    "edge": -0.1376,
-    "odds": -188,
+    "edge": -0.1251,
+    "odds": -178,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.3 SOG/g, 4.6 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -4230,7 +4417,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 6.5 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -4247,7 +4434,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.9 SOG/g, 7.1 SOG/60, #8 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -4259,12 +4446,12 @@
     "line": 1.5,
     "projection": 2.045,
     "l10_hit_rate": 0.6,
-    "edge": -0.0902,
-    "odds": -144,
+    "edge": -0.0935,
+    "odds": -146,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 8.6 SOG/60, #5 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -4276,12 +4463,12 @@
     "line": 1.5,
     "projection": 1.707,
     "l10_hit_rate": 0.5,
-    "edge": -0.0571,
-    "odds": -138,
+    "edge": -0.0606,
+    "odds": -140,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.5 SOG/g, 6.5 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -4298,7 +4485,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.6 SOG/g, 6.0 SOG/60, #5 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -4310,12 +4497,12 @@
     "line": 1.5,
     "projection": 1.713,
     "l10_hit_rate": 0.6,
-    "edge": -0.0768,
-    "odds": -130,
+    "edge": -0.073,
+    "odds": -128,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.7 SOG/g, 6.1 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -4327,12 +4514,63 @@
     "line": 1.5,
     "projection": 1.602,
     "l10_hit_rate": 0.2,
-    "edge": -0.0654,
-    "odds": -104,
+    "edge": -0.0701,
+    "odds": -106,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.2 SOG/g, 4.1 SOG/60, #7 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:00+00:00"
+    "updated_at": "2027-01-01T16:31:04+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 16:00 EST",
+    "team": "SJS",
+    "matchup": "PHI @ SJS",
+    "player": "Macklin Celebrini",
+    "market": "player_shots_on_goal_alternate",
+    "line": 3.5,
+    "projection": 3.556,
+    "l10_hit_rate": 0.3,
+    "edge": 0.0254,
+    "odds": 116,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (3.1 SOG/g, 9.1 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:31:04+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 16:00 EST",
+    "team": "SJS",
+    "matchup": "PHI @ SJS",
+    "player": "Will Smith",
+    "market": "player_shots_on_goal_alternate",
+    "line": 3.5,
+    "projection": 2.306,
+    "l10_hit_rate": 0.2,
+    "edge": -0.0691,
+    "odds": 305,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (2.6 SOG/g, 8.8 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:31:04+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 16:00 EST",
+    "team": "PHI",
+    "matchup": "PHI @ SJS",
+    "player": "Travis Konecny",
+    "market": "player_shots_on_goal_alternate",
+    "line": 3.5,
+    "projection": 1.459,
+    "l10_hit_rate": 0.0,
+    "edge": -0.0372,
+    "odds": 430,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (1.3 SOG/g, 4.6 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:31:04+00:00"
   },
   {
     "sport": "NHL",
@@ -4344,12 +4582,12 @@
     "line": 1.5,
     "projection": 1.468,
     "l10_hit_rate": 0.2,
-    "edge": 0.0114,
-    "odds": 128,
+    "edge": 0.0036,
+    "odds": 124,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:13:06+00:00"
+    "updated_at": "2027-01-01T16:31:10+00:00"
   },
   {
     "sport": "NHL",
@@ -4361,12 +4599,12 @@
     "line": 1.5,
     "projection": 1.261,
     "l10_hit_rate": 0.3,
-    "edge": -0.062,
-    "odds": 158,
+    "edge": -0.0681,
+    "odds": 154,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:13:06+00:00"
+    "updated_at": "2027-01-01T16:31:10+00:00"
   },
   {
     "sport": "NHL",
@@ -4383,7 +4621,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:13:06+00:00"
+    "updated_at": "2027-01-01T16:31:10+00:00"
   },
   {
     "sport": "NHL",
@@ -4400,7 +4638,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
-    "updated_at": "2027-01-01T08:13:06+00:00"
+    "updated_at": "2027-01-01T16:31:10+00:00"
   },
   {
     "sport": "NHL",
@@ -4412,12 +4650,12 @@
     "line": 1.5,
     "projection": 0.784,
     "l10_hit_rate": 0.1,
-    "edge": -0.0714,
-    "odds": 500,
+    "edge": -0.0802,
+    "odds": 470,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: TOI below 16:30 or unverified",
-    "updated_at": "2027-01-01T08:13:06+00:00"
+    "updated_at": "2027-01-01T16:31:10+00:00"
   },
   {
     "sport": "NHL",
@@ -4429,12 +4667,12 @@
     "line": 0.5,
     "projection": 0.784,
     "l10_hit_rate": 0.5,
-    "edge": -0.0098,
-    "odds": -104,
+    "edge": -0.0261,
+    "odds": -111,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: TOI below 16:30 or unverified",
-    "updated_at": "2027-01-01T08:13:06+00:00"
+    "updated_at": "2027-01-01T16:31:10+00:00"
   },
   {
     "sport": "NHL",
@@ -4442,16 +4680,84 @@
     "team": "MIN",
     "matchup": "MIN @ PIT",
     "player": "Kirill Kaprizov",
-    "market": "player_shots_on_goal_alternate",
+    "market": "player_points_alternate",
     "line": 2.5,
-    "projection": 2.166,
-    "l10_hit_rate": 0.3,
-    "edge": -0.0333,
-    "odds": -140,
+    "projection": 1.468,
+    "l10_hit_rate": 0.0,
+    "edge": 0.0077,
+    "odds": 420,
     "decision": "PASS",
     "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 5.2 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:06+00:00"
+    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
+    "updated_at": "2027-01-01T16:31:10+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 18:00 EST",
+    "team": "MIN",
+    "matchup": "MIN @ PIT",
+    "player": "Matt Boldy",
+    "market": "player_points_alternate",
+    "line": 2.5,
+    "projection": 1.261,
+    "l10_hit_rate": 0.0,
+    "edge": -0.0218,
+    "odds": 520,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
+    "updated_at": "2027-01-01T16:31:10+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 18:00 EST",
+    "team": "MIN",
+    "matchup": "MIN @ PIT",
+    "player": "Quinn Hughes",
+    "market": "player_points_alternate",
+    "line": 2.5,
+    "projection": 1.351,
+    "l10_hit_rate": 0.0,
+    "edge": -0.0742,
+    "odds": 680,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
+    "updated_at": "2027-01-01T16:31:10+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 18:00 EST",
+    "team": "MIN",
+    "matchup": "MIN @ PIT",
+    "player": "Joel Eriksson Ek",
+    "market": "player_points_alternate",
+    "line": 2.5,
+    "projection": 0.714,
+    "l10_hit_rate": 0.0,
+    "edge": -0.0479,
+    "odds": 750,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: projection cushion below 0.35; projection cushion below 0.35; no positive raw projection edge",
+    "updated_at": "2027-01-01T16:31:10+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 18:00 EST",
+    "team": "MIN",
+    "matchup": "MIN @ PIT",
+    "player": "Maxim Shabanov",
+    "market": "player_points_alternate",
+    "line": 2.5,
+    "projection": 0.784,
+    "l10_hit_rate": 0.1,
+    "edge": -0.0149,
+    "odds": 1500,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: TOI below 16:30 or unverified",
+    "updated_at": "2027-01-01T16:31:10+00:00"
   },
   {
     "sport": "NHL",
@@ -4463,12 +4769,29 @@
     "line": 2.5,
     "projection": 2.938,
     "l10_hit_rate": 0.4,
-    "edge": 0.0213,
-    "odds": -140,
+    "edge": 0.0112,
+    "odds": -146,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 7.6 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:06+00:00"
+    "updated_at": "2027-01-01T16:31:10+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 18:00 EST",
+    "team": "MIN",
+    "matchup": "MIN @ PIT",
+    "player": "Kirill Kaprizov",
+    "market": "player_shots_on_goal_alternate",
+    "line": 2.5,
+    "projection": 2.166,
+    "l10_hit_rate": 0.3,
+    "edge": -0.0298,
+    "odds": -138,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 5.2 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:31:10+00:00"
   },
   {
     "sport": "NHL",
@@ -4480,12 +4803,12 @@
     "line": 2.5,
     "projection": 3.054,
     "l10_hit_rate": 0.7,
-    "edge": 0.0626,
-    "odds": -102,
+    "edge": 0.0578,
+    "odds": -104,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.4 SOG/g, 7.1 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:06+00:00"
+    "updated_at": "2027-01-01T16:31:10+00:00"
   },
   {
     "sport": "NHL",
@@ -4502,7 +4825,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.9 SOG/g, 6.4 SOG/60, #3 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2027-01-01T08:13:06+00:00"
+    "updated_at": "2027-01-01T16:31:10+00:00"
   },
   {
     "sport": "NHL",
@@ -4514,12 +4837,12 @@
     "line": 2.5,
     "projection": 1.76,
     "l10_hit_rate": 0.2,
-    "edge": -0.1042,
-    "odds": 146,
+    "edge": -0.1009,
+    "odds": 148,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.4 SOG/g, 4.9 SOG/60, #5 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:06+00:00"
+    "updated_at": "2027-01-01T16:31:10+00:00"
   },
   {
     "sport": "NHL",
@@ -4531,12 +4854,12 @@
     "line": 2.5,
     "projection": 2.413,
     "l10_hit_rate": 0.3,
-    "edge": -0.1328,
-    "odds": 154,
+    "edge": -0.1391,
+    "odds": 150,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.2 SOG/g, 7.2 SOG/60, #7 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2027-01-01T08:13:06+00:00"
+    "updated_at": "2027-01-01T16:31:10+00:00"
   },
   {
     "sport": "NHL",
@@ -4548,12 +4871,12 @@
     "line": 2.5,
     "projection": 2.165,
     "l10_hit_rate": 0.3,
-    "edge": -0.0343,
-    "odds": 172,
+    "edge": -0.0303,
+    "odds": 175,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.1 SOG/g, 6.5 SOG/60, #4 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2027-01-01T08:13:06+00:00"
+    "updated_at": "2027-01-01T16:31:10+00:00"
   },
   {
     "sport": "NHL",
@@ -4565,29 +4888,12 @@
     "line": 2.5,
     "projection": 1.973,
     "l10_hit_rate": 0.2,
-    "edge": -0.0317,
-    "odds": 215,
+    "edge": -0.0533,
+    "odds": 195,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.7 SOG/g, 4.6 SOG/60, #6 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2027-01-01T08:13:06+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 18:00 EST",
-    "team": "MIN",
-    "matchup": "MIN @ PIT",
-    "player": "Matt Boldy",
-    "market": "player_shots_on_goal_alternate",
-    "line": 5.5,
-    "projection": 3.556,
-    "l10_hit_rate": 0.1,
-    "edge": -0.019,
-    "odds": 450,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (3.3 SOG/g, 9.4 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:06+00:00"
+    "updated_at": "2027-01-01T16:31:10+00:00"
   },
   {
     "sport": "NHL",
@@ -4604,7 +4910,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.3 SOG/g, 9.4 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:06+00:00"
+    "updated_at": "2027-01-01T16:31:10+00:00"
   },
   {
     "sport": "NHL",
@@ -4616,12 +4922,12 @@
     "line": 3.5,
     "projection": 2.938,
     "l10_hit_rate": 0.2,
-    "edge": -0.0613,
-    "odds": 175,
+    "edge": -0.0653,
+    "odds": 172,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 7.6 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:06+00:00"
+    "updated_at": "2027-01-01T16:31:10+00:00"
   },
   {
     "sport": "NHL",
@@ -4638,7 +4944,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 5.2 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:06+00:00"
+    "updated_at": "2027-01-01T16:31:10+00:00"
   },
   {
     "sport": "NHL",
@@ -4650,12 +4956,12 @@
     "line": 3.5,
     "projection": 3.054,
     "l10_hit_rate": 0.3,
-    "edge": -0.0012,
-    "odds": 235,
+    "edge": 0.0032,
+    "odds": 240,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.4 SOG/g, 7.1 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:06+00:00"
+    "updated_at": "2027-01-01T16:31:10+00:00"
   },
   {
     "sport": "NHL",
@@ -4672,24 +4978,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.9 SOG/g, 6.4 SOG/60, #3 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2027-01-01T08:13:06+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 18:00 EST",
-    "team": "PIT",
-    "matchup": "MIN @ PIT",
-    "player": "Bryan Rust",
-    "market": "player_shots_on_goal_alternate",
-    "line": 3.5,
-    "projection": 2.413,
-    "l10_hit_rate": 0.1,
-    "edge": -0.0846,
-    "odds": 365,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.2 SOG/g, 7.2 SOG/60, #7 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2027-01-01T08:13:06+00:00"
+    "updated_at": "2027-01-01T16:31:10+00:00"
   },
   {
     "sport": "NHL",
@@ -4706,7 +4995,24 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.4 SOG/g, 4.9 SOG/60, #5 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:06+00:00"
+    "updated_at": "2027-01-01T16:31:10+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 18:00 EST",
+    "team": "PIT",
+    "matchup": "MIN @ PIT",
+    "player": "Bryan Rust",
+    "market": "player_shots_on_goal_alternate",
+    "line": 3.5,
+    "projection": 2.413,
+    "l10_hit_rate": 0.1,
+    "edge": -0.0801,
+    "odds": 375,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (2.2 SOG/g, 7.2 SOG/60, #7 on team); needs 3.2/9.5 and Top-2 B2B caution.",
+    "updated_at": "2027-01-01T16:31:10+00:00"
   },
   {
     "sport": "NHL",
@@ -4723,7 +5029,24 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.1 SOG/g, 6.5 SOG/60, #4 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2027-01-01T08:13:06+00:00"
+    "updated_at": "2027-01-01T16:31:10+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 18:00 EST",
+    "team": "PIT",
+    "matchup": "MIN @ PIT",
+    "player": "Erik Karlsson",
+    "market": "player_shots_on_goal_alternate",
+    "line": 3.5,
+    "projection": 1.973,
+    "l10_hit_rate": 0.1,
+    "edge": 0.021,
+    "odds": 490,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (1.7 SOG/g, 4.6 SOG/60, #6 on team); needs 3.2/9.5 and Top-2 B2B caution.",
+    "updated_at": "2027-01-01T16:31:10+00:00"
   },
   {
     "sport": "NHL",
@@ -4735,80 +5058,29 @@
     "line": 6.5,
     "projection": 3.556,
     "l10_hit_rate": 0.0,
-    "edge": 0.021,
-    "odds": 950,
+    "edge": 0.0163,
+    "odds": 900,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (3.3 SOG/g, 9.4 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:06+00:00"
+    "updated_at": "2027-01-01T16:31:10+00:00"
   },
   {
     "sport": "NHL",
     "start_et": "2027-01-01 18:00 EST",
-    "team": "MIN",
+    "team": "PIT",
     "matchup": "MIN @ PIT",
-    "player": "Matt Boldy",
+    "player": "Evgeni Malkin",
     "market": "player_shots_on_goal_alternate",
-    "line": 4.5,
-    "projection": 3.556,
-    "l10_hit_rate": 0.3,
-    "edge": 0.0131,
-    "odds": 220,
+    "line": 1.5,
+    "projection": 2.095,
+    "l10_hit_rate": 0.5,
+    "edge": -0.1161,
+    "odds": -220,
     "decision": "PASS",
     "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (3.3 SOG/g, 9.4 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:06+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 18:00 EST",
-    "team": "MIN",
-    "matchup": "MIN @ PIT",
-    "player": "Joel Eriksson Ek",
-    "market": "player_shots_on_goal_alternate",
-    "line": 4.5,
-    "projection": 2.938,
-    "l10_hit_rate": 0.1,
-    "edge": -0.0245,
-    "odds": 375,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 7.6 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:06+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 18:00 EST",
-    "team": "MIN",
-    "matchup": "MIN @ PIT",
-    "player": "Kirill Kaprizov",
-    "market": "player_shots_on_goal_alternate",
-    "line": 4.5,
-    "projection": 2.166,
-    "l10_hit_rate": 0.1,
-    "edge": -0.0461,
-    "odds": 410,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 5.2 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:06+00:00"
-  },
-  {
-    "sport": "NHL",
-    "start_et": "2027-01-01 18:00 EST",
-    "team": "MIN",
-    "matchup": "MIN @ PIT",
-    "player": "Quinn Hughes",
-    "market": "player_shots_on_goal_alternate",
-    "line": 4.5,
-    "projection": 3.054,
-    "l10_hit_rate": 0.2,
-    "edge": -0.0236,
-    "odds": 530,
-    "decision": "PASS",
-    "tier": "PASS",
-    "reason": "Blocked: Pass-first/low volume (3.4 SOG/g, 7.1 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:06+00:00"
+    "reason": "Blocked: Pass-first/low volume (1.9 SOG/g, 6.4 SOG/60, #3 on team); needs 3.2/9.5 and Top-2 B2B caution.",
+    "updated_at": "2027-01-01T16:31:10+00:00"
   },
   {
     "sport": "NHL",
@@ -4825,7 +5097,7 @@
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.4 SOG/g, 4.9 SOG/60, #5 on team); needs 3.2/9.5 and Top-2",
-    "updated_at": "2027-01-01T08:13:06+00:00"
+    "updated_at": "2027-01-01T16:31:10+00:00"
   },
   {
     "sport": "NHL",
@@ -4837,12 +5109,12 @@
     "line": 1.5,
     "projection": 2.413,
     "l10_hit_rate": 0.6,
-    "edge": -0.1069,
-    "odds": -205,
+    "edge": -0.0992,
+    "odds": -198,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.2 SOG/g, 7.2 SOG/60, #7 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2027-01-01T08:13:06+00:00"
+    "updated_at": "2027-01-01T16:31:10+00:00"
   },
   {
     "sport": "NHL",
@@ -4854,12 +5126,12 @@
     "line": 1.5,
     "projection": 2.165,
     "l10_hit_rate": 0.6,
-    "edge": -0.0337,
-    "odds": -188,
+    "edge": -0.016,
+    "odds": -174,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (2.1 SOG/g, 6.5 SOG/60, #4 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2027-01-01T08:13:06+00:00"
+    "updated_at": "2027-01-01T16:31:10+00:00"
   },
   {
     "sport": "NHL",
@@ -4871,11 +5143,113 @@
     "line": 1.5,
     "projection": 1.973,
     "l10_hit_rate": 0.4,
-    "edge": -0.0187,
-    "odds": -144,
+    "edge": -0.044,
+    "odds": -160,
     "decision": "PASS",
     "tier": "PASS",
     "reason": "Blocked: Pass-first/low volume (1.7 SOG/g, 4.6 SOG/60, #6 on team); needs 3.2/9.5 and Top-2 B2B caution.",
-    "updated_at": "2027-01-01T08:13:06+00:00"
+    "updated_at": "2027-01-01T16:31:10+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 18:00 EST",
+    "team": "MIN",
+    "matchup": "MIN @ PIT",
+    "player": "Matt Boldy",
+    "market": "player_shots_on_goal_alternate",
+    "line": 5.5,
+    "projection": 3.556,
+    "l10_hit_rate": 0.1,
+    "edge": -0.0259,
+    "odds": 430,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (3.3 SOG/g, 9.4 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:31:10+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 18:00 EST",
+    "team": "MIN",
+    "matchup": "MIN @ PIT",
+    "player": "Joel Eriksson Ek",
+    "market": "player_shots_on_goal_alternate",
+    "line": 5.5,
+    "projection": 2.938,
+    "l10_hit_rate": 0.1,
+    "edge": -0.0246,
+    "odds": 750,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 7.6 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:31:10+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 18:00 EST",
+    "team": "MIN",
+    "matchup": "MIN @ PIT",
+    "player": "Matt Boldy",
+    "market": "player_shots_on_goal_alternate",
+    "line": 4.5,
+    "projection": 3.556,
+    "l10_hit_rate": 0.3,
+    "edge": 0.0131,
+    "odds": 220,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (3.3 SOG/g, 9.4 SOG/60, #1 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:31:10+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 18:00 EST",
+    "team": "MIN",
+    "matchup": "MIN @ PIT",
+    "player": "Joel Eriksson Ek",
+    "market": "player_shots_on_goal_alternate",
+    "line": 4.5,
+    "projection": 2.938,
+    "l10_hit_rate": 0.1,
+    "edge": -0.0313,
+    "odds": 360,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (2.5 SOG/g, 7.6 SOG/60, #2 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:31:10+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 18:00 EST",
+    "team": "MIN",
+    "matchup": "MIN @ PIT",
+    "player": "Kirill Kaprizov",
+    "market": "player_shots_on_goal_alternate",
+    "line": 4.5,
+    "projection": 2.166,
+    "l10_hit_rate": 0.1,
+    "edge": -0.0541,
+    "odds": 390,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (1.8 SOG/g, 5.2 SOG/60, #4 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:31:10+00:00"
+  },
+  {
+    "sport": "NHL",
+    "start_et": "2027-01-01 18:00 EST",
+    "team": "MIN",
+    "matchup": "MIN @ PIT",
+    "player": "Quinn Hughes",
+    "market": "player_shots_on_goal_alternate",
+    "line": 4.5,
+    "projection": 3.054,
+    "l10_hit_rate": 0.2,
+    "edge": -0.0187,
+    "odds": 550,
+    "decision": "PASS",
+    "tier": "PASS",
+    "reason": "Blocked: Pass-first/low volume (3.4 SOG/g, 7.1 SOG/60, #3 on team); needs 3.2/9.5 and Top-2",
+    "updated_at": "2027-01-01T16:31:10+00:00"
   }
 ]

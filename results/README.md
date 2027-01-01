@@ -1,6 +1,6 @@
 # NHL Player Props — 2027-01-01
 
-Conservative research output only; not a betting instruction. Official NHL games: 5; locked games: 0; exact Odds API fixtures: 5; archived quote snapshots added: 287; final grades recorded: 653.
+Conservative research output only; not a betting instruction. Official NHL games: 5; locked games: 0; exact Odds API fixtures: 5; archived quote snapshots added: 309; final grades recorded: 0.
 
 ## TOP PRIORITY Props (75.0%+ Win %)
 
@@ -12,10 +12,11 @@ Conservative research output only; not a betting instruction. Official NHL games
 
 | ET | Team (Game) | Player | Pick / Odds | Proj / L10 | Win % | Mkt % | Edge | Decision | Reason |
 |---|---|---|---|---|---|---|---|---|---|
-| 2:00 PM | NSH (FLA @ NSH) | Steven Stamkos | O0.5 Pts (-174) | 0.80 / 7/10 | 73.8% | 63.5% | +10.3% | STRONG LEAN (66.5) | PP1 usage; strong scoring rate supports projection |
+| 2:00 PM | NSH (FLA @ NSH) | Steven Stamkos | O0.5 Pts (-166) | 0.80 / 7/10 | 73.8% | 62.4% | +11.4% | STRONG LEAN (66.9) | PP1 usage; strong scoring rate supports projection |
 | 4:00 PM | NJD (NJD @ ANA) | Luke Evangelista | O1.5 SOG (-138) | 2.09 / 7/10 | 70.0% | 58.0% | +12.0% | STRONG LEAN (64.0) | Top line usage; modest shot volume tempers projection |
-| 2:00 PM | FLA (FLA @ NSH) | Aleksander Barkov | O0.5 Pts (-188) | 0.85 / 10/10 | 70.0% | 65.3% | +4.7% | STRONG LEAN (62.1) | Top line usage; modest scoring rate tempers projection |
-| 2:00 PM | FLA (FLA @ NSH) | Brad Marchand | O1.5 SOG (-140) | 2.12 / 6/10 | 70.0% | 58.3% | +11.7% | STRONG LEAN (60.5) | Depth role; modest shot volume tempers projection |
+| 2:00 PM | NSH (FLA @ NSH) | Filip Forsberg | O0.5 Pts (-220) | 0.99 / 7/10 | 71.4% | 68.8% | +2.7% | STRONG LEAN (63.1) | PP1 usage; strong scoring rate supports projection |
+| 2:00 PM | FLA (FLA @ NSH) | Aleksander Barkov | O0.5 Pts (-194) | 0.85 / 10/10 | 70.0% | 66.0% | +4.0% | STRONG LEAN (61.8) | Top line usage; modest scoring rate tempers projection |
+| 2:00 PM | FLA (FLA @ NSH) | Brad Marchand | O1.5 SOG (-138) | 2.12 / 6/10 | 70.0% | 58.0% | +12.0% | STRONG LEAN (60.6) | Depth role; modest shot volume tempers projection |
 
 ## Live Odds & API Credit Audit
 
@@ -24,8 +25,8 @@ Conservative research output only; not a betting instruction. Official NHL games
 - Main and alternate quotes worse than -220 are excluded; Over-only alternate lines are eligible.
 - Automatic slate selection prioritizes any games today, including already-started games; otherwise it searches official schedule weeks up to 400 days and fails without overwriting outputs if no slate is found.
 - Latest Odds API response headers:
-  - `x-requests-remaining`: `19868`
-  - `x-requests-used`: `132`
+  - `x-requests-remaining`: `19693`
+  - `x-requests-used`: `307`
   - `x-requests-last`: `2`
 - Availability exclusions (offered players; injury, inactivity, or unverifiable data):
   - None recorded.
