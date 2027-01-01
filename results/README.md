@@ -1,20 +1,21 @@
-# NHL Player Props — 2026-12-31
+# NHL Player Props — 2027-01-01
 
-Conservative research output only; not a betting instruction. Official NHL games: 8; locked games: 8; exact Odds API fixtures: 0; archived quote snapshots added: 0; final grades recorded: 668.
+Conservative research output only; not a betting instruction. Official NHL games: 5; locked games: 0; exact Odds API fixtures: 5; archived quote snapshots added: 287; final grades recorded: 653.
 
 ## TOP PRIORITY Props (75.0%+ Win %)
 
 | ET | Team (Game) | Player | Pick / Odds | Proj / L10 | Win % | Mkt % | Edge | Decision | Reason |
 |---|---|---|---|---|---|---|---|---|---|
-
-No qualifying props.
+| 2:00 PM | FLA (FLA @ NSH) | Matthew Tkachuk | O0.5 Pts (-215) | 1.10 / 6/10 | 75.0% | 68.2% | +6.8% | TOP PRIORITY (66.3) | PP1 usage; strong scoring rate supports projection |
 
 ## STRONG LEAN Props (70.0%–74.9% Win % — Selective)
 
 | ET | Team (Game) | Player | Pick / Odds | Proj / L10 | Win % | Mkt % | Edge | Decision | Reason |
 |---|---|---|---|---|---|---|---|---|---|
-
-No qualifying props.
+| 2:00 PM | NSH (FLA @ NSH) | Steven Stamkos | O0.5 Pts (-174) | 0.80 / 7/10 | 73.8% | 63.5% | +10.3% | STRONG LEAN (66.5) | PP1 usage; strong scoring rate supports projection |
+| 4:00 PM | NJD (NJD @ ANA) | Luke Evangelista | O1.5 SOG (-138) | 2.09 / 7/10 | 70.0% | 58.0% | +12.0% | STRONG LEAN (64.0) | Top line usage; modest shot volume tempers projection |
+| 2:00 PM | FLA (FLA @ NSH) | Aleksander Barkov | O0.5 Pts (-188) | 0.85 / 10/10 | 70.0% | 65.3% | +4.7% | STRONG LEAN (62.1) | Top line usage; modest scoring rate tempers projection |
+| 2:00 PM | FLA (FLA @ NSH) | Brad Marchand | O1.5 SOG (-140) | 2.12 / 6/10 | 70.0% | 58.3% | +11.7% | STRONG LEAN (60.5) | Depth role; modest shot volume tempers projection |
 
 ## Live Odds & API Credit Audit
 
@@ -23,9 +24,9 @@ No qualifying props.
 - Main and alternate quotes worse than -220 are excluded; Over-only alternate lines are eligible.
 - Automatic slate selection prioritizes any games today, including already-started games; otherwise it searches official schedule weeks up to 400 days and fails without overwriting outputs if no slate is found.
 - Latest Odds API response headers:
-  - `x-requests-remaining`: `not returned`
-  - `x-requests-used`: `not returned`
-  - `x-requests-last`: `not returned`
+  - `x-requests-remaining`: `19868`
+  - `x-requests-used`: `132`
+  - `x-requests-last`: `2`
 - Availability exclusions (offered players; injury, inactivity, or unverifiable data):
   - None recorded.
 - Structured JSON only: official NHL schedules, rosters, game-center and player game logs; no HTML scraping or ESPN injury dependency.
