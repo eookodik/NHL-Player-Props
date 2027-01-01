@@ -1,20 +1,20 @@
 # NHL Player Props — 2026-12-31
 
-Conservative research output only; not a betting instruction. Official NHL games: 8; locked games: 5; exact Odds API fixtures: 3; archived quote snapshots added: 217; final grades recorded: 0.
+Conservative research output only; not a betting instruction. Official NHL games: 8; locked games: 8; exact Odds API fixtures: 0; archived quote snapshots added: 0; final grades recorded: 668.
 
 ## TOP PRIORITY Props (75.0%+ Win %)
 
 | ET | Team (Game) | Player | Pick / Odds | Proj / L10 | Win % | Mkt % | Edge | Decision | Reason |
 |---|---|---|---|---|---|---|---|---|---|
-| 6:00 PM | COL (COL @ UTA) | Artturi Lehkonen | O1.5 SOG (-168) | 2.53 / 8/10 | 75.0% | 62.7% | +12.3% | TOP PRIORITY (67.8) | Top line usage; modest shot volume tempers projection |
-| 6:00 PM | COL (COL @ UTA) | Nazem Kadri | O1.5 SOG (-174) | 2.44 / 7/10 | 75.0% | 63.5% | +11.5% | TOP PRIORITY (67.6) | PP1 usage; modest shot volume tempers projection |
+
+No qualifying props.
 
 ## STRONG LEAN Props (70.0%–74.9% Win % — Selective)
 
 | ET | Team (Game) | Player | Pick / Odds | Proj / L10 | Win % | Mkt % | Edge | Decision | Reason |
 |---|---|---|---|---|---|---|---|---|---|
-| 6:00 PM | UTA (COL @ UTA) | Mikhail Sergachev | O1.5 SOG (-138) | 1.99 / 7/10 | 74.2% | 58.0% | +16.3% | STRONG LEAN (69.4) | PP1 usage; modest shot volume tempers projection |
-| 6:00 PM | UTA (COL @ UTA) | Logan Cooley | O0.5 Pts (-184) | 0.95 / 7/10 | 71.0% | 64.8% | +6.3% | STRONG LEAN (64.2) | PP1 usage; strong scoring rate supports projection |
+
+No qualifying props.
 
 ## Live Odds & API Credit Audit
 
@@ -23,9 +23,9 @@ Conservative research output only; not a betting instruction. Official NHL games
 - Main and alternate quotes worse than -220 are excluded; Over-only alternate lines are eligible.
 - Automatic slate selection prioritizes any games today, including already-started games; otherwise it searches official schedule weeks up to 400 days and fails without overwriting outputs if no slate is found.
 - Latest Odds API response headers:
-  - `x-requests-remaining`: `11321`
-  - `x-requests-used`: `8679`
-  - `x-requests-last`: `3`
+  - `x-requests-remaining`: `not returned`
+  - `x-requests-used`: `not returned`
+  - `x-requests-last`: `not returned`
 - Availability exclusions (offered players; injury, inactivity, or unverifiable data):
   - None recorded.
 - Structured JSON only: official NHL schedules, rosters, game-center and player game logs; no HTML scraping or ESPN injury dependency.
